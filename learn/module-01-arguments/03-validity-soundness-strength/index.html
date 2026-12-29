@@ -89,32 +89,76 @@
     <p class="lesson-summary">Evaluate logical form separately from factual truth and evidence.</p>
     
     
+    <p class="reading">Read: Fundamental Methods of Logic (Ch. 1: Evaluating Arguments) — https://open.umn.edu/opentextbooks/textbooks/fundamental-methods-of-logic</p>
+    
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>An argument is <strong>valid</strong> when its conclusion must follow if its premises are true. It is <strong>sound</strong> when it is valid and all its premises are actually true. For an inductive argument, <strong>strength</strong> concerns how probable the conclusion is given the premises; a <strong>cogent</strong> inductive argument is strong and has true premises.</p>
-<h2 id="evaluate-deductive-arguments">Evaluate deductive arguments</h2>
-<p>Use two separate checks:</p>
-<ol>
-<li><strong>Form:</strong> Could the premises all be true while the conclusion is false? If so, the argument is invalid. A counterexample to that form shows invalidity.</li>
-<li><strong>Facts:</strong> Are the premises actually true? A valid argument with a false premise is unsound.</li>
-</ol>
-<p>Validity is about logical form, not whether the conclusion happens to be true. A valid argument can have a false premise and a false conclusion; validity only requires that the conclusion could not be false while all the premises are true.</p>
-<h2 id="evaluate-inductive-arguments">Evaluate inductive arguments</h2>
-<p>Ask whether the premises make the conclusion reasonably probable:</p>
-<ul>
-<li>Is the evidence relevant to the claim?</li>
-<li>Is the sample representative and sufficiently large?</li>
-<li>Are there alternative explanations or missing conditions?</li>
-<li>Does the evidence support “probably” rather than merely “possibly”?</li>
-</ul>
-<p>A strong inductive argument with false premises is not cogent. Strength and truth are again separate checks.</p>
+<p>People routinely reject a valid argument because they dislike its conclusion, or accept an invalid argument simply because its conclusion happens to be true. Good analysis keeps <strong>logical connection</strong> separate from <strong>factual truth</strong>. For deductive arguments we evaluate <strong>validity</strong> and <strong>soundness</strong>; for inductive arguments we evaluate <strong>strength</strong> and <strong>cogency</strong>.</p>
+<h2 id="evaluating-deductive-arguments-form-versus-truth">Evaluating deductive arguments: form versus truth</h2>
+<p>An argument is <strong>valid</strong> when it is impossible for all of its premises to be true while its conclusion is false. It is <strong>sound</strong> when it is valid <strong>and</strong> every premise is actually true.</p>
+<p>The single most important habit in logic is seeing that <strong>truth of the conclusion does not imply validity</strong>, and <strong>validity does not imply truth of the premises</strong>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Premises</th>
+<th>Conclusion</th>
+<th>Example</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valid</strong></td>
+<td>All true</td>
+<td>Must be true</td>
+<td>All lithium cells degrade over cycles; cell C is a lithium cell; so C degrades.</td>
+<td><strong>Valid &amp; Sound</strong></td>
+</tr>
+<tr>
+<td><strong>Valid</strong></td>
+<td>At least one false</td>
+<td>False</td>
+<td>All birds can swim underwater; eagles are birds; so eagles swim underwater.</td>
+<td><strong>Valid, Unsound</strong></td>
+</tr>
+<tr>
+<td><strong>Valid</strong></td>
+<td>At least one false</td>
+<td>True (by luck!)</td>
+<td>All mammals have wings; whales are mammals; wait—better: All planets are made of rock; Mars is a planet; so Mars is made of rock.</td>
+<td><strong>Valid, Unsound</strong></td>
+</tr>
+<tr>
+<td><strong>Invalid</strong></td>
+<td>All true</td>
+<td>True</td>
+<td>If a build fails tests, it is blocked. This build was blocked. So it failed tests (it could have been blocked by a freeze!).</td>
+<td><strong>Invalid &amp; Unsound</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that only <strong>one</strong> combination is impossible for a valid argument: <strong>all true premises with a false conclusion</strong>. Showing a realistic scenario with true premises and a false conclusion is a <strong>counterexample</strong> that proves invalidity.</p>
+<h2 id="evaluating-inductive-arguments-strength-and-cogency">Evaluating inductive arguments: strength and cogency</h2>
+<p>Inductive arguments do not aim for strict validity. Instead, we check two separate things:
+1. <strong>Strength:</strong> <em>Assuming</em> the premises were true, how probable would they make the conclusion? Check relevance, sample size, representativeness, and rival explanations.
+2. <strong>Cogency:</strong> Is the argument both <strong>strong</strong> and based on <strong>actually true</strong> (and uncherry-picked) premises?</p>
+<p>An inductive argument can be strong yet uncogent if its data were fabricated or mismeasured—a crucial check when reviewing AI-quoted benchmarks. It can also have true premises yet be weak if the sample is tiny or unrepresentative (such as claiming a whole transit network is reliable from two smooth Monday rides).</p>
+<h2 id="the-systems-engineering-parallel">The systems engineering parallel</h2>
+<p>You will see this exact two-part split again in Module 10: <strong>verification</strong> asks whether the system conforms to its stated requirements (like validity), while <strong>validation</strong> asks whether those requirements actually reflect true stakeholder needs (like checking premise truth for soundness).</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Separate form from facts</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Form</th><th scope="col">Premises</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Valid + true premises</th><td class="visual-level-good">Valid</td><td class="visual-level-good">True</td><td class="visual-level-good">Sound</td></tr><tr><th scope="row">Valid + false premise</th><td class="visual-level-good">Valid</td><td class="visual-level-bad">False</td><td class="visual-level-warn">Unsound</td></tr><tr><th scope="row">Invalid</th><td class="visual-level-bad">Invalid</td><td class="visual-level-neutral">May vary</td><td class="visual-level-bad">Not sound</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">A counterexample tests form; evidence about the premises tests soundness.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why can a valid argument have a false conclusion? What additional question would you ask about an inductive argument with strong evidence?</p>
-<details><summary>Solution</summary><p>Validity only preserves truth from premises to conclusion. If a premise is false, the conclusion can be false too. For an inductive argument, also examine whether the evidence is representative and strong enough to support the probabilistic conclusion.</p></details>
+<ol>
+<li>Explain why a valid argument can have a false conclusion, and give your own short example.</li>
+<li>Suppose a vendor presents a strong inductive argument that its triage algorithm has 97% accuracy based on 10,000 hospital records—what factual check is still required before calling the argument <strong>cogent</strong>?</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Validity only preserves truth from premises to conclusion; it cannot create truth out of a false premise. Example: “All software with zero compiler warnings has zero bugs; this release has zero compiler warnings; therefore it has zero bugs.” The form is valid, but premise 1 is false, so the conclusion can be false.</li>
+<li>You must verify that the premises are actually true and complete: were the 10,000 records accurately labeled, representative of your clinic’s patient mix, and free of data leakage or omitted failure cases?</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Evaluate: “Every battery in batch B passed inspection; battery X is in batch B; therefore X passed.” The records show that 20% of batch-B inspections were skipped. Then evaluate: “Every sampled device passed; therefore all production devices will pass.”</p>
@@ -213,32 +257,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> A valid argument with one false premise is…</legend>
+  <legend><span class="qnum">1.</span> Which combination is IMPOSSIBLE for a deductively valid argument?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Sound</span>
+      <span>False premises and a false conclusion</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Invalid</span>
+      <span>False premises and a true conclusion</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Unsound</span>
+      <span>All true premises and a false conclusion</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Inductive</span>
+      <span>All true premises and a true conclusion</span>
     </label>
     
 
@@ -253,32 +297,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Inductive strength concerns…</legend>
+  <legend><span class="qnum">2.</span> ‘All software with zero warnings has zero bugs. Release 2.1 has zero warnings. Therefore Release 2.1 has zero bugs.’ How should this argument be classified?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Guaranteed conclusion</span>
+      <span>Valid and sound</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>How probable the conclusion is given the premises</span>
+      <span>Valid but unsound</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>The number of premises</span>
+      <span>Invalid but sound</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Truth-table size</span>
+      <span>Strong and cogent</span>
     </label>
     
 
@@ -293,32 +337,72 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">3.</span> Which check best evaluates a deductive argument?</legend>
+  <legend><span class="qnum">3.</span> What is required for an inductive argument to be cogent? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="0"
+      <input type="checkbox" name="q_q3" value="0"
         >
-      <span>Count how many people agree</span>
+      <span>Its premises make the conclusion genuinely probable (inductive strength)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="1"
+      <input type="checkbox" name="q_q3" value="1"
         >
-      <span>Look for a case where all premises are true and the conclusion is false</span>
+      <span>Its premises are actually true and not cherry-picked</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="2"
+      <input type="checkbox" name="q_q3" value="2"
         >
-      <span>Assume the conclusion is true because it is plausible</span>
+      <span>Its conclusion follows with 100% deductive necessity</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="3"
+      <input type="checkbox" name="q_q3" value="3"
         >
-      <span>Measure the sample size only</span>
+      <span>Relevant counter-evidence has not been silently omitted</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Which systems-engineering distinction parallels deductive validity versus soundness?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Verification (built to spec) versus Validation (spec matches real stakeholder needs)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Hardware versus software</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Fast versus slow</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Cost versus weight</span>
     </label>
     
 

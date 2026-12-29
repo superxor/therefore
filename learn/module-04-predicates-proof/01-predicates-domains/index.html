@@ -86,29 +86,66 @@
       
     </p>
     
-    <p class="lesson-summary">Form statements about objects in a specified domain.</p>
+    <p class="lesson-summary">Form statements about objects and relations over an explicitly defined domain.</p>
     
+    
+    <p class="reading">Read: forall x: Calgary (Ch. 22–23: First-Order Logic, Predicates &amp; Domains) — https://forallx.openlogicproject.org/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A <strong>predicate</strong> such as <code>LowCharge(x)</code> becomes a proposition when <code>x</code> has a value in a specified <strong>domain</strong>. The domain tells us which objects the statement ranges over.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>If the domain is the connected batteries, <code>LowCharge(b)</code> says whether that battery is below 10%. Once <code>b</code> is replaced by a particular battery, the predicate becomes a true-or-false proposition.</p>
-<p>A predicate is not complete until its domain and variables are clear. Different domains can change which objects a statement ranges over and can change its truth value.</p>
-<h2 id="formalisation-practice">Formalisation practice</h2>
-<p>Write the domain first, then choose predicate names for the simple claims. For example:</p>
+<p>Propositional logic cannot look inside a sentence to distinguish <em>which</em> sensor failed or <em>which</em> station connects to <em>which</em> depot. <strong>Predicate logic</strong> adds <strong>objects</strong>, <strong>predicates</strong> (properties and relations), <strong>variables</strong>, and an explicit <strong>domain of discourse</strong>—the exact set of objects our variables range over.</p>
+<h2 id="predicates-arity-and-relations">Predicates, arity, and relations</h2>
+<p>A <strong>predicate</strong> is a template with blanks that becomes a true-or-false proposition once every blank is filled by a specific object (a <strong>constant</strong>) from the domain:</p>
 <ul>
-<li>Domain: all batteries in the test set.</li>
-<li><code>LowCharge(b)</code>: battery <code>b</code> is below 10%.</li>
-<li><code>Alarm(b)</code>: battery <code>b</code> triggers an alarm.</li>
+<li><strong>1-place (unary) predicate — property of one object:</strong> <code>LowCharge(b)</code> (“battery <code>b</code> is below 10%”), <code>Active(s)</code> (“station <code>s</code> is online”).</li>
+<li><strong>2-place (binary) predicate — relation between two objects:</strong> <code>Sends(x, y)</code> (“sensor <code>x</code> sends data to display <code>y</code>”), <code>FasterThan(a, b)</code>. Order matters! <code>Sends(s1, d2)</code> does not mean <code>Sends(d2, s1)</code>.</li>
+<li><strong>3-place predicate:</strong> <code>Routes(c, x, y)</code> (“controller <code>c</code> routes messages from <code>x</code> to <code>y</code>”).</li>
 </ul>
-<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>From predicate to proposition</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 570 120" role="img" aria-labelledby="visual-69-title visual-69-description"><title id="visual-69-title">From predicate to proposition</title><desc id="visual-69-description">From predicate to proposition</desc><defs><marker id="visual-69-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-69-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-69-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Domain: test batteries</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">LowCharge(b)</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="49" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">For a particular b: true</tspan><tspan x="485" dy="16">or false</tspan></text></svg></div><ul class="visual-notes"><li>Different domains can change the objects under consideration.</li></ul><figcaption class="visual-caption" aria-live="polite">The domain determines which objects the predicate ranges over.</figcaption></figure>
+<p>Notice the difference between a <strong>free variable</strong> and a <strong>constant</strong>: <code>LowCharge(x)</code> by itself is an open template with no truth value until <code>x</code> is either replaced by a specific constant (<code>LowCharge(bat_04)</code>) or <strong>bound</strong> by a quantifier (<code>∀x LowCharge(x)</code> in the next lesson).</p>
+<h2 id="why-the-domain-changes-truth-value">Why the domain changes truth value</h2>
+<p>The same symbolic sentence can be <strong>true on one domain and false on another</strong>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Domain $D_1$: Connected batteries in lab</th>
+<th>Domain $D_2$: All batteries in warehouse + field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Every battery has charge above 20%”</td>
+<td><strong>True</strong> (all 4 bench units were charged)</td>
+<td><strong>False</strong> (one warehouse spare sits at 5%)</td>
+</tr>
+<tr>
+<td>“Every positive integer $x$ satisfies $x^2 \ge x$”</td>
+<td>Domain $\mathbb{Z}^+$: <strong>True</strong></td>
+<td>Domain $\mathbb{R}^+$ (includes $0.5$): <strong>False</strong> ($0.5^2 = 0.25 < 0.5$)</td>
+</tr>
+</tbody>
+</table></div>
+<p>In systems engineering, an unstated domain is a classic source of verification disputes: when a requirement says “all requests are logged,” does the domain include malformed requests, health checks, and internal retries—or only authenticated user requests?</p>
+<h2 id="worked-example-formalisation-practice">Worked example &amp; formalisation practice</h2>
+<p>Always write the <strong>domain first</strong>, then define predicate names with explicit argument order:
+- <strong>Domain:</strong> All batteries connected to the home energy monitor test set.
+- <code>LowCharge(b)</code>: battery <code>b</code> is below 10% charge.
+- <code>Alarm(b)</code>: battery <code>b</code> triggers a low-charge alarm.
+- <code>Monitors(c, b)</code>: controller <code>c</code> reads voltage from battery <code>b</code>.</p>
+<p>Once <code>b</code> is replaced by a concrete unit (<code>bat_2</code>), <code>LowCharge(bat_2)</code> becomes a testable proposition.</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>From predicate to proposition</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 570 120" role="img" aria-labelledby="visual-71-title visual-71-description"><title id="visual-71-title">From predicate to proposition</title><desc id="visual-71-description">From predicate to proposition</desc><defs><marker id="visual-71-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-71-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-71-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Domain: test batteries</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">LowCharge(b)</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="49" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">For a particular b: true</tspan><tspan x="485" dy="16">or false</tspan></text></svg></div><ul class="visual-notes"><li>Different domains can change the objects under consideration.</li></ul><figcaption class="visual-caption" aria-live="polite">The domain determines which objects the predicate ranges over.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why must the domain be specified?</p>
-<details><summary>Solution</summary><p>Different domains change which objects the statement ranges over and can change its truth value. A clear domain also makes a later universal or existential statement unambiguous.</p></details>
+<ol>
+<li>Why must the domain be specified before evaluating a predicate statement?</li>
+<li>Write a domain and two predicates (one 1-place, one 2-place) for a city bike-share system where docks lock bikes and bikes can need maintenance.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Different domains change which objects the variables range over and can flip the truth value of a statement (and determine what counts as a valid test case or counterexample).</li>
+<li>Domain: all bikes and docks in the city fleet (or two sorted domains: Bikes and Docks). <code>NeedsRepair(b)</code>: bike <code>b</code> is flagged for maintenance. <code>DockedAt(b, d)</code>: bike <code>b</code> is physically locked into dock <code>d</code>.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Let Connected(b), LowCharge(b), and Alarm(b) describe batteries. Translate “Every connected battery that is low alarms” for a domain of all batteries, then compare it with a domain containing only connected batteries. Evaluate the formula for a disconnected low battery.</p>
@@ -144,32 +181,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> LowCharge(x) becomes a proposition when…</legend>
+  <legend><span class="qnum">1.</span> Why is LowCharge(x) by itself NOT yet a true-or-false proposition?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>x is replaced by a domain object</span>
+      <span>It contains an unbound (free) variable x with no specific object or quantifier</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>x is italicized</span>
+      <span>Predicates can never be true</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>a proof is added</span>
+      <span>Battery charge cannot be measured</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>the domain is removed</span>
+      <span>It needs at least two variables</span>
     </label>
     
 
@@ -184,32 +221,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> The domain is…</legend>
+  <legend><span class="qnum">2.</span> Why does specifying the domain matter for ‘Every x satisfies x² ≥ x’?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>The set of objects under consideration</span>
+      <span>It does not matter—it is true for every number</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>A proof</span>
+      <span>It is true over positive integers ℤ⁺, yet false over positive real numbers ℝ⁺ (e.g., x = 0.5)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>A truth value</span>
+      <span>Domains only apply to physical hardware</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>A conclusion</span>
+      <span>Only negative numbers can be in a domain</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which statements are true about multi-place predicates like Sends(x, y)? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Argument order matters: Sends(s1, d2) differs from Sends(d2, s1)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Sends(x, y) expresses a binary relation between two domain objects</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>It becomes a proposition once both x and y are bound or replaced by constants</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Multi-place predicates are always symmetric</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> In a requirement saying ‘All requests are logged,’ what ambiguity arises if the domain is left unstated?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Whether health checks, retries, and malformed requests count inside ‘requests’</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Whether ‘logged’ is a verb</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Whether computers have clocks</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>No ambiguity exists</span>
     </label>
     
 

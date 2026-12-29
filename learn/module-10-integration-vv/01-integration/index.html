@@ -86,23 +86,74 @@
       
     </p>
     
-    <p class="lesson-summary">Assemble elements in an order that exposes interface problems.</p>
+    <p class="lesson-summary">Assemble subsystems strategically with stubs, drivers, and regression suites to isolate interface faults.</p>
     
     
-    <p class="reading">Read: MIT OCW 16.842 — https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/</p>
+    <p class="reading">Read: MIT OCW 16.842: System Integration &amp; Interface Testing — https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Integration combines elements into progressively larger assemblies while checking interfaces and regressions.</p>
+<p><strong>System integration</strong> is the disciplined process of assembling verified individual elements into progressively larger assemblies until the complete system operates together. Its enemy is <strong>“big-bang integration”</strong>—plugging every subsystem together on the final week and praying it works. When ten untested interfaces connect at once, a single failure produces tangled symptoms that take weeks to localize.</p>
+<h2 id="comparing-integration-strategies">Comparing integration strategies</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Assembly order</th>
+<th>Supporting test gear needed</th>
+<th>Best suited for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bottom-up</strong></td>
+<td>Lowest hardware/utility elements first, adding higher controllers upward</td>
+<td><strong>Test drivers</strong> (simulate higher callers)</td>
+<td>Hardware-first systems where sensor/actuator fidelity is risky</td>
+</tr>
+<tr>
+<td><strong>Top-down</strong></td>
+<td>Top control logic/UI first, plugging real subsystems underneath</td>
+<td><strong>Test stubs</strong> (simulate lower services returning canned data)</td>
+<td>Software-heavy workflows needing early stakeholder feedback</td>
+</tr>
+<tr>
+<td><strong>Incremental / Sandwich</strong></td>
+<td>Critical high-risk interfaces integrated early in thin vertical slices, adding subsystems one at a time</td>
+<td>Light stubs + real hardware-in-the-loop (HIL)</td>
+<td>Most real cyber-physical systems (monitor, bike-share, clinic triage)</td>
+</tr>
+<tr>
+<td><strong>Big-bang (anti-pattern)</strong></td>
+<td>Everything wired at once</td>
+<td>None upfront—massive debugging cost later</td>
+<td>Almost never recommended</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="entry-criteria-interface-checks-and-regression-testing">Entry criteria, interface checks, and regression testing</h2>
+<p>Before integrating Subsystem B onto working assembly A, check three rules:
+1. <strong>Entry readiness:</strong> Subsystem B has passed its own unit verification and matches the current baselined <strong>ICD</strong> (Module 8.3).
+2. <strong>Isolate the new boundary:</strong> Run dedicated interface tests (nominal payloads, boundary values, malformed packets, timeouts) on the newly joined <code>A ↔ B</code> link before adding Subsystem C.
+3. <strong>Run regression tests:</strong> Re-run previously passing tests on A after adding B. Adding a display driver can accidentally steal CPU interrupts or power rail headroom from a sensor link that worked fine yesterday!</p>
 <h2 id="worked-example">Worked example</h2>
-<p>Integrate sensor with controller, then display, then complete monitor; test each new interface before adding the next.</p>
+<p>For the home energy monitor:
+1. Connect <strong>Voltage Sensor + Controller</strong> on a bench power supply; verify 100 ms sampling and stuck-sensor fault handling.
+2. Add <strong>Battery Pack + Cutoff Relay</strong>; verify threshold cutoff and confirm sensor accuracy did not drift under battery load (regression!).
+3. Add <strong>Display</strong> over UART; verify 2 s alarm latency, malformed-JSON resilience, and full-system regression across all modes.</p>
 <figure class="visual-figure visual-timeline" data-visual data-visual-kind="timeline"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Integrate progressively</h3></div><ol class="visual-timeline" aria-label="Integrate progressively"><li><span class="visual-step-number">1</span><span>Sensor + controller</span></li><li><span class="visual-step-number">2</span><span>Add display</span></li><li><span class="visual-step-number">3</span><span>Complete monitor + regression</span></li></ol><ul class="visual-notes"><li>Integrating everything at once makes faults harder to localize.</li></ul><figcaption class="visual-caption" aria-live="polite">Test each new interface and rerun earlier checks after integration.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why not integrate every element at once?</p>
-<details><summary>Solution</summary><p>Difficulties become hard to localize, and interface mismatches may affect many elements simultaneously.</p></details>
+<ol>
+<li>Why is big-bang integration riskier than staged incremental integration?</li>
+<li>What is the difference between a <strong>test stub</strong> and a <strong>test driver</strong>, and why must you still re-test once real subsystems replace them?</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Connecting many unverified interfaces simultaneously causes multiple defects to mask one another, making root-cause localization slow and expensive while risking late schedule collapse.</li>
+<li>A <strong>stub</strong> mimics a lower-level dependency called by your component; a <strong>driver</strong> mimics a higher-level caller invoking your component. Both encode your <em>assumptions</em> about the interface, so real integration testing is still required to expose real timing, noise, and unit mismatches.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Integrate a monitor in stages: controller with power management, then sensor, then display. The display interface fails during the final stage. Explain the test sequence and how regression testing localises the problem.</p>
@@ -205,32 +256,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Staged integration helps…</legend>
+  <legend><span class="qnum">1.</span> Why is ‘big-bang integration’ an engineering anti-pattern?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Localize interface problems</span>
+      <span>Joining many unverified interfaces at once lets multiple bugs mask each other, making fault localization slow and risky</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Avoid all testing</span>
+      <span>It requires writing too many stubs</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Prove every requirement</span>
+      <span>It tests interfaces one by one</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Remove interfaces</span>
+      <span>It catches errors too early</span>
     </label>
     
 
@@ -245,32 +296,124 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Regression testing after integration checks…</legend>
+  <legend><span class="qnum">2.</span> What is the role of regression testing during staged integration?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Whether earlier behavior still works</span>
+      <span>Confirming that adding a new subsystem did not break previously working behavior or margins in earlier assemblies</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Only visual style</span>
+      <span>Deleting old test logs</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Only premise truth</span>
+      <span>Skipping unit tests on new hardware</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Only cost</span>
+      <span>Replacing operational validation</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Order a staged incremental integration sequence for the home energy monitor.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q3">
+      
+      <li data-index="0">
+        <span class="order-text">Add Display over UART, test alarm latency/malformed JSON, and run full-system regression</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">Verify individual subsystem unit tests and ICD compliance</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Connect Voltage Sensor + Controller on bench power and verify sampling + stuck-sensor faults</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Add Battery Pack + Cutoff Relay, verify cutoff, and re-check sensor accuracy under battery load</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q3" value="">
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Which statements about test stubs and test drivers are accurate? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="0"
+        >
+      <span>A stub simulates a lower-level dependency in top-down integration</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="1"
+        >
+      <span>A driver simulates a higher-level caller in bottom-up integration</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="2"
+        >
+      <span>Once real subsystems replace stubs/drivers, interfaces must be re-tested because mocks encode only assumed behavior</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="3"
+        >
+      <span>Passing tests with stubs eliminates the need for real integration testing</span>
     </label>
     
 

@@ -1,8 +1,24 @@
-Objective Architecture is the fundamental organization of a system embodied in elements, relationships, and principles. Different views serve different audiences.
+Objective
 
-Worked example A context view shows the monitor and user; an internal view shows controller and battery; a decision record explains why one architecture was chosen.
+System architecture is the fundamental organization of a system—its major elements, their relationships, interfaces, and governing design principles. Whereas detailed design settles local choices inside one component (variable names, screw sizes, internal helper functions), architecture settles the cross-cutting, hard-to-reverse decisions that govern safety, latency, cost, and evolution across the whole system.
 
-Your turn Why need more than one view?
+Why one diagram is never enough: architectural views
+
+No single drawing can cleanly show who uses a system, what transformations it performs, how software maps onto hardware, and why alternatives were rejected. Instead, architects maintain a small set of consistent views, each tailored to specific stakeholder concerns:
+
+,  Viewpoint ,  Primary question answered ,  Typical artifact ,  Main audience , , ---, ---, ---, ---, ,  Operational / Context ,  How do external actors interact with the system? ,  Context diagram, ConOps ,  Sponsors, users, regulators , ,  Functional / Behavioral ,  What functions transform inputs into outputs over time? ,  Functional flow, state/sequence diagrams ,  Systems engineers, testers , ,  Logical / Structural ,  What major subsystems exist and what interfaces link them? ,  Block diagram, N2/ICD ,  Subsystem leads, integrators , ,  Physical / Deployment ,  What hardware, cloud nodes, enclosures, and networks host those elements? ,  Deployment / physical block diagram ,  Hardware, ops, safety, manufacturing ,
+
+Keeping views consistent matters: every function in the behavioral view must map to an element in the logical/physical view, and every interface crossing a boundary must agree across diagrams.
+
+Capturing rationale: Architecture Decision Records (ADRs)
+
+Diagrams show what the architecture looks like today; an Architecture Decision Record (ADR) records why it looks that way—preventing future teams from accidentally undoing a hard-won safety or cost trade-off. A lightweight 1-page ADR has five fields: Context: The problem, requirements, and constraints in force. Decision: The architectural choice selected. Alternatives considered: At least two serious options and why they were rejected. Consequences & derived requirements: New trade-offs, risks, or costs accepted. Reversal triggers: What new evidence would justify revisiting this decision.
+
+Worked example
+
+For the home energy monitor, a context view shows the monitor between the electrical panel and homeowner; a logical view separates Sensor, Controller, Battery, and Display; and ADR-003 records choosing a local wired buzzer over Wi-Fi-only mobile alerts because outages frequently knock out home routers (reversing only if mandatory cellular backup is funded).
+
+Your turn Why do systems engineers maintain multiple architectural views instead of putting everything onto one master diagram? Give one example of an architectural decision versus a detailed design decision for a clinic alert system.
 
 Complex example
 

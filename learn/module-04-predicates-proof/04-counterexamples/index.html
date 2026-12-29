@@ -86,21 +86,71 @@
       
     </p>
     
-    <p class="lesson-summary">Disprove universal claims with one appropriate case.</p>
+    <p class="lesson-summary">Disprove universal claims and invalid arguments systematically with one sharp case.</p>
     
+    
+    <p class="reading">Read: forall x: Calgary (Ch. 28: Countermodels and Invalidity) — https://forallx.openlogicproject.org/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>To disprove ∀x P(x), one domain object for which P(x) is false is enough.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>The claim “every operating mode passes the test” is disproved by one mode with a failed test.</p>
+<p>Testing can rarely prove a universal claim on its own, yet <strong>one valid counterexample</strong> immediately refutes it. To disprove <code>∀x P(x)</code>, you need only exhibit a single object <code>c</code> in the domain for which <code>P(c)</code> is false (matching the negation <code>∃x ¬P(x)</code> from the previous lesson). In engineering, counterexample hunting is the logical backbone of boundary testing, fault injection, and auditing AI overgeneralizations.</p>
+<h2 id="what-makes-a-counterexample-valid">What makes a counterexample valid?</h2>
+<p>A valid counterexample must pass <strong>two</strong> checks:
+1. <strong>In-domain:</strong> The object actually belongs to the stated domain (citing a broken desktop PC does not refute a claim about “connected battery monitors”).
+2. <strong>Falsifies the predicate:</strong> For a conditional claim <code>∀x (A(x) → B(x))</code>, your counterexample must make <strong><code>A(c)</code> true AND <code>B(c)</code> false</strong>. A case where <code>A(c)</code> is false does <em>not</em> disprove the conditional—it is merely irrelevant!</p>
+<h2 id="where-counterexamples-hide-a-systematic-search-checklist">Where counterexamples hide: a systematic search checklist</h2>
+<p>Instead of guessing randomly, probe the four places universal claims usually break:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Probe</th>
+<th>What to try</th>
+<th>Example claim refuted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Boundary / threshold values</strong></td>
+<td>Exact cutoff ($= 10\%$, $= 0$, max load, 1 ms below/above spec)</td>
+<td>“Alerts fire below 10%” → fails at 9.9% due to integer rounding to 10</td>
+</tr>
+<tr>
+<td><strong>Empty, zero, or extreme states</strong></td>
+<td>Empty list, 0 bikes, 0°C, negative numbers, simultaneous events</td>
+<td>“Average wait time is always defined” → divides by zero when 0 rides occurred</td>
+</tr>
+<tr>
+<td><strong>Abnormal / off-nominal modes</strong></td>
+<td>Startup, reboot, low-power sleep, sensor disconnect</td>
+<td>“Every operating mode passes the safety test” → fails during firmware-update mode</td>
+</tr>
+<tr>
+<td><strong>Countermodels for argument forms</strong></td>
+<td>Keep the logical skeleton, pick a small domain making premises <code>T</code> and conclusion <code>F</code></td>
+<td>“If $P$ then $Q$; $Q$; so $P$” → domain of numbers: if $x > 10$ then $x > 0$; $x = 3$ satisfies $Q$ but not $P$</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="worked-examples">Worked examples</h2>
+<ul>
+<li><strong>Systems verification:</strong> A specification states “every operating mode passes the safety cutoff test.” Discovering that the monitor suppresses cutoffs during <em>calibration mode</em> gives a single counterexample that falsifies the universal claim—no matter how many nominal-mode runs passed.</li>
+<li><strong>Mathematics &amp; code:</strong> Claim: “For every real number $x$, $x^2 > x$.” Counterexample: $x = 0.5$ (in-domain, and $0.25 \not> 0.5$), or $x = 0$, or $x = 1$.</li>
+</ul>
+<h2 id="what-a-counterexample-cannot-disprove">What a counterexample cannot disprove</h2>
+<p>One counterexample refutes a <strong>universal</strong> claim (<code>∀x</code>), <strong>not</strong> an <strong>existential</strong> claim (<code>∃x</code>) or a statistical/probabilistic claim (“95% of runs succeed”). Showing that sensor 3 did not transmit does not disprove “at least one sensor transmits.”</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>One counterexample is enough</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Safety test</th><th scope="col">What it shows?</th></tr></thead><tbody><tr><th scope="row">Mode A</th><td class="visual-level-good">Pass</td><td class="visual-level-neutral">Does not disprove the universal claim</td></tr><tr><th scope="row">Mode B</th><td class="visual-level-good">Pass</td><td class="visual-level-neutral">More passing cases do not prove all cases</td></tr><tr><th scope="row">Mode C</th><td class="visual-level-bad">Fail</td><td class="visual-level-bad">Counterexample: disproves the claim</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">The counterexample must belong to the stated domain and violate the predicate.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Does one counterexample disprove an existential claim?</p>
-<details><summary>Solution</summary><p>No. An existential claim needs one witness; a counterexample to a proposed witness does not rule out other witnesses.</p></details>
+<ol>
+<li>Does one failed test case disprove an existential claim <code>∃x P(x)</code>? Why or why not?</li>
+<li>Find a concrete counterexample to: “For every integer $n$, if $n^2$ is divisible by 4, then $n$ is divisible by 4.” Verify both parts of your counterexample.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li><strong>No.</strong> An existential claim requires only one witness; showing one candidate lacks $P$ leaves all other domain elements open.</li>
+<li>Take $n = 2$. It is an integer (in-domain), $n^2 = 4$ is divisible by 4 (antecedent is <strong>true</strong>), yet $2$ is <strong>not</strong> divisible by 4 (consequent is <strong>false</strong>). One case disproves the universal claim.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>A requirement says: “In every operating mode, if the sensor is connected, the alarm appears within 2 seconds.” Mode A passes, mode B is connected but takes 3 seconds, and mode C is disconnected. Which cases are counterexamples, and does mode B also disprove “some mode passes”?</p>
@@ -199,32 +249,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> One valid counterexample disproves…</legend>
+  <legend><span class="qnum">1.</span> To construct a valid counterexample to ∀x (A(x) → B(x)), what must hold for your chosen object c?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Every existential claim</span>
+      <span>c is in the domain, A(c) is FALSE, and B(c) is FALSE</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>A universal claim</span>
+      <span>c is in the domain, A(c) is TRUE, and B(c) is FALSE</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Every conditional</span>
+      <span>c is outside the domain and B(c) is FALSE</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>A tautology</span>
+      <span>A(c) is TRUE and B(c) is TRUE</span>
     </label>
     
 
@@ -239,32 +289,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> A counterexample must…</legend>
+  <legend><span class="qnum">2.</span> Which integer is a valid counterexample to ‘For every integer n, if n² is divisible by 4, then n is divisible by 4’?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Be in the stated domain</span>
+      <span>n = 4</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Be the largest case</span>
+      <span>n = 3</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Prove all cases false</span>
+      <span>n = 2</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Be inductive</span>
+      <span>n = 0</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which systematic probes are high-value places to hunt for counterexamples in engineering requirements? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Exact threshold boundaries (e.g., 9.9%, 10.0%, 10.1%)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Empty, zero, or extreme input states (0 rides, empty list, negative values)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Off-nominal modes (startup, firmware update, sensor disconnect)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Repeating the exact same nominal bench test 100 times</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Can one single failed instance disprove the existential claim ‘At least one sensor is transmitting’?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Yes—one silent sensor disproves it</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>No—disproving an existential claim requires showing every sensor in the domain is silent</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Only if the silent sensor is Sensor 1</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Existential claims cannot be evaluated</span>
     </label>
     
 

@@ -86,21 +86,116 @@
       
     </p>
     
-    <p class="lesson-summary">Understand implication, converse, inverse, and contrapositive.</p>
+    <p class="lesson-summary">Understand implication, vacuous truth, necessary vs. sufficient conditions, and biconditionals.</p>
     
+    
+    <p class="reading">Read: forall x: Calgary (Ch. 7 &amp; 10: Conditionals and Biconditionals) — https://forallx.openlogicproject.org/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>P → Q is false only when P is true and Q is false. Its contrapositive is ¬Q → ¬P and is logically equivalent.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>“If charge is below 10%, then alarm” has contrapositive “If no alarm, then charge is not below 10%.” The converse “If alarm, then low charge” need not hold.</p>
+<p>Engineering requirements, safety interlocks, and API contracts are built out of conditional statements. In logic, <strong><code>P → Q</code></strong> (“if $P$, then $Q$”) links an <strong>antecedent</strong> ($P$) to a <strong>consequent</strong> ($Q$), while the <strong>biconditional <code>P ↔ Q</code></strong> (“$P$ if and only if $Q$”) requires both directions at once: <code>(P → Q) ∧ (Q → P)</code>.</p>
+<h2 id="truth-conditions-and-why-vacuous-truth-makes-sense">Truth conditions and why vacuous truth makes sense</h2>
+<p><code>P → Q</code> is <strong>false in only one case: when $P$ is true and $Q$ is false.</strong> In the other three rows (<code>TT</code>, <code>FT</code>, <code>FF</code>), <code>P → Q</code> is true:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>P</code></th>
+<th><code>Q</code></th>
+<th><code>P → Q</code></th>
+<th><code>P ↔ Q</code></th>
+<th>Requirement interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>T</td>
+<td><strong>T</strong></td>
+<td><strong>T</strong></td>
+<td>Trigger happened, required action occurred (promise kept)</td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td><strong>F</strong></td>
+<td><strong>F</strong></td>
+<td>Trigger happened, required action failed (<strong>violation!</strong>)</td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td><strong>T</strong></td>
+<td><strong>F</strong></td>
+<td>Trigger did not happen; action occurred for another reason (conditional not violated, biconditional violated)</td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td><strong>T</strong></td>
+<td><strong>T</strong></td>
+<td>Trigger did not happen; action did not occur (promise vacuously kept)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beginners often stumble over the <code>F → T</code> and <code>F → F</code> rows (<strong>vacuous truth</strong>). Think of a requirement as a contract: “If battery charge is below 10%, the monitor shall sound the alarm.” When battery charge is 80% (<code>P = F</code>), the monitor has <em>not</em> broken that rule—even if you press a manual test button (<code>Q = T</code>) or keep it silent (<code>Q = F</code>). If you also want to forbid alarms above 10%, you must write the <strong>biconditional</strong> <code>P ↔ Q</code>.</p>
+<h2 id="converse-inverse-and-contrapositive">Converse, inverse, and contrapositive</h2>
+<p>Every conditional <code>P → Q</code> has three close relatives. Only <strong>one</strong> of them is always logically equivalent to the original:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Symbols</th>
+<th>Meaning for “If charge &lt; 10%, then alarm”</th>
+<th>Equivalent to <code>P → Q</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Original</strong></td>
+<td><code>P → Q</code></td>
+<td>If charge &lt; 10%, then alarm</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Contrapositive</strong></td>
+<td><code>¬Q → ¬P</code></td>
+<td>If no alarm, then charge is not &lt; 10%</td>
+<td><strong>Yes (always)</strong></td>
+</tr>
+<tr>
+<td><strong>Converse</strong></td>
+<td><code>Q → P</code></td>
+<td>If alarm, then charge &lt; 10%</td>
+<td><strong>No</strong> (alarm could be a sensor fault)</td>
+</tr>
+<tr>
+<td><strong>Inverse</strong></td>
+<td><code>¬P → ¬Q</code></td>
+<td>If charge is not &lt; 10%, then no alarm</td>
+<td><strong>No</strong> (equivalent to converse!)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="necessary-versus-sufficient-conditions-if-vs-only-if">Necessary versus sufficient conditions (“if” vs. “only if”)</h2>
+<ul>
+<li><strong><code>P</code> is sufficient for <code>Q</code></strong> (<code>P → Q</code>): “$Q$ <strong>if</strong> $P$.” Knowing $P$ is enough to guarantee $Q$.</li>
+<li><strong><code>Q</code> is necessary for <code>P</code></strong> (<code>P → Q</code>): “$P$ <strong>only if</strong> $Q$.” Without $Q$, $P$ cannot hold.</li>
+<li><strong>“If and only if” (<code>P ↔ Q</code>):</strong> $P$ is both necessary and sufficient for $Q$.</li>
+</ul>
+<p><em>Example (bike-share):</em> “A rider can unlock a bike <strong>only if</strong> their account has a valid payment method” translates to <code>Unlock → ValidPayment</code> (NOT <code>ValidPayment → Unlock</code>—having a card on file does not force a bike to unlock!).</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>The conditional and its variants</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">P</th><th scope="col">Q</th><th scope="col">P → Q</th></tr></thead><tbody><tr><th scope="row">TT</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-good">T</td></tr><tr><th scope="row">TF</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FT</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-good">T</td></tr><tr><th scope="row">FF</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-good">T</td></tr></tbody></table></div><ul class="visual-notes"><li>Converse: Q → P. Contrapositive: ¬Q → ¬P.</li></ul><figcaption class="visual-caption" aria-live="polite">P → Q is false only when P is true and Q is false.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>What is the converse of P → Q?</p>
-<details><summary>Solution</summary><p>Q → P.</p></details>
+<ol>
+<li>Write the converse, inverse, and contrapositive of <code>P → Q</code>. Which one is logically equivalent to <code>P → Q</code>?</li>
+<li>Translate “The deployment runs only if all checks pass” using <code>D</code> (deployment runs) and <code>C</code> (checks pass).</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Converse: <code>Q → P</code>. Inverse: <code>¬P → ¬Q</code>. Contrapositive: <code>¬Q → ¬P</code> (the only one always equivalent to <code>P → Q</code>).</li>
+<li><code>D → C</code>. Passing checks is <em>necessary</em> for deployment (<code>¬C → ¬D</code>), not necessarily sufficient by itself (a human approval gate might still be required).</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Let P mean “charge is low” and Q mean “the alarm is on.” Derive the contrapositive and converse of P → Q. Then consider (P ∧ R) → Q, where R means “the display is on,” and derive its contrapositive.</p>
@@ -113,6 +208,87 @@
 <p><strong>Takeaway:</strong> Contraposition preserves meaning; converse and scope changes can alter it.</p></details>
   </div>
 
+  
+  <section class="truth-table-lab" id="truth-table">
+  <h2>Build a truth table: P ↔ Q</h2>
+  <p>A biconditional holds when both propositions share the same truth value. Fill in each row.</p>
+  
+  <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/02-conditionals/truth-table">
+    <div class="table-scroll">
+      <table class="truth-table-grid">
+        <thead>
+          <tr>
+            <th>P</th><th>Q</th>
+            <th>P ↔ Q</th>
+            <th>Check</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          
+          <tr>
+            <td>T</td><td>T</td>
+            <td>
+              <select name="cell_0" aria-label="Row 1 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>T</td><td>F</td>
+            <td>
+              <select name="cell_1" aria-label="Row 2 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>F</td><td>T</td>
+            <td>
+              <select name="cell_2" aria-label="Row 3 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>F</td><td>F</td>
+            <td>
+              <select name="cell_3" aria-label="Row 4 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <button class="btn btn-primary" type="submit">Check table</button>
+    <a class="btn-link" href="index.html#truth-table">Reset</a>
+  </form>
+  
+</section>
   
 
   
@@ -176,32 +352,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Which conditional is equivalent to P → Q?</legend>
+  <legend><span class="qnum">2.</span> Which conditional is always logically equivalent to P → Q?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Q → P</span>
+      <span>Q → P (converse)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>¬P → ¬Q</span>
+      <span>¬P → ¬Q (inverse)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>¬Q → ¬P</span>
+      <span>¬Q → ¬P (contrapositive)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>P ↔ Q</span>
+      <span>P ↔ Q (biconditional)</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> How do you translate ‘A rider can unlock a bike (U) only if their payment method is valid (V)’?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>V → U</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>U → V</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>U ∧ V</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>¬U → V</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> In which truth assignments is the biconditional P ↔ Q TRUE? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="0"
+        >
+      <span>P = T, Q = T</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="1"
+        >
+      <span>P = T, Q = F</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="2"
+        >
+      <span>P = F, Q = T</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="3"
+        >
+      <span>P = F, Q = F</span>
     </label>
     
 

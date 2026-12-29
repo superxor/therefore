@@ -1,8 +1,20 @@
-Objective Risk management identifies uncertain events that could affect objectives, assesses likelihood and impact, and tracks mitigation.
+Objective
 
-Worked example Risk: sensor noise causes false alarms. Mitigation: filtering and range checks. Monitor: false-alarm rate in tests.
+An issue is a problem happening right now; a risk is an uncertain future event that would hurt safety, performance, cost, or schedule if it occurs. Effective risk management extends Module 5.2 (likelihood, consequence, and tail risk) into a continuous engineering loop: Identify → Analyze → Plan Response → Track & Monitor.
 
-Your turn Why monitor a risk after mitigation?
+Writing precise risk statements (If [condition], then [consequence])
+
+Vague risk-register entries like “Sensor risk” or “Schedule problem” are unactionable. Use explicit conditional syntax (straight from Module 3.2!): Weak: “Sensor noise.” Strong: “If unshielded clamp-sensor wiring picks up inverter switching noise in garages (condition), then false low-battery alarms will exceed 5/week and cause homeowners to disable the unit (consequence).”
+
+Score each risk on both Likelihood (1–5) and Consequence / Severity (1–5), remembering that high-severity safety hazards demand mandatory action even at low likelihood.
+
+Four risk-response strategies
+
+,  Strategy ,  Meaning ,  Example , , ---, ---, ---, ,  Avoid ,  Eliminate the root cause by changing architecture or scope ,  Replace wireless-only alarm with local wired buzzer so Wi-Fi outages cannot silence alerts , ,  Mitigate ,  Reduce likelihood or soften consequence through engineering controls ,  Add hardware low-pass filter + 3-sample debounce + range check on sensor readings , ,  Transfer ,  Shift financial or operational exposure to a specialist party (never transfers safety ethics!) ,  Buy certified UL power supply module with vendor warranty instead of designing AC mains in-house , ,  Accept ,  Consciously tolerate low-impact risk with explicit owner sign-off and monitoring ,  Accept minor cosmetic enclosure scuffing during field maintenance ,
+
+Mitigation vs. contingency, triggers, and residual risk Mitigation plan: Proactive actions taken now to lower likelihood or impact. Trigger metric & contingency plan: A measurable warning signal (e.g., “false-alarm rate > 1% in bench burn-in”) that activates a pre-planned fallback (switching to a shielded cable harness). Residual risk & secondary risk: Even after mitigation, some residual risk remains—and a mitigation can create a secondary risk (adding heavy software filtering reduces false alarms but could eat into your 2-second latency budget!). That is why risk monitoring continues through sustainment.
+
+Your turn Why must a team continue monitoring a risk after implementing a mitigation? Rewrite the vague entry “Cellular outage” into a proper If [condition], then [consequence] risk statement for the city bike-share dispatch system, and specify one mitigation and one trigger metric.
 
 Complex example
 

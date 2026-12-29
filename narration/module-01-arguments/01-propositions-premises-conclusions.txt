@@ -1,30 +1,34 @@
 Objective
 
-A proposition is a statement that can be true or false. An argument is a set of propositions in which one or more premises are offered as support for a conclusion. Understanding that distinction is the first step in recognising and analysing arguments.
+A proposition is a declarative statement that can be true or false. An argument is a set of propositions in which one or more premises are offered as support for a conclusion. Separating what is being claimed from the reasons offered for it is the foundation of recognising and analysing arguments—and of auditing requirements, incident reports, and AI-generated prose.
 
 What counts as an argument?
 
-An argument needs a support relationship, not just several statements placed next to one another: Premises give reasons or evidence for a claim. The conclusion is the claim those reasons are meant to support. The premises need not be true, and the argument need not be good; those are separate questions.
+Placing several true statements next to one another does not create an argument. An argument requires an intended support relationship: Premises supply reasons, data, rules, or assumptions meant to justify another claim. The conclusion is the claim those premises are meant to establish. Whether the premises are true and whether the support is good are separate questions you answer after reconstructing the structure.
 
-A question, command, or isolated description is not automatically an argument. An explanation can also look similar: an explanation tells us why something is the case, while an argument tries to establish that a claim should be accepted.
+Questions (“Did the lock fail?”), commands (“Reboot the controller!”), and isolated reports are not arguments. The trickiest look-alike is an explanation:
 
-Worked example
+,  Feature ,  Argument ,  Explanation , , ---, ---, ---, ,  Goal ,  Convince you that a claim should be accepted ,  Tell you why an already accepted fact happened , ,  Typical clue ,  Disputed or future-facing claim (“we should recall batch 4”) ,  Settled observation (“the server crashed because disk hit 100%”) , ,  Role of “because” ,  Introduces a premise supporting a conclusion ,  Introduces a cause of a known event ,
 
-“The battery shall shut down below 10% because otherwise the cells may be damaged.”
+Indicator words like therefore, thus, so, and hence often mark conclusions; because, since, and given that often mark premises. Treat them as clues, not mechanical rules: “since” can also mean time (“since Tuesday”), and many real-world arguments omit indicator words entirely.
 
-The conclusion is the shutdown requirement. The reason about possible cell damage is the premise. We can reconstruct the argument as: Premise: Otherwise, the cells may be damaged. Conclusion: The battery shall shut down below 10%.
+Worked examples
 
-The word “because” is a useful clue, but indicator words are only clues. Read the whole passage to see what is being supported.
+Single-step argument (energy monitor): “The battery shall shut down below 10% because otherwise the cells may be damaged.” Premise: Operating below 10% may damage the cells. Implicit premise: The system should prevent cell damage. Conclusion: The battery shall shut down below 10%.
+
+Chained sub-argument (CI/CD release pipeline): “The staging load test exceeded our 300 ms latency limit, so the caching patch is not ready for production. Therefore, we should postpone Friday’s release.”
+
+Here an intermediate claim acts as both a conclusion of the first step and a premise for the final decision: Premise 1: Staging load tests exceeded the 300 ms latency limit. Sub-conclusion / Premise 2: The caching patch is not ready for production. Main conclusion: We should postpone Friday’s release.
 
 Analyse before you judge
 
-When you encounter a passage, ask: What is the main claim? Which statements offer support for it? Is an important premise left implicit? Can I rewrite the passage as a short premise–conclusion structure?
+When you read a passage, reconstruct it in four steps before agreeing or disagreeing: Ask what main claim or action the author wants you to accept. List the explicit statements offered as support. Surface any implicit premise needed to bridge the gap. Rewrite the passage in clean premise–conclusion order.
 
-For example, “Every sensor in mode A transmits. Sensor S is in mode A, so S transmits” has two premises and the conclusion “S transmits.” The support comes from the claimed connection between the premises and conclusion.
+For example, “Every sensor in mode A transmits. Sensor S is in mode A, so S transmits” has two premises and the conclusion “S transmits.”
 
 Your turn
 
-Find the conclusion and premises in: “The controller logged an event because its input changed. Therefore, the input change should be investigated.”
+Find the main conclusion, any sub-conclusion, and the premises in: “The controller logged an event because its input changed. Therefore, the input change should be investigated.” Notice how “because” works in the first sentence.
 
 Complex example
 

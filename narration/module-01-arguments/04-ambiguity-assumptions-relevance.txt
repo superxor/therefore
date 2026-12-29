@@ -1,22 +1,32 @@
 Objective
 
-Words such as “fast,” “safe,” and “all” can be ambiguous. Hidden assumptions can make an argument invalid or irrelevant. Good analysis makes the intended meaning and missing support explicit before judging the argument.
+Real-world arguments—in design reviews, policy memos, and AI drafts—rarely fail because of pure textbook syntax. They fail because key words shift meaning, crucial assumptions stay hidden, or premises drift off topic. Before judging an argument, clarify its language and surface its missing support.
+
+Three language traps: vagueness, lexical ambiguity, and structural ambiguity
+
+Not all unclear wording fails in the same way:
+
+,  Problem ,  What it means ,  Example ,  How to repair , , ---, ---, ---, ---, ,  Vagueness ,  Borderline cases exist with no sharp cutoff ,  “The display is fast” or “battery lasts long” ,  Add measurable conditions, units, and pass/fail thresholds , ,  Lexical ambiguity ,  One word has multiple distinct meanings ,  “The lock is secure” (physically bolted, or cryptographically authenticated?) ,  Define or replace the ambiguous term , ,  Structural ambiguity ,  Grammar allows two different groupings ,  “Operators may inspect logs and reset alerts when authorized” (does when authorized cover both actions or only reset?) ,  Split or parenthesize the clauses explicitly ,
+
+When a word silently switches meaning halfway through an argument, that creates equivocation—the argument looks valid on the surface only because one word is doing two incompatible jobs.
+
+Hidden assumptions and the Principle of Charity
+
+Most everyday arguments are enthymemes: they leave a connecting premise unstated. Consider: “Everyone in our district uses this bike-dock latch, so it must be safe.”
+
+To connect the premise (“everyone uses it”) to the conclusion (“it is safe”), the argument needs an unstated assumption: if a latch is widely adopted, it is safe. Once written down, that hidden premise is easy to test—and often false (legacy hardware can be popular simply because it was cheap).
+
+Apply the Principle of Charity when supplying missing premises: choose the most reasonable, faithful assumption the author likely intended rather than a cartoonish straw man. Even after charity, if the best available assumption is false or irrelevant, the argument fails.
 
 Worked example
 
-“The monitor is fast” is incomplete until we specify fast at what task, under what load, and measured how. A better version is: “Under 100 simulated operating cycles, the system completes 99 cycles without a safety-critical fault.”
+“The monitor is fast” is too vague to evaluate or test. Specifying the task, load, and threshold produces a testable claim: “Under 100 simulated outage cycles at 500 lux, the monitor displays the low-charge alarm within 2 seconds on at least 99 cycles.” Now we know what evidence would confirm or refute it.
 
-Now the claim has a measurable condition and evidence can be sought.
-
-Find and repair weak support
-
-When analysing an argument: Identify ambiguous terms and choose the intended meaning. Name any unstated premise that the conclusion needs. Check whether each premise is relevant to that conclusion. Rewrite the argument with the missing support made visible.
-
-For example, “Everyone uses this design, so it must be safe” relies on an unstated assumption that popularity is evidence of safety. That assumption may be false; relevant safety test results are needed instead.
+Find and repair weak support Pin down vague or ambiguous terms with observable meanings. Write out every unstated premise required for the conclusion to follow. Check whether each premise is actually relevant to the conclusion (popularity, seniority, or tone are rarely technical evidence). Rewrite the argument so its strongest testable form is visible.
 
 Your turn
 
-Make “The system is reliable” testable by adding a measure and conditions.
+A fleet proposal claims: “Our bike-share rebalancing service is reliable and handles peaks smoothly.” Identify two vague terms and rewrite the claim into a testable statement with explicit conditions and a measurable threshold.
 
 Complex example
 

@@ -86,23 +86,80 @@
       
     </p>
     
-    <p class="lesson-summary">Compare designs against requirements using explicit criteria.</p>
+    <p class="lesson-summary">Compare candidate architectures with screening gates, anchored Pugh/weighted matrices, and sensitivity checks.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 6.8: Decision Analysis &amp; Trade Studies) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A trade study compares alternatives against requirements and decision criteria, records assumptions, and examines sensitivity.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Compare wired and wireless displays using safety, cost, reliability, and installation effort. Mandatory requirements come before weighted preferences.</p>
-<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A decision should survive reasonable assumptions</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Mandatory</th><th scope="col">Base score</th><th scope="col">Sensitivity question</th></tr></thead><tbody><tr><th scope="row">Wired</th><td class="visual-level-good">Pass</td><td class="visual-level-neutral">78</td><td class="visual-level-neutral">Does ranking change with cost weights?</td></tr><tr><th scope="row">Wireless</th><td class="visual-level-good">Pass</td><td class="visual-level-neutral">84</td><td class="visual-level-info">Does installation effort change the choice?</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Mandatory compliance is screened before weighted preferences are compared.</figcaption></figure>
+<p>In Module 5.3 you learned how to structure uncertain choices with decision trees and Value of Information. Here we apply <strong>engineering trade studies</strong> to select among competing system architectures when multiple technical criteria (safety, cost, power, mass, maintainability) pull in opposite directions. A good trade study makes the selection auditable—and catches hidden bias before millions are spent.</p>
+<h2 id="five-step-engineering-trade-study-workflow">Five-step engineering trade-study workflow</h2>
+<ol>
+<li><strong>Generate genuinely distinct alternatives (3+):</strong> Avoid “straw-man” trade studies where one beloved design is compared against two obviously terrible options. Include a <strong>baseline / status-quo</strong> option when one exists.</li>
+<li><strong>Apply mandatory pass/fail screening FIRST:</strong> Eliminate (or flag for redesign) any alternative that violates a hard requirement (safety, legal privacy, environmental operating range). Never let a cheap price average out a failed safety constraint.</li>
+<li><strong>Define independent, requirement-linked criteria &amp; anchored rubrics:</strong> Assign weights summing to 100% <em>before</em> scoring options, and anchor every score (<code>1</code> = barely acceptable, <code>3</code> = meets target, <code>5</code> = exceeds target with margin) to real numbers so scores are not arbitrary feelings.</li>
+<li><strong>Score and inspect (Pugh or weighted matrix):</strong> Compare weighted totals alongside a <strong>Pugh concept matrix</strong> (<code>+</code>, <code>0</code>, <code>-</code> relative to a baseline) to see <em>which</em> criteria drive the gap—sometimes combining the best traits of two options creates a superior hybrid!</li>
+<li><strong>Run a sensitivity check:</strong> Perturb the top two weights by ±15% and swap pessimistic vs. optimistic estimates. If the winner flips easily, the decision is fragile—gather better data (prototype or test) rather than trusting a 0.2-point victory.</li>
+</ol>
+<h2 id="worked-example-energy-monitor-display-link-wired-vs-wi-fi-vs-sub-ghz-rf">Worked example: Energy monitor display link (Wired vs. Wi-Fi vs. Sub-GHz RF)</h2>
+<p>Mandatory screen: must alert during home AC &amp; router outage. <strong>Wi-Fi-only</strong> fails screening unless paired with local fallback. Remaining compliant options:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+<th>Option A: Wired RS-485 (Score / Weighted)</th>
+<th>Option B: Sub-GHz RF + Battery (Score / Weighted)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outage reliability</td>
+<td>40%</td>
+<td>5 (wired, no RF drop) → <strong>2.00</strong></td>
+<td>4 (tested 99.5% link) → <strong>1.60</strong></td>
+</tr>
+<tr>
+<td>Installation effort</td>
+<td>25%</td>
+<td>2 (drill wall conduit) → <strong>0.50</strong></td>
+<td>5 (mount in 10 min) → <strong>1.25</strong></td>
+</tr>
+<tr>
+<td>Unit BOM cost</td>
+<td>20%</td>
+<td>4 (USD 6) → <strong>0.80</strong></td>
+<td>3 (USD 14) → <strong>0.60</strong></td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>15%</td>
+<td>4 (no display battery) → <strong>0.60</strong></td>
+<td>3 (swap cell every 2 yr) → <strong>0.45</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>3.90</strong></td>
+<td><strong>3.90 (Tie!)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice what the matrix reveals: it is a dead heat! Shifting <em>Installation effort</em> up by just 5% makes Option B win for retrofit homes, while shifting <em>Reliability</em> up favors Option A for new construction. The table clarifies the real architectural question instead of hiding it.</p>
+<figure class="visual-figure visual-bars" data-visual data-visual-kind="bars"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Weighted trade-study score comparison (energy monitor display)</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 700 212" role="img" aria-labelledby="visual-90-title visual-90-description"><title id="visual-90-title">Weighted trade-study score comparison (energy monitor display)</title><desc id="visual-90-description">Weighted trade-study score comparison (energy monitor display)</desc><defs><marker id="visual-90-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><text x="12" y="38" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">Wired RS-485 (total)</tspan></text><rect x="200" y="20" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="20" width="330.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="38" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">3.90 / 5.00</tspan></text><text x="12" y="86" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">Sub-GHz RF + Battery</tspan></text><rect x="200" y="68" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="68" width="330.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="86" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">3.90 / 5.00</tspan></text><text x="12" y="134" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">Wired reliability part</tspan></text><rect x="200" y="116" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="116" width="169.23076923076923" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="134" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">2.00 (40% wt)</tspan></text><text x="12" y="182" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">RF install ease part</tspan></text><rect x="200" y="164" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="164" width="105.76923076923077" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="182" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">1.25 (25% wt)</tspan></text></svg></div><ul class="visual-notes"><li>Mandatory outage-alert screening eliminates Wi-Fi-only before weighted scoring begins.</li></ul><figcaption class="visual-caption" aria-live="polite">After screening out noncompliant Wi-Fi-only, Wired RS-485 and Sub-GHz RF tie at 3.90—making sensitivity analysis decisive.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why examine sensitivity?</p>
-<details><summary>Solution</summary><p>It shows whether the preferred alternative depends on fragile estimates or weighting choices.</p></details>
+<ol>
+<li>Why must criterion weights and scoring anchors be defined <em>before</em> scoring the candidate designs?</li>
+<li>What does it tell you if flipping one uncertain weight by 10% reverses the winning design?</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Setting weights and numeric rubrics beforehand prevents teams from subconsciously tweaking weights afterwards to justify their preferred design (<strong>confirmation bias / weight gaming</strong>).</li>
+<li>It signals a <strong>sensitive (fragile) decision</strong>: the options are close enough that your choice hinges on an assumption rather than clear superiority, warranting a focused prototype, stakeholder clarification, or hybrid design.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Compare wired and wireless displays for an existing home. A mandatory constraint says no new wiring may be installed. The wired option requires new wiring and is eliminated; wireless and hybrid comply. Using benefit scores where higher is better, wireless scores 9 for cost and 8 for reliability; hybrid scores 6 for cost and 10 for reliability. Initially cost has weight 60% and reliability 40%; later cost has 30% and reliability 70%. Which compliant option is preferred in each case?</p>
@@ -201,32 +258,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> A trade study compares…</legend>
+  <legend><span class="qnum">1.</span> Why should criterion weights and numeric scoring anchors be fixed BEFORE scoring the candidate designs?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Only prices</span>
+      <span>To prevent confirmation bias and post-hoc weight gaming toward a favorite design</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Alternatives against explicit criteria</span>
+      <span>Because weights can never be tested for sensitivity afterward</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only proofs</span>
+      <span>Because every criterion must always have equal weight</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only stakeholders</span>
+      <span>To avoid documenting assumptions</span>
     </label>
     
 
@@ -241,32 +298,104 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Mandatory requirements should…</legend>
+  <legend><span class="qnum">2.</span> Option A scores 5 on Reliability (weight 0.40), 2 on Installation (0.25), 4 on Cost (0.20), and 4 on Maintainability (0.15). What is Option A’s weighted total score?</legend>
+
+  
+    <label class="quiz-opt">
+      <span class="quiz-num-label">Your answer:</span>
+      <input class="quiz-num" type="number" step="any" name="q_q2"
+        value="">
+    </label>
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Order the five steps of a rigorous engineering trade study.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q3">
+      
+      <li data-index="0">
+        <span class="order-text">Run sensitivity checks on key weights and uncertain estimates</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">Apply mandatory pass/fail requirement screening to eliminate noncompliant options</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Generate genuinely distinct alternatives (including a baseline where applicable)</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Define independent criteria, weights, and anchored scoring rubrics, then score options</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q3" value="">
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> If shifting one criterion weight by 5% flips the trade-study winner, what is the best engineering conclusion?</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="radio" name="q_q4" value="0"
         >
-      <span>Be traded away for score</span>
+      <span>Hide the sensitivity test from stakeholders</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="radio" name="q_q4" value="1"
         >
-      <span>Disqualify noncompliant alternatives</span>
+      <span>The options are closely matched on current evidence—clarify stakeholder priorities, prototype, or explore a hybrid option</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="radio" name="q_q4" value="2"
         >
-      <span>Be ignored</span>
+      <span>Pick whichever option has the longest acronym</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="radio" name="q_q4" value="3"
         >
-      <span>Be converted to opinions</span>
+      <span>Drop all mandatory constraints</span>
     </label>
     
 

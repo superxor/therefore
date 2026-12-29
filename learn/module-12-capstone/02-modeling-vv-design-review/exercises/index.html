@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercises &middot; Capstone II: Modeling, V&amp;V, risk, and design review &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../../static/style.css">
+  <link rel="stylesheet" href="../../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../../static/quiz.js"></script>
+  <script defer src="../../../../static/worksheets.js"></script>
+  <script defer src="../../../../static/visuals.js"></script>
+  <script defer src="../../../../static/tts.js"></script>
+  <script defer src="../../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-12-capstone/02-modeling-vv-design-review/exercises", "moduleId": "module-12-capstone", "slug": "02-modeling-vv-design-review", "kind": "exercises", "root": "../../../../", "next": {"moduleId": "module-13-ai-augmented", "slug": "01-frame-before-generating"}};</script>
+  <script defer src="../../../../static/data.js"></script>
+  <script defer src="../../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../../review/index.html">Review</a>
+      <a href="../../../../glossary/index.html">Glossary</a>
+      <a href="../../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Capstone II: Modeling, V&amp;V, risk, and design review</a>
+    <span class="sep">/</span>
+    Exercises
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Capstone design review defense</h1>
+    <p class="lesson-meta">
+      1 exercise &middot;
+      hints are tiered &mdash; open them only as long as stuck &middot;
+      write-exercises save your text and grade against the rubric
+    </p>
+  </header>
+
+  <form method="post" action="index.html"
+        class="quiz-form" data-static-action="/learn/module-12-capstone/02-modeling-vv-design-review/exercises">
+    
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> Write a concise 4-part design review brief defending whether MetroCycle Dispatch is ready for a 2-van pilot: (1) traceability closure summary, (2) top unresolved failure mode and mitigation, (3) one verification vs. validation distinction, and (4) explicit go/no-go pilot exit criteria.</legend>
+
+  
+    <p class="quiz-order-hint">Write your proof or answer here. Save it before
+      revealing the model; grade yourself against the rubric afterwards.</p>
+    <textarea class="write-area" name="q_e1" rows="8"
+      placeholder="Your proof…"></textarea>
+    
+    <div class="write-rubric">
+      <p class="rubric-title">Rubric — check what your writing achieved:</p>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_0" value="on"
+          >
+        <span>Connects needs, requirements, design, and tests (traceability closure)</span>
+      </label>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_1" value="on"
+          >
+        <span>Names a concrete failure mode with detection and mitigation</span>
+      </label>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_2" value="on"
+          >
+        <span>Clearly distinguishes staging verification from operational validation</span>
+      </label>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_3" value="on"
+          >
+        <span>Defines measurable pilot exit criteria and rollback/safety boundary</span>
+      </label>
+      
+    </div>
+    
+    
+    <details class="write-model">
+      <summary>Show model proof / solution</summary>
+      <div class="prose"><ol>
+<li>Traceability: Needs N1–N4 map to R1–R4, subsystem allocations, and IADT verification tests with zero orphan requirements. 2. Top failure mode: Stuck dock-count sensors can hide empty stations; mitigated by cross-checking ride-start telemetry and raising SensorSuspect after 20 min of peak silence. 3. V&amp;V distinction: Staging tests verify 10 s ingest and 5 km/h UI locks, while the 2-van pilot validates whether drivers can safely follow prompts and actually reduce empty-station minutes under live traffic. 4. Exit criteria: ≥ 20% reduction in empty tier-1 station minutes, zero R3/R4 violations, and tested rollback before scaling to all 6 vans.</li>
+</ol></div>
+    </details>
+    
+  
+
+  
+  <div class="hint-tier">
+    
+    <details>
+      <summary>Hint 1</summary>
+      <p>Anchor your brief on concrete requirements (R1–R4) and measurable thresholds rather than vague assurances.</p>
+    </details>
+    
+    <details>
+      <summary>Hint 2 (outline)</summary>
+      <p>Explain what only live operation—not lab tests—can reveal about driver workflow and traffic.</p>
+    </details>
+    
+  </div>
+  
+
+  
+</fieldset>
+
+    <button class="btn btn-primary" type="submit">Check answers &amp; save work</button>
+  </form>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

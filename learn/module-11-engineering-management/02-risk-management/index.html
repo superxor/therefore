@@ -82,27 +82,74 @@
       Lesson 2 of 3 in this module
       
       
-      
+      <a class="badge badge-quiz" href="exercises/index.html">exercises</a>
       <a class="badge badge-quiz" href="#worksheet">worksheet</a>
     </p>
     
-    <p class="lesson-summary">Identify, assess, mitigate, and monitor technical risk.</p>
+    <p class="lesson-summary">Write condition–consequence risk statements, choose response strategies, and monitor residual risk.</p>
     
     
-    <p class="reading">Read: Systems Engineering Body of Knowledge — https://sebokwiki.org/</p>
+    <p class="reading">Read: SEBoK: Risk Management Process — https://sebokwiki.org/wiki/Risk_Management</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Risk management identifies uncertain events that could affect objectives, assesses likelihood and impact, and tracks mitigation.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Risk: sensor noise causes false alarms. Mitigation: filtering and range checks. Monitor: false-alarm rate in tests.</p>
-<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Risk is a continuing management process</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Mitigation</th><th scope="col">Monitor</th><th scope="col">Residual risk</th></tr></thead><tbody><tr><th scope="row">Sensor noise → false alarms</th><td class="visual-level-good">Filtering + range checks</td><td class="visual-level-warn">False-alarm rate in tests</td><td class="visual-level-neutral">Remaining false-alarm risk</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Identify → assess → mitigate → monitor. Mitigation does not necessarily eliminate risk.</figcaption></figure>
+<p>An <strong>issue</strong> is a problem happening right now; a <strong>risk</strong> is an <em>uncertain future event</em> that would hurt safety, performance, cost, or schedule if it occurs. Effective <strong>risk management</strong> extends Module 5.2 (likelihood, consequence, and tail risk) into a continuous engineering loop: <strong>Identify → Analyze → Plan Response → Track &amp; Monitor</strong>.</p>
+<h2 id="writing-precise-risk-statements-if-condition-then-consequence">Writing precise risk statements (<code>If [condition], then [consequence]</code>)</h2>
+<p>Vague risk-register entries like “Sensor risk” or “Schedule problem” are unactionable. Use explicit <strong>conditional syntax</strong> (straight from Module 3.2!):
+- Weak: “Sensor noise.”
+- Strong: “<strong>If</strong> unshielded clamp-sensor wiring picks up inverter switching noise in garages (<strong>condition</strong>), <strong>then</strong> false low-battery alarms will exceed 5/week and cause homeowners to disable the unit (<strong>consequence</strong>).”</p>
+<p>Score each risk on both <strong>Likelihood</strong> (1–5) and <strong>Consequence / Severity</strong> (1–5), remembering that high-severity safety hazards demand mandatory action even at low likelihood.</p>
+<h2 id="four-risk-response-strategies">Four risk-response strategies</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Avoid</strong></td>
+<td>Eliminate the root cause by changing architecture or scope</td>
+<td>Replace wireless-only alarm with local wired buzzer so Wi-Fi outages cannot silence alerts</td>
+</tr>
+<tr>
+<td><strong>Mitigate</strong></td>
+<td>Reduce likelihood or soften consequence through engineering controls</td>
+<td>Add hardware low-pass filter + 3-sample debounce + range check on sensor readings</td>
+</tr>
+<tr>
+<td><strong>Transfer</strong></td>
+<td>Shift financial or operational exposure to a specialist party (never transfers <em>safety ethics</em>!)</td>
+<td>Buy certified UL power supply module with vendor warranty instead of designing AC mains in-house</td>
+</tr>
+<tr>
+<td><strong>Accept</strong></td>
+<td>Consciously tolerate low-impact risk with explicit owner sign-off and monitoring</td>
+<td>Accept minor cosmetic enclosure scuffing during field maintenance</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mitigation-vs-contingency-triggers-and-residual-risk">Mitigation vs. contingency, triggers, and residual risk</h2>
+<ul>
+<li><strong>Mitigation plan:</strong> Proactive actions taken <em>now</em> to lower likelihood or impact.</li>
+<li><strong>Trigger metric &amp; contingency plan:</strong> A measurable warning signal (e.g., “false-alarm rate &gt; 1% in bench burn-in”) that activates a pre-planned fallback (switching to a shielded cable harness).</li>
+<li><strong>Residual risk &amp; secondary risk:</strong> Even after mitigation, some <strong>residual risk</strong> remains—and a mitigation can create a <strong>secondary risk</strong> (adding heavy software filtering reduces false alarms but could eat into your 2-second latency budget!). That is why risk monitoring continues through sustainment.</li>
+</ul>
+<figure class="visual-figure visual-timeline" data-visual data-visual-kind="timeline"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Continuous systems-engineering risk loop</h3></div><ol class="visual-timeline" aria-label="Continuous systems-engineering risk loop"><li><span class="visual-step-number">1</span><span>Identify: write actionable ‘If [condition], then [consequence]’ risk statements</span></li><li><span class="visual-step-number">2</span><span>Analyze: score likelihood and severity against mandatory safety acceptability thresholds</span></li><li><span class="visual-step-number">3</span><span>Respond: choose Avoid, Mitigate, Transfer, or Accept and define contingency triggers</span></li><li><span class="visual-step-number">4</span><span>Monitor: track trigger metrics, residual risk, and secondary risks through sustainment</span></li></ol><ul class="visual-notes"><li>High-severity safety risks require elimination or independent guards even at low likelihood.</li></ul><figcaption class="visual-caption" aria-live="polite">Risk management does not stop at mitigation—monitor trigger metrics, drift, and residual or secondary risks.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why monitor a risk after mitigation?</p>
-<details><summary>Solution</summary><p>Mitigation may fail or conditions may change, so residual risk needs continuing attention.</p></details>
+<ol>
+<li>Why must a team continue monitoring a risk <em>after</em> implementing a mitigation?</li>
+<li>Rewrite the vague entry “Cellular outage” into a proper <strong><code>If [condition], then [consequence]</code></strong> risk statement for the city bike-share dispatch system, and specify one mitigation and one trigger metric.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Mitigations can prove less effective than modeled, field conditions can drift, and mitigations can introduce new <strong>secondary risks</strong>; continuous monitoring verifies that <strong>residual risk</strong> stays within acceptable bounds.</li>
+<li><strong>Risk:</strong> “If downtown cellular towers drop connectivity for &gt; 5 minutes during rush hour, then van tablets will lose live station counts and dispatchers will route vans to already-full docks.” <strong>Mitigation:</strong> Cache last-known routes + display <code>Offline</code> timestamp banner + fallback voice dispatch. <strong>Trigger:</strong> Heartbeat loss &gt; 180 s on ≥ 2 vans simultaneously.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Sensor noise can cause false alarms. Filtering and range checks are proposed as mitigations. Assess the risk before and after mitigation, define residual risk, and choose monitoring evidence.</p>
@@ -138,32 +185,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Risk assessment considers…</legend>
+  <legend><span class="qnum">1.</span> Which risk statement uses proper actionable conditional syntax?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Likelihood and impact</span>
+      <span>Sensor risk</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Only visual style</span>
+      <span>If unshielded sensor wiring picks up inverter switching noise, then false alarms will exceed 5/week and cause users to disable the monitor</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only proof length</span>
+      <span>We hope nothing breaks</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only stakeholder count</span>
+      <span>Schedule might be tight</span>
     </label>
     
 
@@ -178,34 +225,126 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Residual risk is…</legend>
+  <legend><span class="qnum">2.</span> Replacing a Wi-Fi-only outage alarm with a local wired buzzer eliminates the router-outage failure path completely. Which risk-response strategy is this?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Risk remaining after mitigation</span>
+      <span>Avoid</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Risk that was deleted</span>
+      <span>Accept</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>A proof step</span>
+      <span>Ignore</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>A system boundary</span>
+      <span>Transfer</span>
     </label>
     
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Why must teams continue tracking risks AFTER applying a mitigation? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Residual risk still remains and must stay within acceptable bounds</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Field conditions or usage patterns can drift over time</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>A mitigation can introduce a secondary risk (e.g., heavy filtering adding alarm latency)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Because mitigations never work</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Order the four continuous steps of the systems-engineering risk management loop.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q4">
+      
+      <li data-index="0">
+        <span class="order-text">Track triggers, residual risk, and mitigation effectiveness continuously</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">Identify uncertain risk events in condition–consequence form</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Plan response strategy (avoid, mitigate, transfer, accept) and contingency triggers</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Analyze likelihood, severity/consequence, and safety thresholds</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q4" value="">
 
   
 

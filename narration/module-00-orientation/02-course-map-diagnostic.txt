@@ -1,8 +1,18 @@
-How to use the course Move through the reasoning modules first when possible. The systems modules then reuse argument analysis, quantifiers, counterexamples, evidence, and decision criteria.
+How to use the course
 
-Diagnostic Try to classify this argument without looking ahead: “All sensors in mode A send data. Sensor S is in mode A. Therefore S sends data.” You do not need to score yourself; notice whether you can identify the premises and conclusion.
+This course is organized into four connected tracks that build on one another rather than sitting in separate silos:
 
-Your turn Choose one topic you find confusing. Save a note and return to it after the related checkpoint.
+,  Track ,  Modules ,  What you build ,  How later modules reuse it , , ---, ---, ---, ---, ,  Orientation ,  Module 0 ,  Baseline map and habits ,  Sets the claim-and-evidence lens , ,  Logical Reasoning ,  Modules 1–5 ,  Argument analysis, induction, propositional & predicate logic, proof, Bayes, risk ,  Supplies precision for requirements, interfaces, testing, and trade-offs , ,  Systems Engineering ,  Modules 6–12 ,  Boundaries, ConOps, requirements, architecture, modeling, V&V, management, capstone ,  Gives realistic engineering problems where logic prevents expensive mistakes , ,  AI-Augmented ,  Module 13 ,  Problem framing, claim-level auditing, calibration, critical-path planning, AI V&V ,  Applies independent reasoning when AI drafts fluent but unverified artifacts ,
+
+Move through Modules 1–5 first whenever possible. You do not need to memorize jargon before practising: every lesson pairs an explanation and visual example with a short check, a multi-step complex example, and interactive quizzes or worksheets.
+
+Baseline diagnostic
+
+Try answering these four untimed prompts from instinct before looking ahead. Do not worry about score—notice which parts feel solid and which feel fuzzy: Deduction (M1–M4): “All sensors in mode A send data. Sensor S is in mode A. Therefore S sends data.” What are the premises, what is the conclusion, and could the premises be true while the conclusion is false? Induction & probability (M2, M5): A factory tests 20 bike-share locks from Monday’s morning shift and all 20 pass. Does that guarantee locks built next month will pass in freezing rain? Why or why not? Requirements & systems (M6–M12): A stakeholder asks for a clinic dashboard that is “fast and intuitive.” Why can an engineering team not verify that sentence as written? AI verification (M13): An AI assistant produces a confident, three-paragraph proof and cites two standards you have not read. What should you check before putting that text into a design review?
+
+Your turn
+
+Choose the one diagnostic prompt above that felt least clear to you. Save a short note below naming what you want to be able to do by the end of that track, then revisit the note after finishing the corresponding module.
 
 Complex example
 

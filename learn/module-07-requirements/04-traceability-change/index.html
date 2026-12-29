@@ -86,23 +86,42 @@
       <a class="badge badge-quiz" href="#worksheet">worksheet</a>
     </p>
     
-    <p class="lesson-summary">Link needs, requirements, design, and tests while controlling change.</p>
+    <p class="lesson-summary">Maintain bidirectional traceability from needs to tests and assess change impact rigorously.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 6.5: Configuration &amp; Requirements Traceability) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Traceability records relationships among stakeholder needs, requirements, design elements, and verification evidence.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Need N7 → requirement R12 → controller design D4 → verification test T9.</p>
-<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A traceability chain</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 705 270" role="img" aria-labelledby="visual-84-title visual-84-description"><title id="visual-84-title">A traceability chain</title><desc id="visual-84-description">A traceability chain</desc><defs><marker id="visual-84-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-84-arrow)"></line><line x1="435.0" y1="49.0" x2="480.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-84-arrow)"></line><line x1="480.34" y1="74.18" x2="199.66" y2="148.82" class="visual-arrow" marker-end="url(#visual-84-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Need N7</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Requirement R12</tspan></text><rect x="490" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="575" y="49" class="visual-node-label" text-anchor="middle"><tspan x="575" dy="0">Design D4</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Test T9</tspan></text></svg></div><ul class="visual-notes"><li>Change control records approved changes and their rationale.</li></ul><figcaption class="visual-caption" aria-live="polite">Follow links forward for impact and backward for justification.</figcaption></figure>
+<p>Requirements change on almost every real project—a regulation updates, a supplier discontinues a chip, or a user pilot uncovers a missed edge case. Without <strong>traceability</strong> and <strong>change control</strong>, a single late edit silently invalidates tests, breaks interfaces, or leaves orphaned code behind.</p>
+<h2 id="bidirectional-traceability-forward-and-backward">Bidirectional traceability: forward and backward</h2>
+<p>A <strong>Requirements Traceability Matrix (RTM)</strong> links artifacts in both directions:
+<code>Stakeholder Need N7 ↔ System Requirement R12 ↔ Subsystem Design D4 ↔ Interface ICD-2 ↔ Verification Test T9</code></p>
+<p>Checking <strong>both</strong> directions catches two completely different defects:
+- <strong>Forward trace (Need → Req → Design → Test):</strong> Catches <strong>omissions</strong>. A need with no requirement means a promised capability was dropped; a requirement with no test means an unverified claim is about to ship.
+- <strong>Backward trace (Test / Design / Req → Need or ADR):</strong> Catches <strong>orphans and gold-plating</strong>. A requirement or feature that traces to <em>no</em> stakeholder need and <em>no</em> approved architectural decision wastes budget and adds failure modes without delivering value.</p>
+<p>Notice the logical parallel to Module 1: traceability is the <strong>argument reconstruction</strong> of an engineering project—every design feature must cite the premise (need or decision) that justifies its existence.</p>
+<h2 id="controlled-change-management-impact-analysis-before-approval">Controlled change management: impact analysis before approval</h2>
+<p>Once requirements are <strong>baselined</strong> (approved at SRR/PDR), changes move through a structured <strong>Change Request (CR)</strong> rather than hallway edits:
+1. <strong>Describe the proposed change and rationale:</strong> What is changing, and what new evidence justifies it?
+2. <strong>Run a traceability impact analysis:</strong> Follow every link from the modified requirement to affected subsystems, interfaces, budgets (power/latency/cost), risks, user docs, and regression tests.
+3. <strong>Review and decide (CCB / Technical Lead):</strong> Approve, reject, or defer with explicit cost/schedule impact.
+4. <strong>Update baseline and re-verify:</strong> Increment version numbers and re-run affected tests so artifacts never drift out of sync.</p>
+<h2 id="worked-example-one-small-change-four-ripple-effects">Worked example: one small change, four ripple effects</h2>
+<p>Changing R12 on the home energy monitor from “alarm within 2 s” to “alarm within 500 ms” looks like editing one digit in a spreadsheet. Tracing R12 reveals four cascading impacts: the sensor sampling interval (D2) must double in frequency, increasing battery draw (affecting R4 battery life), requiring a faster controller–display baud rate (ICD-2), and invalidating timing test T9.</p>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A traceability chain</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 705 270" role="img" aria-labelledby="visual-86-title visual-86-description"><title id="visual-86-title">A traceability chain</title><desc id="visual-86-description">A traceability chain</desc><defs><marker id="visual-86-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-86-arrow)"></line><line x1="435.0" y1="49.0" x2="480.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-86-arrow)"></line><line x1="480.34" y1="74.18" x2="199.66" y2="148.82" class="visual-arrow" marker-end="url(#visual-86-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Need N7</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Requirement R12</tspan></text><rect x="490" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="575" y="49" class="visual-node-label" text-anchor="middle"><tspan x="575" dy="0">Design D4</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Test T9</tspan></text></svg></div><ul class="visual-notes"><li>Change control records approved changes and their rationale.</li></ul><figcaption class="visual-caption" aria-live="polite">Follow links forward for impact and backward for justification.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why assess impact before changing a requirement?</p>
-<details><summary>Solution</summary><p>A change can affect design elements, interfaces, risks, and tests linked through traceability.</p></details>
+<ol>
+<li>What specific defect does <strong>backward</strong> traceability catch that <strong>forward</strong> traceability misses?</li>
+<li>Before approving a request to shorten the bike-share telemetry interval from 60 s to 5 s, name three linked artifacts you would inspect in an impact analysis.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Backward traceability catches <strong>orphan requirements and gold-plating</strong>—features, code, or requirements that trace to no stakeholder need or approved design decision.</li>
+<li>Any three of: cellular data cost &amp; battery-life budget on solar docks, Telemetry Ingest throughput/database sizing, interface rate limits/ICD, and load-test verification scripts.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>A proposed change moves the low-charge threshold from 10% to 15%. Traceability links need N7 to requirement R12, design D4, and test T9; a risk and a display interface also depend on R12. Determine the impact and update process.</p>
@@ -138,32 +157,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Traceability links…</legend>
+  <legend><span class="qnum">1.</span> What specific defect does BACKWARD traceability (Requirement/Design → Need or ADR) catch that forward traceability alone misses?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Only premises</span>
+      <span>Missing test cases</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Needs, requirements, design, and evidence</span>
+      <span>Orphan requirements and gold-plating that serve no real stakeholder need or approved architectural decision</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only test cases</span>
+      <span>Slow CPU clock speed</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Truth values</span>
+      <span>Missing unit conversions</span>
     </label>
     
 
@@ -178,32 +197,124 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> A requirements change should trigger…</legend>
+  <legend><span class="qnum">2.</span> Order the controlled change-management sequence for a baselined requirement.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q2">
+      
+      <li data-index="0">
+        <span class="order-text">Review cost/risk impact and decide (approve, reject, or defer)</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">Update baseline versions and re-run affected regression tests</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Document the proposed change and supporting rationale</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Run a bidirectional traceability impact analysis across design, interfaces, budgets, and tests</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q2" value="">
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Tightening R12 alarm latency from 2 s to 500 ms can ripple into which linked artifacts? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="checkbox" name="q_q3" value="0"
         >
-      <span>Impact analysis</span>
+      <span>Sensor sampling rate and battery-life budget</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="checkbox" name="q_q3" value="1"
         >
-      <span>Deletion of tests</span>
+      <span>Controller–display interface baud rate (ICD)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="checkbox" name="q_q3" value="2"
         >
-      <span>A new boundary for no reason</span>
+      <span>Verification timing test procedure T9</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="checkbox" name="q_q3" value="3"
         >
-      <span>Removal of trace links</span>
+      <span>None—requirements never affect other subsystems</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> In a Requirements Traceability Matrix, a stakeholder need with ZERO linked requirements indicates:</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>A forward-trace omission where a promised capability may never be built</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>An over-tested subsystem</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Perfect traceability closure</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>A redundant backup sensor</span>
     </label>
     
 

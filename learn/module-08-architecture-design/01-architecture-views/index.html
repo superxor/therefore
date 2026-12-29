@@ -86,23 +86,75 @@
       
     </p>
     
-    <p class="lesson-summary">Represent structure, behavior, and rationale from useful perspectives.</p>
+    <p class="lesson-summary">Distinguish architecture from detailed design, use multiple viewpoints, and record ADRs.</p>
     
     
-    <p class="reading">Read: Systems Engineering Body of Knowledge — https://sebokwiki.org/</p>
+    <p class="reading">Read: SEBoK: System Architecture — https://sebokwiki.org/wiki/System_Architecture</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Architecture is the fundamental organization of a system embodied in elements, relationships, and principles. Different views serve different audiences.</p>
+<p><strong>System architecture</strong> is the fundamental organization of a system—its major elements, their relationships, interfaces, and governing design principles. Whereas <strong>detailed design</strong> settles local choices inside one component (variable names, screw sizes, internal helper functions), <strong>architecture</strong> settles the cross-cutting, <strong>hard-to-reverse decisions</strong> that govern safety, latency, cost, and evolution across the whole system.</p>
+<h2 id="why-one-diagram-is-never-enough-architectural-views">Why one diagram is never enough: architectural views</h2>
+<p>No single drawing can cleanly show who uses a system, what transformations it performs, how software maps onto hardware, and why alternatives were rejected. Instead, architects maintain a small set of consistent <strong>views</strong>, each tailored to specific stakeholder concerns:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Viewpoint</th>
+<th>Primary question answered</th>
+<th>Typical artifact</th>
+<th>Main audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operational / Context</strong></td>
+<td>How do external actors interact with the system?</td>
+<td>Context diagram, ConOps</td>
+<td>Sponsors, users, regulators</td>
+</tr>
+<tr>
+<td><strong>Functional / Behavioral</strong></td>
+<td>What functions transform inputs into outputs over time?</td>
+<td>Functional flow, state/sequence diagrams</td>
+<td>Systems engineers, testers</td>
+</tr>
+<tr>
+<td><strong>Logical / Structural</strong></td>
+<td>What major subsystems exist and what interfaces link them?</td>
+<td>Block diagram, N2/ICD</td>
+<td>Subsystem leads, integrators</td>
+</tr>
+<tr>
+<td><strong>Physical / Deployment</strong></td>
+<td>What hardware, cloud nodes, enclosures, and networks host those elements?</td>
+<td>Deployment / physical block diagram</td>
+<td>Hardware, ops, safety, manufacturing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keeping views <strong>consistent</strong> matters: every function in the behavioral view must map to an element in the logical/physical view, and every interface crossing a boundary must agree across diagrams.</p>
+<h2 id="capturing-rationale-architecture-decision-records-adrs">Capturing rationale: Architecture Decision Records (ADRs)</h2>
+<p>Diagrams show <em>what</em> the architecture looks like today; an <strong>Architecture Decision Record (ADR)</strong> records <em>why</em> it looks that way—preventing future teams from accidentally undoing a hard-won safety or cost trade-off. A lightweight 1-page ADR has five fields:
+1. <strong>Context:</strong> The problem, requirements, and constraints in force.
+2. <strong>Decision:</strong> The architectural choice selected.
+3. <strong>Alternatives considered:</strong> At least two serious options and why they were rejected.
+4. <strong>Consequences &amp; derived requirements:</strong> New trade-offs, risks, or costs accepted.
+5. <strong>Reversal triggers:</strong> What new evidence would justify revisiting this decision.</p>
 <h2 id="worked-example">Worked example</h2>
-<p>A context view shows the monitor and user; an internal view shows controller and battery; a decision record explains why one architecture was chosen.</p>
+<p>For the home energy monitor, a <strong>context view</strong> shows the monitor between the electrical panel and homeowner; a <strong>logical view</strong> separates Sensor, Controller, Battery, and Display; and <strong>ADR-003</strong> records choosing a local wired buzzer over Wi-Fi-only mobile alerts because outages frequently knock out home routers (reversing only if mandatory cellular backup is funded).</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Different views, different concerns</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Shows</th><th scope="col">Primary concern</th></tr></thead><tbody><tr><th scope="row">Context</th><td class="visual-level-info">System and environment</td><td class="visual-level-neutral">Scope and interactions</td></tr><tr><th scope="row">Internal</th><td class="visual-level-info">Elements and interfaces</td><td class="visual-level-neutral">Structure and responsibilities</td></tr><tr><th scope="row">Decision record</th><td class="visual-level-good">Why this architecture</td><td class="visual-level-neutral">Rationale and trade-offs</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Views are representations for particular concerns, not decorative alternatives.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why need more than one view?</p>
-<details><summary>Solution</summary><p>Different views expose different stakeholders’ concerns and make different properties visible.</p></details>
+<ol>
+<li>Why do systems engineers maintain multiple architectural views instead of putting everything onto one master diagram?</li>
+<li>Give one example of an <strong>architectural</strong> decision versus a <strong>detailed design</strong> decision for a clinic alert system.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Different stakeholders need to inspect different properties (external scope, timing behavior, hardware allocation, safety isolation); crowding all concerns onto one drawing makes every concern unreadable.</li>
+<li><strong>Architectural:</strong> Choosing on-premise local alert routing with redundant power vs. cloud-only routing (hard to reverse, governs outage safety). <strong>Detailed design:</strong> Choosing the exact CSS color hex or internal sorting algorithm inside the dashboard table.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>For the monitor, prepare a context view, an internal block view, an alarm sequence view, and a decision record comparing wired and wireless displays. Explain which stakeholder concern each view addresses and how inconsistencies are detected.</p>
@@ -138,32 +190,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> An architectural view is…</legend>
+  <legend><span class="qnum">1.</span> What best distinguishes an architectural decision from a detailed design decision?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>A random drawing</span>
+      <span>Architecture governs cross-cutting, hard-to-reverse system structure and quality attributes; detailed design settles local internal choices</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>A representation for a particular concern</span>
+      <span>Architecture applies only to buildings, not software</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>A proof</span>
+      <span>Detailed design is always decided before requirements</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>A premise</span>
+      <span>Architectural decisions never need documentation</span>
     </label>
     
 
@@ -178,32 +230,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Architecture should preserve…</legend>
+  <legend><span class="qnum">2.</span> Which fields belong inside a concise Architecture Decision Record (ADR)? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="checkbox" name="q_q2" value="0"
         >
-      <span>Only appearance</span>
+      <span>Context, governing requirements, and constraints</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="checkbox" name="q_q2" value="1"
         >
-      <span>Requirement-linked decisions and rationale</span>
+      <span>Chosen decision plus serious alternatives considered and why they were rejected</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="checkbox" name="q_q2" value="2"
         >
-      <span>Only source code</span>
+      <span>Accepted consequences, derived requirements, and reversal triggers</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="checkbox" name="q_q2" value="3"
         >
-      <span>Only test data</span>
+      <span>Only the final diagram with zero rationale</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which architectural viewpoint best answers ‘What hardware nodes, enclosures, and networks host our subsystems?’</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Physical / Deployment view</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>Glossary view</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>Budget invoice view</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>Marketing persona view</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Why must multiple architectural views be checked for cross-view consistency?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>So every function in the behavioral view allocates to a real element and every interface agrees across diagrams</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>So every diagram uses the exact same shapes regardless of meaning</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>So stakeholders only read one diagram</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Because SysML forbids more than two views</span>
     </label>
     
 

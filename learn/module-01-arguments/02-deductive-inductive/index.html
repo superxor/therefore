@@ -86,52 +86,71 @@
       
     </p>
     
-    <p class="lesson-summary">Distinguish necessary support from support by evidence.</p>
+    <p class="lesson-summary">Distinguish deductive necessity, inductive evidence, and abductive explanation.</p>
     
+    
+    <p class="reading">Read: Introduction to Logic and Critical Thinking (Ch. 1 &amp; 4) — https://open.umn.edu/opentextbooks/textbooks/introduction-to-logic-and-critical-thinking</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Deductive arguments claim that the conclusion <strong>must follow</strong> if the premises are true. Inductive arguments claim that the premises make the conclusion <strong>probable</strong>, but do not guarantee it.</p>
-<h2 id="deductive-and-inductive-reasoning">Deductive and inductive reasoning</h2>
+<p>Not every good argument tries to prove its conclusion with mathematical certainty. <strong>Deductive</strong> arguments claim that the conclusion <strong>must follow</strong> if the premises are true. <strong>Inductive</strong> arguments claim that the premises make the conclusion <strong>probable</strong> based on observed evidence. A closely related third pattern—<strong>abductive reasoning</strong> (inference to the best explanation)—selects the hypothesis that best explains surprising observations.</p>
+<h2 id="three-modes-of-support">Three modes of support</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Kind</th>
-<th>What the premises are supposed to do</th>
-<th>Typical question</th>
+<th>Mode</th>
+<th>What the premises claim to do</th>
+<th>Effect of new evidence</th>
+<th>Typical evaluation question</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Deductive</td>
-<td>Establish the conclusion necessarily</td>
-<td>Is the argument valid? Are its premises true?</td>
+<td><strong>Deductive</strong></td>
+<td>Guarantee the conclusion necessarily</td>
+<td>Cannot overturn a valid deduction (only challenge a premise)</td>
+<td>Could the premises be true while the conclusion is false?</td>
 </tr>
 <tr>
-<td>Inductive</td>
-<td>Provide evidence for a probable conclusion</td>
-<td>Are the premises strong enough and representative?</td>
+<td><strong>Inductive</strong></td>
+<td>Make the conclusion probable from patterns or samples</td>
+<td><strong>Defeasible:</strong> new data can strengthen or weaken support</td>
+<td>Is the sample large, representative, and unbiased?</td>
+</tr>
+<tr>
+<td><strong>Abductive</strong></td>
+<td>Identify the most plausible explanation for observed facts</td>
+<td><strong>Defeasible:</strong> a better rival hypothesis can replace it</td>
+<td>Does this explain all the facts better than rival causes?</td>
 </tr>
 </tbody>
 </table></div>
-<p>“Deductive” describes the relationship the argument claims, not a guarantee that the argument is actually valid. Likewise, an inductive argument can provide weak or strong support.</p>
+<p>Notice two frequent misconceptions:
+- Calling an argument “deductive” describes the <strong>kind of support it aims for</strong>, not whether it succeeds. A deductive argument can still be invalid.
+- Inductive and abductive arguments are <strong>not</strong> failed deductions. In science, medicine, and systems engineering, we rarely have complete deductive axioms for the physical world; well-supported inductive and abductive reasoning is often the strongest evidence available.</p>
+<h2 id="why-abduction-matters-in-engineering-and-ai-review">Why abduction matters in engineering and AI review</h2>
+<p>When a city bike-share station stops accepting returns at 08:15, engineers do not deduce the fault from pure axioms. They observe symptoms (power LED on, cellular signal weak, local logs intact), list rival hypotheses (SIM outage, firmware deadlock, antenna loose), and prefer the explanation that accounts for all observations with the fewest ad-hoc assumptions—then test predictions that separate the rivals. Auditing an AI diagnosis uses the exact same habit: ask <em>what other hypothesis could explain the same facts?</em></p>
 <h2 id="worked-examples">Worked examples</h2>
 <ul>
-<li>“All A are B; x is A; therefore x is B” is deductive: if both premises are true, the conclusion cannot be false.</li>
-<li>“Every sampled battery passed; therefore all batteries will pass” is inductive: the conclusion goes beyond the sample and depends on the sampling evidence.</li>
-<li>“This sample had 98% success; the process is probably reliable” is also inductive. Its conclusion is probabilistic rather than guaranteed.</li>
+<li><strong>Deductive:</strong> “All A are B; x is A; therefore x is B.” If both premises are true, the conclusion cannot be false.</li>
+<li><strong>Inductive (generalization):</strong> “Every sampled battery from batch 12 passed; therefore batch 12 batteries will probably meet the 8-hour spec.” The conclusion goes beyond the tested units and depends on sampling quality.</li>
+<li><strong>Inductive (statistical):</strong> “This sample had 98% success across 500 cycles; the process is probably reliable.”</li>
+<li><strong>Abductive (diagnosis):</strong> “Latency spiked only after the 14:00 database index change and returned to normal after rollback; the index change is the best explanation for the spike.”</li>
 </ul>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Necessary support versus evidence-based support</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Claim about support</th><th scope="col">Evaluation</th></tr></thead><tbody><tr><th scope="row">Deductive</th><td class="visual-level-info">Conclusion must follow if premises are true</td><td class="visual-level-neutral">Check validity, then premise truth</td></tr><tr><th scope="row">Inductive</th><td class="visual-level-good">Conclusion is probable given evidence</td><td class="visual-level-neutral">Check relevance, sampling, and strength</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Deductive validity and inductive strength are different questions.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Classify each argument and say what kind of evaluation it needs:</p>
-<ol>
-<li>“If the sensor is connected, the controller receives a reading. The sensor is connected; therefore the controller receives a reading.”</li>
-<li>“Ninety percent of the sampled devices passed; therefore the production process is probably reliable.”</li>
-</ol>
-<details><summary>Solution</summary><p>1 is deductive: check validity by asking whether the conclusion must follow, then check whether the premises are true. 2 is inductive: check sample quality, relevance, and strength of support rather than demanding a guarantee.</p></details>
+<p>Classify each argument as <strong>deductive</strong>, <strong>inductive</strong>, or <strong>abductive</strong>, and state the key check it requires:
+1. “If the sensor is connected, the controller receives a reading. The sensor is connected; therefore the controller receives a reading.”
+2. “Ninety percent of 200 randomly sampled bike locks passed freeze testing; therefore the fleet locks are probably cold-weather ready.”
+3. “Three separate wards lost pager alerts right after the roof repeater lost power; therefore the repeater outage is the best explanation for the missed alerts.”</p>
+<details><summary>Solution</summary><ol>
+<li><strong>Deductive:</strong> Check validity (the form <em>If P then Q; P; therefore Q</em> is valid), then verify both premises in fact.</li>
+<li><strong>Inductive:</strong> Check sample representativeness, test realism, and whether 90% meets the required reliability threshold—not whether it guarantees 100%.</li>
+<li><strong>Abductive:</strong> Check whether rival explanations (such as a simultaneous software push or carrier outage) were ruled out and whether restoring repeater power restored alerts.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Classify and evaluate: (1) “Every sensor in mode A passed; S is a mode-A sensor; therefore S passed.” (2) “Ninety percent of sampled devices passed; therefore the production process is probably reliable.” (3) “If power is connected, the light is on; the light is on; therefore power is connected.”</p>
@@ -156,7 +175,7 @@
 
   
   <section class="quiz" id="quiz">
-    <h2>Deductive and inductive arguments check</h2>
+    <h2>Deductive, inductive, and abductive arguments check</h2>
     
     
 
@@ -167,32 +186,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> A deductive argument claims that…</legend>
+  <legend><span class="qnum">1.</span> Which statement best describes a deductive argument?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>The conclusion is certainly true</span>
+      <span>Its conclusion is always factually true</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>The premises guarantee the conclusion if true</span>
+      <span>It claims the conclusion must follow necessarily if the premises are true</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>The sample is large</span>
+      <span>It relies on polling a large sample</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>The conclusion is probable</span>
+      <span>It selects the simplest hypothesis for a bug</span>
     </label>
     
 
@@ -207,32 +226,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Which argument is inductive?</legend>
+  <legend><span class="qnum">2.</span> ‘Latency spiked right after the 14:00 index change and vanished after rollback; therefore the index change is the best explanation for the spike.’ Which mode of reasoning is this?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>All humans are mortal; Socrates is human</span>
+      <span>Deductive proof</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>If it rains, the ground is wet; it rained</span>
+      <span>Abductive reasoning (inference to the best explanation)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Most sampled devices worked; this batch probably works</span>
+      <span>Formal contradiction</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>A is B and B is A</span>
+      <span>Circular definition</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which properties apply to inductive and abductive arguments? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>They are defeasible—new evidence can strengthen or weaken the conclusion</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Their conclusions go beyond strict deductive certainty</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>They are essential in science, fault diagnosis, and operational validation</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>They are automatically fallacious because they lack 100% proof</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> ‘98% of 400 randomly sampled battery packs across four lots passed thermal cycling; therefore the production lot is probably compliant.’ What is the right evaluation check?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Demand a mathematical guarantee with zero exceptions</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Check sample representativeness, test realism, and whether 98% meets the required reliability threshold</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Reject it immediately because 400 is not all packs</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Check only whether the conclusion sounds confident</span>
     </label>
     
 

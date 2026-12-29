@@ -1,8 +1,22 @@
-Objective Risk is commonly assessed using likelihood and consequence. Expected value weights outcomes by their probabilities.
+Objective
 
-Worked example A design with a 10% chance of a loss of USD 100 has expected loss USD 10, before considering other outcomes: expected loss = 0.10 × USD 100 = USD 10.
+Every engineering choice carries uncertain outcomes. Risk combines the likelihood of an unwanted event with its consequence (impact). Expected value (EV) summarizes a distribution of uncertain payoffs as a single probability-weighted average: EV = Σ (pᵢ × vᵢ) Knowing how to compute expected value—and knowing exactly when expected value is not enough—prevents both wasteful over-engineering and reckless safety bets.
 
-Your turn Why is expected value alone insufficient for safety?
+Multi-outcome expected value (worked examples)
+
+Single-event expected loss: A monitor design with a 10% chance of a loss of USD 100 and a 90% chance of USD 0 has expected loss 0.10 × USD 100 + 0.90 × USD 0 = USD 10.
+
+Comparing two multi-outcome options (bike-share fleet maintenance): Option A (reactive repair): 70% chance of normal month (USD 200 cost), 25% chance of moderate breakdown wave (USD 800), 5% chance of major hub outage (USD 3,000). Expected cost = 0.70(200) + 0.25(800) + 0.05(3,000) = 140 + 200 + 150 = USD 490. Option B (preventive inspection): Fixed USD 380 inspection + 95% chance of USD 50 minor parts + 5% chance of USD 600 failure. Expected cost = 380 + 0.95(50) + 0.05(600) = 380 + 47.5 + 30 = USD 457.50.
+
+Option B wins on both lower expected cost and drastically smaller worst-case exposure (USD 980 vs. USD 3,000).
+
+Why expected value alone is insufficient for safety
+
+Expected value assumes you can average many independent trials and survive any single bad draw. Three real-world conditions break that assumption: Catastrophic / irreversible tail risk: A 0.01% chance of a fatal electrical fire (valued at USD 10,000,000) has the same expected loss (USD 1,000) as a 10% chance of a USD 10,000 cosmetic recall—yet no ethical engineer treats them as equivalent. Ruin & non-ergodicity: A system or company that fails once catastrophically does not get to play the next 999 rounds to realize the average. Model uncertainty: When probabilities of rare faults are poorly known, multiplying a guessed 0.0001 by a massive harm hides huge uncertainty behind false numerical precision.
+
+For this reason, engineering teams pair expected value with a risk matrix (plotting likelihood against severity) and hard safety acceptability thresholds—high-severity hazards require independent safeguards or redesign even when their probability looks tiny.
+
+Your turn Why is expected value alone insufficient for safety-critical decisions? Compare two cloud backup plans over a year: Plan X costs USD 0 upfront with a 2% chance of a USD 40,000 data-loss incident; Plan Y costs USD 600 upfront with a 0.1% chance of a USD 40,000 incident. Compute the expected annual cost of each.
 
 Complex example
 

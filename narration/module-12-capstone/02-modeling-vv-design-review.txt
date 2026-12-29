@@ -1,0 +1,31 @@
+Objective
+
+A design package is only half finished once requirements and architecture exist. To earn approval to build and deploy MetroCycle Dispatch, you must model its behavior under failure, prove how every requirement will be verified, design an operational validation pilot, capture residual risks, and defend your design against adversarial questioning.
+
+Step 1: State modeling and fault analysis (FMEA + Fault Tree)
+
+Model each rebalancing job as an explicit state machine: Idle → Assigned → EnRoute → Loading → Completed (plus Aborted and StaleHold). Checking every state × event cell reveals edge cases prose hides—for instance, what happens if a station fills up while a van is EnRoute? Without an explicit transition (EnRoute + StationRecovered → Reassign), drivers waste trips to full docks.
+
+Next, run a concise Failure Modes and Effects Analysis (FMEA) on critical interfaces:
+
+,  Element ,  Failure mode ,  System effect ,  Detection ,  Mitigation , , ---, ---, ---, ---, ---, ,  Station sensor ,  Stuck count reports 10 bikes when dock is empty ,  Dispatch skips empty station; commuter complaints ,  Cross-check dock count against ride-start stream ,  Flag SensorSuspect if 0 starts during peak for 20 min , ,  Cellular link ,  10-minute outage at hub ,  Tablet shows outdated route ,  Heartbeat timeout > 180 s ,  Cache last valid route + display Offline banner , ,  Optimizer ,  Sends two vans to same station ,  Wasted capacity, missed nearby shortage ,  Reservation lock in Fleet State Store ,  Atomic job assignment with 15-min lease ,
+
+Connect this to logic via a mini Fault Tree: “Driver distracted in motion” occurs if (SpeedSensorFailed AND ManualLockBypassed) OR UIUpdateIgnoredLock. An AND gate means redundancy protects you; an OR gate marks a single-point failure demanding immediate redesign.
+
+Step 2: Verification matrix (IADT) and operational validation
+
+Link every requirement to an appropriate verification method (Inspection, Analysis, Demonstration, Test) and an observable pass criterion: R1 (10 s telemetry ingest, 99%): Test — inject 10,000 simulated station packets across realistic jitter and verify p99 ingest latency ≤ 10 s. R2 (NeedsRepair excluded within 30 s): Test — flag 20 bikes across active stations and assert rentable stock decrements within 30 s (plus boundary check at 29 s / 31 s). R3 (Zero rider PII on tablet): Inspection + Test — inspect API schema and run automated regex/schema scan on 5,000 captured tablet payloads. R4 (Lock UI above 5 km/h): Demonstration + Test — bench-simulate GPS speed sweep 0→20→0 km/h and verify lock/unlock hysteresis.
+
+Verification alone proves you built the system right. Validation asks whether you built the right system: run a 2-week shadow-mode pilot on 2 vans during real weekday rush hours, measuring both empty-station minutes and driver cognitive load, before rolling out to all 6 vans.
+
+Step 3: Adversarial design review
+
+A strong design review does not celebrate slides—it hunts for counterexamples, broken traceability, and unstated assumptions. Ask four closing questions: Does every requirement trace backward to a stakeholder need and forward to a verification test (traceability closure)? Which single-point failures remain, and who signed off on the residual risk? What quantitative assumption (traffic speed, cellular uptime, false-flag rate) would flip our architecture choice if wrong by 2×? What is our rollback plan if the pilot increases empty-station time?
+
+Your turn
+
+Complete the V&V and Risk worksheet below, then write your short design-review defense in the written exercise. Identify one validation risk that bench tests of R1–R4 would miss.
+
+Complex example
+
+During the Critical Design Review for MetroCycle Dispatch, a reviewer asks: “All four requirements R1–R4 passed automated tests in staging. Why can we not skip the 2-week pilot and deploy to all 120 stations Monday morning?” Construct a structured, evidence-based response connecting logical reasoning, sampling, and V&V.

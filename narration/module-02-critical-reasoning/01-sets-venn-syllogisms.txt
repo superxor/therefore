@@ -1,8 +1,22 @@
-Objective Sets group objects. “All A are B” means A ⊆ B; “some A are B” means A ∩ B ≠ ∅; “no A are B” means A ∩ B = ∅.
+Objective
 
-Worked example If all sensors in mode A transmit, then the mode-A sensor set is contained in the transmitting set. A non-transmitting mode-A sensor would be a counterexample.
+Sets let us represent categories cleanly and test categorical arguments visually without relying on gut feel. In set notation, the four classical categorical claims translate directly:
 
-Your turn What does “some A are B” allow?
+,  Form ,  Pattern ,  Set notation ,  Visual rule on a Venn diagram , , ---, ---, ---, ---, ,  Universal affirmative (A) ,  All A are B ,   A B  ( A B to the power of c = ) ,  Shade the part of A outside B (it is empty) , ,  Universal negative (E) ,  No A are B ,  A ∩ B = ∅ ,  Shade the overlap between A and B (it is empty) , ,  Particular affirmative (I) ,  Some A are B ,  A ∩ B ≠ ∅ ,  Place an X inside the overlap of A and B , ,  Particular negative (O) ,  Some A are not B ,   A B to the power of c is not equal to  ,  Place an X in the part of A outside B ,
+
+In logic, “some” always means “at least one.” Saying “some A are B” (A ∩ B ≠ ∅) does not imply that some A are not B—it leaves open whether all A are B. Likewise, “no A are B” means A ∩ B = ∅: the two sets share zero members.
+
+Testing a 3-term syllogism with a Venn diagram
+
+A categorical syllogism links three sets (minor term  S , major term  P , and middle term  M ) using two premises and a conclusion. To test validity with three overlapping circles: Diagram only the premises—never draw the conclusion. Draw universal (shaded) premises before particular (X) premises, because shading may eliminate one side of a region and force where the X must sit. If an X could go in either of two unshaded sub-regions, place the X on the border line between them to record your uncertainty. Inspect the result: the syllogism is valid if and only if the conclusion is already forced by the diagram.
+
+Worked examples
+
+Valid syllogism (Barbara): Premise 1: All mode-A sensors ( A ) are transmitting devices ( B ). → Shade  A  outside  B . Premise 2: All calibrated units ( C ) are mode-A sensors ( A ). → Shade  C  outside  A . Check conclusion: “All calibrated units are transmitting devices.” Every remaining unshaded region of  C  lies inside  B , so the conclusion is forced. A non-transmitting mode-A sensor would be a counterexample to Premise 1.
+
+Invalid syllogism (undistributed middle): Premise 1: All critical alerts ( A ) trigger a buzzer ( B ). → Shade  A  outside  B . Premise 2: All battery warnings ( C ) trigger a buzzer ( B ). → Shade  C  outside  B . Proposed conclusion: “Therefore all battery warnings are critical alerts.” Looking at the diagram, the region of  C  inside  B  but outside  A  is still unshaded! Both groups share  B , so  C  does not have to sit inside  A .
+
+Your turn What does “some A are B” allow, and what single claim does it rule out? Test mentally or on paper: “No expired certificates are trusted. Some legacy gateways are not trusted. Therefore some legacy gateways have expired certificates.” Valid or invalid?
 
 Complex example
 

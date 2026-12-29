@@ -86,23 +86,82 @@
       
     </p>
     
-    <p class="lesson-summary">Model behavior over time and interactions between elements.</p>
+    <p class="lesson-summary">Model modal behavior, guard conditions, invalid transitions, and time-ordered message flows.</p>
     
     
-    <p class="reading">Read: OMG SysML — https://www.omg.org/sysml/</p>
+    <p class="reading">Read: OMG SysML: Behavioral Modeling (State Machines &amp; Sequence Diagrams) — https://www.omg.org/sysml/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A state machine shows states, events, and transitions. A sequence diagram shows how elements exchange messages over time.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Battery states: Normal → Low → Critical → Shutdown. Each arrow needs a triggering event and, where needed, a guard: for example, <code>low charge</code> triggers the Low state and an alarm message to the display. <code>Shutdown</code> is a terminal state unless further events are explicitly defined.</p>
-<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>States need events and guards</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Event</th><th scope="col">Next state</th><th scope="col">Guard / action</th><th scope="col">Invalid transition to reject</th></tr></thead><tbody><tr><th scope="row">Normal</th><td class="visual-level-neutral">low charge</td><td class="visual-level-info">Low</td><td class="visual-level-neutral">alarm requested</td><td class="visual-level-bad">Low without a low-charge event</td></tr><tr><th scope="row">Low</th><td class="visual-level-neutral">critical charge</td><td class="visual-level-warn">Critical</td><td class="visual-level-neutral">alarm remains active</td><td class="visual-level-bad">Critical without a critical-charge event</td></tr><tr><th scope="row">Critical</th><td class="visual-level-neutral">safe shutdown command</td><td class="visual-level-bad">Shutdown</td><td class="visual-level-bad">defined safe action</td><td class="visual-level-bad">Normal without recharge above 12%</td></tr></tbody></table></div><ul class="visual-notes"><li>A sequence diagram complements this by showing message exchanges over time.</li></ul><figcaption class="visual-caption" aria-live="polite">The arrows are not automatic: each transition needs a triggering event and, where needed, a guard.</figcaption></figure>
+<p>Static structure diagrams cannot tell you whether a system deadlocks when two events arrive out of order or ignores a low-battery interrupt during firmware update. Two behavioral models expose dynamic bugs early: <strong>state machines</strong> (how <em>one</em> entity moves between modes) and <strong>sequence diagrams</strong> (how <em>multiple</em> entities exchange messages over time).</p>
+<h2 id="state-machines-states-events-guards-and-actions">State machines: states, events, guards, and actions</h2>
+<p>Every transition arrow in a state machine follows the syntax <strong><code>event [guard] / action</code></strong>:
+- <strong>State:</strong> A stable mode with distinct behavior (e.g., <code>Normal</code>, <code>Low</code>, <code>Critical</code>, <code>Shutdown</code>).
+- <strong>Event:</strong> An incoming trigger (<code>charge_reading</code>, <code>charger_connected</code>, <code>timeout</code>).
+- <strong>Guard <code>[...]</code>:</strong> A boolean condition (Module 3!) that must be true for the transition to fire (<code>[charge &lt; 10%]</code>).
+- <strong>Action <code>/ ...</code>:</strong> An output performed during the transition (<code>/ send_alarm(critical)</code>).</p>
+<p><strong>Worked example — Energy monitor battery states:</strong> <code>Normal → Low → Critical → Shutdown</code>. When <code>charge_reading [charge &lt; 20%]</code> fires in <code>Normal</code>, the system enters <code>Low</code> and emits a warning. When <code>charge_reading [charge &lt; 10%]</code> fires in <code>Low</code>, it enters <code>Critical</code> and emits the loud alarm. <code>Shutdown</code> is a terminal safe state unless an explicit <code>charger_connected [voltage_ok]</code> recovery transition is defined.</p>
+<h2 id="completeness-checking-with-a-state-transition-table">Completeness checking with a State-Transition Table</h2>
+<p>Prose and arrows make it easy to forget weird combinations. Build a <strong>State × Event matrix</strong> and force every single cell to have an explicit answer—this is <strong>universal quantification (<code>∀state ∀event</code>)</strong> from Module 4 put to work!</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Current State</th>
+<th><code>charge &lt; 10%</code></th>
+<th><code>sensor_fault</code></th>
+<th><code>charger_connected</code></th>
+<th><code>manual_reset</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Normal</strong></td>
+<td>→ <code>Critical</code> / alarm</td>
+<td>→ <code>FaultSafe</code> / warn</td>
+<td>Stay <code>Normal</code></td>
+<td>Ignore (log)</td>
+</tr>
+<tr>
+<td><strong>Low</strong></td>
+<td>→ <code>Critical</code> / alarm</td>
+<td>→ <code>FaultSafe</code> / alarm</td>
+<td>→ <code>Normal</code> [charge ≥ 25%]</td>
+<td>Ignore (log)</td>
+</tr>
+<tr>
+<td><strong>Critical</strong></td>
+<td>Stay <code>Critical</code></td>
+<td>→ <code>Shutdown</code> / latch</td>
+<td>→ <code>Low</code> [charge ≥ 15%]</td>
+<td><strong>Forbidden</strong> (safety interlock!)</td>
+</tr>
+<tr>
+<td><strong>Shutdown</strong></td>
+<td>Ignore</td>
+<td>Ignore</td>
+<td>→ <code>Low</code> [self_test_ok]</td>
+<td>Ignore until charged</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice how filling the <code>Critical × manual_reset</code> cell immediately catches a potential safety bug—forbidding a user from resetting away a critical battery cutoff!</p>
+<h2 id="sequence-diagrams-interactions-latency-and-timeouts">Sequence diagrams: interactions, latency, and timeouts</h2>
+<p>A <strong>sequence diagram</strong> places subsystems across the top as vertical lifelines and draws horizontal arrows downward in time:
+<code>Sensor --(voltage_mV)--&gt; Controller --(alarm_JSON)--&gt; Display --(ack)--&gt; Controller</code>
+Always draw the <strong>alt / timeout path</strong> alongside the happy path: what does <code>Controller</code> do if <code>Display</code> fails to return <code>ack</code> within 300 ms? (Retry once, then fire the local hardware buzzer!)</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Battery modal state machine with guarded transitions</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-94-title visual-94-description"><title id="visual-94-title">Battery modal state machine with guarded transitions</title><desc id="visual-94-description">Battery modal state machine with guarded transitions</desc><defs><marker id="visual-94-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-94-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-94-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-94-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Normal (charge &gt;= 20%)</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="49" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Low [charge &lt; 20%] /</tspan><tspan x="295" dy="16">warn</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="49" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Critical [charge &lt; 10%]</tspan><tspan x="485" dy="16">/ alarm</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="49" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Shutdown [fault or</tspan><tspan x="675" dy="16">cutoff]</tspan></text></svg></div><ul class="visual-notes"><li>Manual reset is forbidden in Critical; recovery from Shutdown requires [charger_connected ∧ self_test_ok].</li></ul><figcaption class="visual-caption" aria-live="polite">Check every State x Event combination (including forbidden manual resets in Critical) before coding.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why model invalid transitions?</p>
-<details><summary>Solution</summary><p>They reveal missing guards, unsafe states, and unspecified behavior before implementation.</p></details>
+<ol>
+<li>Why is it essential to model <strong>invalid or unexpected transitions</strong> (like <code>manual_reset</code> during <code>Critical</code>) before writing code?</li>
+<li>In a bike-share dock state machine (<code>Available</code>, <code>LockedInUse</code>, <code>NeedsRepair</code>, <code>Offline</code>), name one missing guard condition that prevents a safety or billing bug.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Explicitly checking every state × event cell exposes missing guards, unsafe resets, unreachable recovery paths, and undefined behavior while fixes still cost minutes on paper instead of weeks in field recalls.</li>
+<li>Example: transitioning <code>Available → LockedInUse</code> must require guard <code>[payment_verified ∧ ¬repair_flagged]</code>, and <code>NeedsRepair → Available</code> must require <code>[technician_badge_verified]</code> so riders cannot accidentally return a broken bike to active stock.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Model battery states Normal, Low, Critical, and Shutdown. Normal → Low occurs when charge is below 10%; Low → Critical below 5%; Critical → Normal only after recharge above 12%; Normal, Low, or Critical → Shutdown on a shutdown command. What happens if charge rises from 4% to 11% while Critical, and how should display messages be modelled?</p>
@@ -138,32 +197,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> A state machine models…</legend>
+  <legend><span class="qnum">1.</span> In the state-transition syntax `event [guard] / action`, what is the role of `[guard]`?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>States, events, and transitions</span>
+      <span>A boolean condition that must evaluate true for the transition to fire</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Only premise truth</span>
+      <span>The name of the next state</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only cost</span>
+      <span>An optional decorative comment</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only stakeholders</span>
+      <span>The physical enclosure around the controller</span>
     </label>
     
 
@@ -178,32 +237,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> A sequence diagram emphasizes…</legend>
+  <legend><span class="qnum">2.</span> How does a complete State × Event transition table connect directly to Module 4 predicate logic?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Message exchanges over time</span>
+      <span>It enforces universal coverage (∀state ∀event), exposing unhandled or unsafe combinations like manual_reset during Critical</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Only physical cost</span>
+      <span>It proves every argument is inductive</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Only proof steps</span>
+      <span>It eliminates the need for states</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Only disposal</span>
+      <span>It replaces all interfaces</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> What is the primary strength of a Sequence Diagram compared with a State Machine?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Showing time-ordered message exchanges, latencies, and timeout/alt paths across multiple interacting subsystems</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>Listing component prices</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>Drawing Venn diagrams</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>Computing Bayes’ rule</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Which elements should a well-engineered sequence diagram include for a safety-critical alarm flow? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="0"
+        >
+      <span>Participating subsystem lifelines (Sensor, Controller, Display)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="1"
+        >
+      <span>Named, time-ordered messages and acknowledgments</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="2"
+        >
+      <span>Timeout / failure alternative (`alt`) path showing fallback buzzer behavior</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="3"
+        >
+      <span>Only the happy path, omitting all error handling</span>
     </label>
     
 

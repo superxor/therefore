@@ -1,8 +1,24 @@
-Objective To disprove ∀x P(x), one domain object for which P(x) is false is enough.
+Objective
 
-Worked example The claim “every operating mode passes the test” is disproved by one mode with a failed test.
+Testing can rarely prove a universal claim on its own, yet one valid counterexample immediately refutes it. To disprove ∀x P(x), you need only exhibit a single object c in the domain for which P(c) is false (matching the negation ∃x ¬P(x) from the previous lesson). In engineering, counterexample hunting is the logical backbone of boundary testing, fault injection, and auditing AI overgeneralizations.
 
-Your turn Does one counterexample disprove an existential claim?
+What makes a counterexample valid?
+
+A valid counterexample must pass two checks: In-domain: The object actually belongs to the stated domain (citing a broken desktop PC does not refute a claim about “connected battery monitors”). Falsifies the predicate: For a conditional claim ∀x (A(x) → B(x)), your counterexample must make A(c) true AND B(c) false. A case where A(c) is false does not disprove the conditional—it is merely irrelevant!
+
+Where counterexamples hide: a systematic search checklist
+
+Instead of guessing randomly, probe the four places universal claims usually break:
+
+,  Probe ,  What to try ,  Example claim refuted , , ---, ---, ---, ,  Boundary / threshold values ,  Exact cutoff ( [equation] ,  = 0 , max load, 1 ms below/above spec) ,  “Alerts fire below 10%” → fails at 9.9% due to integer rounding to 10 , ,  Empty, zero, or extreme states ,  Empty list, 0 bikes, 0°C, negative numbers, simultaneous events ,  “Average wait time is always defined” → divides by zero when 0 rides occurred , ,  Abnormal / off-nominal modes ,  Startup, reboot, low-power sleep, sensor disconnect ,  “Every operating mode passes the safety test” → fails during firmware-update mode , ,  Countermodels for argument forms ,  Keep the logical skeleton, pick a small domain making premises T and conclusion F ,  “If  P  then  Q ;  Q ; so  P ” → domain of numbers: if  x > 10  then  x > 0 ;  x = 3  satisfies  Q  but not  P  ,
+
+Worked examples Systems verification: A specification states “every operating mode passes the safety cutoff test.” Discovering that the monitor suppresses cutoffs during calibration mode gives a single counterexample that falsifies the universal claim—no matter how many nominal-mode runs passed. Mathematics & code: Claim: “For every real number  x ,  x to the power of 2 > x .” Counterexample:  x = 0.5  (in-domain, and  0.25 > 0.5 ), or  x = 0 , or  x = 1 .
+
+What a counterexample cannot disprove
+
+One counterexample refutes a universal claim (∀x), not an existential claim (∃x) or a statistical/probabilistic claim (“95% of runs succeed”). Showing that sensor 3 did not transmit does not disprove “at least one sensor transmits.”
+
+Your turn Does one failed test case disprove an existential claim ∃x P(x)? Why or why not? Find a concrete counterexample to: “For every integer  n , if  n to the power of 2  is divisible by 4, then  n  is divisible by 4.” Verify both parts of your counterexample.
 
 Complex example
 

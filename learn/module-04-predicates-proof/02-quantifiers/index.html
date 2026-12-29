@@ -86,28 +86,75 @@
       
     </p>
     
-    <p class="lesson-summary">Express ‘for all’ and ‘there exists’ precisely.</p>
+    <p class="lesson-summary">Express &#39;for all&#39; and &#39;there exists&#39; precisely without connective-scope bugs.</p>
     
+    
+    <p class="reading">Read: forall x: Calgary (Ch. 24–25: Quantifiers &amp; Translating FOL) — https://forallx.openlogicproject.org/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p><code>∀x P(x)</code> says every object in the domain has P. <code>∃x P(x)</code> says at least one object has P. These quantifiers are the core notation for formalising claims about collections.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>For a domain of batteries, <code>∀b Alarm(b)</code> means every battery triggers an alarm under the stated condition. <code>∃b Alarm(b)</code> needs only one witness.</p>
-<h2 id="quantifier-and-connective-scope">Quantifier and connective scope</h2>
-<p>The choice of connective matters:</p>
+<p>Quantifiers bind variables across a domain so we can make precise claims about collections:
+- <strong>Universal quantifier <code>∀x P(x)</code>:</strong> <em>every</em> object <code>x</code> in the domain satisfies <code>P(x)</code>.
+- <strong>Existential quantifier <code>∃x P(x)</code>:</strong> <em>at least one</em> object <code>x</code> in the domain satisfies <code>P(x)</code> (one <strong>witness</strong> suffices).</p>
+<h2 id="the-four-canonical-translations-and-the-two-classic-traps">The four canonical translations (and the two classic traps)</h2>
+<p>When a domain contains multiple kinds of objects (for instance, all events, or all batteries), we restrict a quantifier using a predicate. Choosing the wrong connective (<code>→</code> vs. <code>∧</code>) completely changes the meaning:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>English pattern</th>
+<th>Correct formula</th>
+<th>Why the other connective fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All $P$ are $Q$</strong></td>
+<td><code>∀x (P(x) → Q(x))</code></td>
+<td><code>∀x (P(x) ∧ Q(x))</code> falsely claims <em>every object in the domain</em> is a $P$!</td>
+</tr>
+<tr>
+<td><strong>Some $P$ are $Q$</strong></td>
+<td><code>∃x (P(x) ∧ Q(x))</code></td>
+<td><code>∃x (P(x) → Q(x))</code> is vacuously true as soon as <em>any</em> non-$P$ exists!</td>
+</tr>
+<tr>
+<td><strong>No $P$ are $Q$</strong></td>
+<td><code>∀x (P(x) → ¬Q(x))</code> (equiv. <code>¬∃x (P(x) ∧ Q(x))</code>)</td>
+<td><code>∀x ¬(P(x) → Q(x))</code> wrongly claims everything is a $P$ and not-$Q$</td>
+</tr>
+<tr>
+<td><strong>Some $P$ are not $Q$</strong></td>
+<td><code>∃x (P(x) ∧ ¬Q(x))</code></td>
+<td>Must assert a witness that both has $P$ and lacks $Q$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice the rule of thumb: <strong><code>∀</code> almost always pairs with <code>→</code></strong> (restricting the universal claim to objects that satisfy the condition), while <strong><code>∃</code> almost always pairs with <code>∧</code></strong> (asserting a concrete witness that satisfies both properties).</p>
+<h2 id="worked-examples-formalising-real-requirements">Worked examples: formalising real requirements</h2>
 <ul>
-<li>“All batteries are low” can be written <code>∀b LowCharge(b)</code> when the domain is all batteries.</li>
-<li>“All low batteries alarm” is <code>∀b(LowCharge(b) → Alarm(b))</code>, not <code>∀b(LowCharge(b) ∧ Alarm(b))</code>. The conditional restricts the claim to low batteries; the conjunction would incorrectly say every battery is both low and alarming.</li>
-<li>“Some battery is low” is <code>∃b LowCharge(b)</code>.</li>
+<li><strong>Battery domain:</strong> For a domain of all batteries, <code>∀b Alarm(b)</code> says every battery is alarming right now. “All low batteries alarm” is <code>∀b (LowCharge(b) → Alarm(b))</code>—the conditional applies the alarm requirement only to low batteries without claiming every battery is low. “Some battery is low” is <code>∃b LowCharge(b)</code>.</li>
+<li><strong>Audit logging requirement:</strong> “Every event is logged and no personal identifiers are logged.” Over a domain of system records with <code>Event(e)</code>, <code>Log(e)</code>, and <code>PersonalIdentifier(e)</code>:
+  <code>∀e (Event(e) → (Log(e) ∧ ¬PersonalIdentifier(e)))</code>
+  Again, the conditional keeps us from claiming every record in the universe is an event, while the inner conjunction enforces both logging and privacy.</li>
+<li><strong>Bike-share constraint:</strong> “No bike needing repair shall be rented” over a domain of bikes: <code>∀b (NeedsRepair(b) → ¬Rented(b))</code>, equivalently <code>¬∃b (NeedsRepair(b) ∧ Rented(b))</code>.</li>
 </ul>
+<h2 id="evidence-asymmetry-verification-vs-witness">Evidence asymmetry: verification vs. witness</h2>
+<p>Universal and existential claims demand opposite kinds of evidence:
+- To <strong>prove</strong> <code>∀x P(x)</code>, checking a few examples is never enough—you need exhaustive coverage of the domain or a general proof. To <strong>disprove</strong> it, one counterexample suffices.
+- To <strong>prove</strong> <code>∃x P(x)</code>, one verified <strong>witness</strong> suffices. To <strong>disprove</strong> it, you must rule out every object in the domain.</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Universal and existential evidence</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Evidence needed</th><th scope="col">Does one failing object disprove it?</th></tr></thead><tbody><tr><th scope="row">∀b Alarm(b)</th><td class="visual-level-info">Coverage or proof of every case</td><td class="visual-level-bad">Yes</td></tr><tr><th scope="row">∃b Alarm(b)</th><td class="visual-level-good">One witness</td><td class="visual-level-neutral">No—other witnesses may remain</td></tr><tr><th scope="row">∀b(Low(b) → Alarm(b))</th><td class="visual-level-info">Check every low battery</td><td class="visual-level-warn">Yes, if a low battery does not alarm</td></tr></tbody></table></div><ul class="visual-notes"><li>To refute ∃b Alarm(b), show that no battery alarms.</li></ul><figcaption class="visual-caption" aria-live="polite">The conditional in ‘all low batteries alarm’ restricts the claim to low batteries.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>What is the difference in evidence needed to establish a universal claim and an existential claim?</p>
-<details><summary>Solution</summary><p>A universal claim needs coverage of every case or a proof; an existential claim needs one witness. Checking one example can support an existential claim but cannot establish a universal one.</p></details>
+<ol>
+<li>What is the difference in evidence needed to establish a universal claim versus an existential claim?</li>
+<li>Formalise “Some urgent clinic alert was not acknowledged within 60 seconds” over a domain of alerts, using <code>Urgent(a)</code> and <code>Ack60(a)</code>. Explain why using <code>→</code> instead of <code>∧</code> would break the translation.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>A universal claim requires covering every element in the domain (or a general proof); an existential claim requires exhibiting a single verified witness.</li>
+<li><code>∃a (Urgent(a) ∧ ¬Ack60(a))</code>. Writing <code>∃a (Urgent(a) → ¬Ack60(a))</code> would be made true by a single <em>non-urgent</em> alert (since <code>F → anything</code> is <code>T</code>), even if every urgent alert was acknowledged on time!</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>For batteries, compare “All low batteries alarm” with “Some battery alarms.” Write both formulas and decide what evidence establishes or refutes each one.</p>
@@ -143,32 +190,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> ∃x P(x) requires…</legend>
+  <legend><span class="qnum">1.</span> Over a domain of all batteries, why is ∀b (LowCharge(b) ∧ Alarm(b)) a WRONG translation of ‘All low batteries alarm’?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Every object</span>
+      <span>It claims every battery in the domain is low AND alarming, rather than restricting the alarm claim to low batteries</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>At least one witness</span>
+      <span>Universal quantifiers cannot contain ∧</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>No objects</span>
+      <span>It says no battery alarms</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>A truth table</span>
+      <span>It only applies to one battery</span>
     </label>
     
 
@@ -183,32 +230,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> ∀x P(x) is falsified by…</legend>
+  <legend><span class="qnum">2.</span> Over a domain of all alerts, why is ∃a (Urgent(a) → ¬Ack60(a)) a WRONG translation of ‘Some urgent alert was not acknowledged within 60 s’?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>One counterexample</span>
+      <span>Because any single non-urgent alert makes Urgent(a) false and the conditional vacuously true!</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Two witnesses</span>
+      <span>Existential quantifiers cannot contain negation</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>A false predicate symbol</span>
+      <span>It requires every alert to be urgent</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>An empty proof</span>
+      <span>It is actually the exact right translation</span>
     </label>
     
 
@@ -223,32 +270,72 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">3.</span> Which formula says every object in the domain has P?</legend>
+  <legend><span class="qnum">3.</span> Which formulas accurately express ‘No bike needing repair shall be rented’ over a domain of bikes? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="0"
+      <input type="checkbox" name="q_q3" value="0"
         >
-      <span>∃x P(x)</span>
+      <span>∀b (NeedsRepair(b) → ¬Rented(b))</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="1"
+      <input type="checkbox" name="q_q3" value="1"
         >
-      <span>∀x P(x)</span>
+      <span>¬∃b (NeedsRepair(b) ∧ Rented(b))</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="2"
+      <input type="checkbox" name="q_q3" value="2"
         >
-      <span>¬P(x)</span>
+      <span>∀b (NeedsRepair(b) ∧ ¬Rented(b))</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="3"
+      <input type="checkbox" name="q_q3" value="3"
         >
-      <span>P(x) ∧ P(x)</span>
+      <span>∃b (NeedsRepair(b) → ¬Rented(b))</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> What is the evidence asymmetry between proving ∀x P(x) and proving ∃x P(x)?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Both require checking only one example</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>∀x P(x) requires covering the whole domain or a general proof, whereas ∃x P(x) requires one verified witness</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>∃x P(x) requires checking every object in the domain</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Neither can be disproved</span>
     </label>
     
 

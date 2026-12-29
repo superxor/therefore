@@ -86,23 +86,68 @@
       
     </p>
     
-    <p class="lesson-summary">Communicate system structure and transformation simply.</p>
+    <p class="lesson-summary">Communicate structure, flows, control gates, and model boundaries accurately.</p>
     
     
-    <p class="reading">Read: Systems Engineering Body of Knowledge — https://sebokwiki.org/</p>
+    <p class="reading">Read: SEBoK: System Modeling &amp; Functional Flow — https://sebokwiki.org/wiki/System_Modeling_Concepts</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Block diagrams show elements and relationships. Functional-flow diagrams show inputs being transformed into outputs.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Voltage and current sensors → measurement function → controller → alarm decision → display.</p>
-<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>From measurements to an alarm</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 430 430" role="img" aria-labelledby="visual-90-title visual-90-description"><title id="visual-90-title">From measurements to an alarm</title><desc id="visual-90-description">From measurements to an alarm</desc><defs><marker id="visual-90-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="205" y1="78" x2="205" y2="92" class="visual-arrow" marker-end="url(#visual-90-arrow)"></line><line x1="205" y1="160" x2="205" y2="174" class="visual-arrow" marker-end="url(#visual-90-arrow)"></line><line x1="205" y1="242" x2="205" y2="256" class="visual-arrow" marker-end="url(#visual-90-arrow)"></line><line x1="205" y1="324" x2="205" y2="338" class="visual-arrow" marker-end="url(#visual-90-arrow)"></line><rect x="120" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="49" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Voltage + current</tspan></text><rect x="120" y="102" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="131" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Measure</tspan></text><rect x="120" y="184" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="213" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Controller</tspan></text><rect x="120" y="266" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="295" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Alarm decision</tspan></text><rect x="120" y="348" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="377" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Display</tspan></text></svg></div><ul class="visual-notes"><li>Block diagrams show elements and relationships; functional flows show transformation.</li></ul><figcaption class="visual-caption" aria-live="polite">A functional-flow view emphasizes transformation; interface details belong in other models.</figcaption></figure>
+<p>“All models are wrong, but some are useful.” A good engineering diagram strips away clutter so stakeholders can reason about structure or behavior before building hardware or code. Two workhorse notations—<strong>block diagrams</strong> and <strong>functional-flow block diagrams (FFBDs)</strong>—answer fundamentally different questions and must not be blurred together.</p>
+<h2 id="block-diagrams-versus-functional-flow-diagrams">Block diagrams versus functional-flow diagrams</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Diagram</th>
+<th>Shows</th>
+<th>Nodes represent</th>
+<th>Arrows represent</th>
+<th>Best used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structural Block Diagram</strong></td>
+<td><strong>What exists</strong> and how parts connect</td>
+<td>Subsystems or physical components (Sensor, Controller, Display)</td>
+<td>Interfaces carrying <strong>energy</strong>, <strong>material</strong>, or <strong>data/signals</strong></td>
+<td>Ownership, physical boundaries, interface discovery</td>
+</tr>
+<tr>
+<td><strong>Functional-Flow Block Diagram (FFBD)</strong></td>
+<td><strong>What happens</strong> and in what sequence</td>
+<td>Functions / transformations (Measure → Filter → Evaluate → Alert)</td>
+<td>Execution sequence, branching (<code>AND</code> parallel, <code>OR</code> alternative), and <strong>feedback loops</strong></td>
+<td>Timing chains, missing error paths, control logic</td>
+</tr>
+</tbody>
+</table></div>
+<p>Always <strong>label your arrows with flow type and units</strong> (e.g., <code>DC 5 V power</code> vs. <code>voltage sample [mV] @ 10 Hz</code> vs. <code>alert JSON</code>). Unlabeled arrows hide whether two blocks share power, data, or physical force.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<ul>
+<li><strong>Energy monitor (functional flow):</strong> <code>Read Voltage &amp; Current</code> → <code>Filter Noise</code> → (<code>AND</code> branch: <code>Log History</code> in parallel with <code>Check &lt; 10% Threshold</code>) → (<code>OR</code> gate: if fault → <code>Emit Alarm &amp; Shed Load</code>; else → <code>Update Nominal Display</code>) → loop back to <code>Read</code>.</li>
+<li><strong>CI/CD release pipeline (functional flow):</strong> <code>Commit Push</code> → <code>Build Artifact</code> → (<code>AND</code>: <code>Unit Tests</code> + <code>Security Scan</code>) → (<code>OR</code>: if all pass → <code>Deploy Staging</code> → <code>Approval Gate</code> → <code>Production</code>; else → <code>Notify Owner &amp; Halt</code>).</li>
+</ul>
+<p>Notice how the <code>AND</code>/<code>OR</code> gates in an FFBD mirror propositional connectives from Module 3!</p>
+<h2 id="what-every-block-diagram-omits-the-abstraction-check">What every block diagram omits (the abstraction check)</h2>
+<p>Because diagrams simplify reality, train yourself to ask four audit questions whenever you inspect one:
+1. <strong>Timing &amp; concurrency:</strong> How fast do messages arrive, and what happens if two arrive simultaneously?
+2. <strong>Units &amp; data types:</strong> Are units, encodings, and valid ranges specified in an ICD?
+3. <strong>Failure &amp; off-nominal paths:</strong> What happens when an arrow drops to zero, freezes, or sends garbage?
+4. <strong>Physical coupling:</strong> Do two “separate” boxes secretly share one battery rail, thermal enclosure, or cloud region?</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>From measurements to an alarm</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 430 430" role="img" aria-labelledby="visual-92-title visual-92-description"><title id="visual-92-title">From measurements to an alarm</title><desc id="visual-92-description">From measurements to an alarm</desc><defs><marker id="visual-92-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="205" y1="78" x2="205" y2="92" class="visual-arrow" marker-end="url(#visual-92-arrow)"></line><line x1="205" y1="160" x2="205" y2="174" class="visual-arrow" marker-end="url(#visual-92-arrow)"></line><line x1="205" y1="242" x2="205" y2="256" class="visual-arrow" marker-end="url(#visual-92-arrow)"></line><line x1="205" y1="324" x2="205" y2="338" class="visual-arrow" marker-end="url(#visual-92-arrow)"></line><rect x="120" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="49" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Voltage + current</tspan></text><rect x="120" y="102" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="131" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Measure</tspan></text><rect x="120" y="184" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="213" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Controller</tspan></text><rect x="120" y="266" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="295" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Alarm decision</tspan></text><rect x="120" y="348" width="170" height="58" rx="12" class="visual-node"></rect><text x="205" y="377" class="visual-node-label" text-anchor="middle"><tspan x="205" dy="0">Display</tspan></text></svg></div><ul class="visual-notes"><li>Block diagrams show elements and relationships; functional flows show transformation.</li></ul><figcaption class="visual-caption" aria-live="polite">A functional-flow view emphasizes transformation; interface details belong in other models.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>What important information can a block diagram omit?</p>
-<details><summary>Solution</summary><p>It may omit timing, data units, failure behavior, and detailed interfaces.</p></details>
+<ol>
+<li>Name three critical engineering facts that a clean top-level block diagram commonly omits.</li>
+<li>In a clinic triage flow (<code>Receive Lab Result → Check Critical Range → Notify Nurse</code>), where would you add an <code>OR</code> branch and a retry loop to cover an unacknowledged alert?</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Any three of: timing/latency bounds, data units &amp; schema, off-nominal/failure behavior, concurrent race conditions, or shared physical power/thermal dependencies.</li>
+<li>After <code>Notify Nurse</code>, add an <code>OR</code> branch based on <code>Acknowledged within 60 s?</code>: if Yes → <code>Log Closure</code>; if No → loop to <code>Escalate to Charge Nurse &amp; Audible Ward Alarm</code> until acknowledged.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Extend the flow “voltage and current sensors → measurement → controller → alarm decision → display” with a battery and a sensor-fault path. Explain what each diagram type communicates and what interface details must be added.</p>
@@ -138,32 +183,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> A functional-flow diagram emphasizes…</legend>
+  <legend><span class="qnum">1.</span> What is the main difference between a Structural Block Diagram and a Functional-Flow Block Diagram (FFBD)?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Transformation of inputs to outputs</span>
+      <span>Structural blocks show what subsystems exist and their interfaces; FFBDs show what transformations happen in sequence, including AND/OR gates and loops</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Only financial cost</span>
+      <span>FFBDs never use arrows</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only proof validity</span>
+      <span>Structural block diagrams only show software</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only stakeholder names</span>
+      <span>They show identical information</span>
     </label>
     
 
@@ -178,32 +223,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> A simple block diagram may omit…</legend>
+  <legend><span class="qnum">2.</span> Which critical details are commonly OMITTED by a high-level block diagram and must be checked elsewhere? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="checkbox" name="q_q2" value="0"
         >
-      <span>All elements</span>
+      <span>Timing, latency limits, and concurrent race conditions</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="checkbox" name="q_q2" value="1"
         >
-      <span>Timing and interface details</span>
+      <span>Exact data units, schemas, and valid ranges</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="checkbox" name="q_q2" value="2"
         >
-      <span>Every relationship</span>
+      <span>Off-nominal behavior when an input freezes or drops</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="checkbox" name="q_q2" value="3"
         >
-      <span>The system name</span>
+      <span>Names of the top-level subsystems</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Why should arrows on a structural block diagram be labeled with flow type and units (e.g. ‘DC 5 V power’ vs. ‘voltage [mV] @ 10 Hz’)?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Unlabeled arrows blur power, material, and data flows and hide interface requirements</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>Labels make diagrams impossible to read</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>Arrows can only represent electricity</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>Only SysML allows labeled arrows</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> In an FFBD for a CI/CD pipeline, ‘run Unit Tests and Security Scan in parallel, requiring both to finish before Staging’ uses which control gate?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>AND gate</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Exclusive-OR gate</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Negation gate</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Random choice gate</span>
     </label>
     
 
@@ -268,7 +393,7 @@
 
   <footer class="lesson-nav">
     
-    <a class="btn" href="../../module-08-architecture-design/05-quality-attributes/index.html">&larr; Reliability, safety, and human factors</a>
+    <a class="btn" href="../../module-08-architecture-design/05-quality-attributes/index.html">&larr; Reliability, safety, security, and human factors</a>
     
 
     <div class="lesson-actions">

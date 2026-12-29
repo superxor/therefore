@@ -89,11 +89,13 @@
     <p class="lesson-summary">Use direct proof, contrapositive, contradiction, and induction.</p>
     
     
+    <p class="reading">Read: Book of Proof (Ch. 4–10: Direct, Contrapositive, Contradiction &amp; Induction) — https://richardhammack.github.io/BookOfProof/</p>
+    
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A proof is a justified chain from assumptions to a conclusion. Direct proof, contrapositive, contradiction, and induction are useful for different claim shapes; each strategy has a required structure.</p>
+<p>A proof is a justified chain from assumptions to a conclusion. Direct proof, contrapositive, contradiction, and induction are useful for different claim shapes; each strategy has a required structure. In systems work, these same patterns underpin safety invariants—showing that a state machine can never reach an unsafe state across arbitrarily many steps.</p>
 <h2 id="choosing-a-proof-strategy">Choosing a proof strategy</h2>
 <ul>
 <li><strong>Conditional P → Q:</strong> use direct proof or contrapositive. Ask whether you can derive Q from P, or derive ¬P from ¬Q.</li>
@@ -116,9 +118,10 @@
 <p>Use induction for a claim P(n) about every positive integer n. First prove the base case, usually P(1). Then assume P(k) as the inductive hypothesis and prove P(k + 1). Together, the base case and the step establish the claim for every positive integer. Checking a few examples alone is not induction.</p>
 <p><strong>Worked example — an even expression.</strong> Prove that n² + n is even for every positive integer n.</p>
 <p>For the base case n = 1, n² + n = 1 + 1 = 2, which is even. For the inductive step, assume k² + k is even. Then (k + 1)² + (k + 1) = k² + k + 2(k + 1). The first term is even by the inductive hypothesis and the second term is even because it is a multiple of 2, so their sum is even. Thus the claim holds for k + 1, completing the induction.</p>
+<p><strong>Systems engineering bridge (loop &amp; state invariants):</strong> Proving that a bike-share dock ledger never goes negative uses the exact same induction skeleton—verify the initial state is ≥ 0 (base case), then show that every valid transition preserves ≥ 0 (inductive step).</p>
 <h2 id="visual-proof-recipes">Visual proof recipes</h2>
 <p>The four panels below summarize the structure and one worked example for each strategy. Use them to check that your proof has the required beginning, middle, and conclusion.</p>
-<figure class="visual-figure visual-proof" data-visual data-visual-kind="proof"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Four proof strategies at a glance</h3></div><div class="proof-panels"><section class="proof-panel" aria-label="Direct proof"><div class="proof-panel-heading"><span class="visual-kicker">Proof strategy 1</span><h4>Direct proof</h4></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 570 120" role="img" aria-labelledby="visual-73-panel-1-title visual-73-panel-1-description"><title id="visual-73-panel-1-title">Direct proof</title><desc id="visual-73-panel-1-description">Direct proof</desc><defs><marker id="visual-73-panel-1-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-73-panel-1-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-73-panel-1-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Assume n = 2k</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">n² = 4k²</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">n² = 2(2k²)</tspan></text></svg></div><p class="proof-panel-caption">Even n has an even square: assume n = 2k, then n² = 4k² = 2(2k²).</p></section><section class="proof-panel" aria-label="Contrapositive"><div class="proof-panel-heading"><span class="visual-kicker">Proof strategy 2</span><h4>Contrapositive</h4></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 570 120" role="img" aria-labelledby="visual-73-panel-2-title visual-73-panel-2-description"><title id="visual-73-panel-2-title">Contrapositive</title><desc id="visual-73-panel-2-description">Contrapositive</desc><defs><marker id="visual-73-panel-2-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-73-panel-2-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-73-panel-2-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Assume n odd</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">n = 2k + 1</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">n² is odd</tspan></text></svg></div><p class="proof-panel-caption">Odd n has an odd square; this proves if n² is even, then n is even.</p></section><section class="proof-panel" aria-label="Contradiction"><div class="proof-panel-heading"><span class="visual-kicker">Proof strategy 3</span><h4>Contradiction</h4></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 570 120" role="img" aria-labelledby="visual-73-panel-3-title visual-73-panel-3-description"><title id="visual-73-panel-3-title">Contradiction</title><desc id="visual-73-panel-3-description">Contradiction</desc><defs><marker id="visual-73-panel-3-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-73-panel-3-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-73-panel-3-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Assume √2 = p/q</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">p and q both even</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Contradiction</tspan></text></svg></div><p class="proof-panel-caption">Assuming √2 = p/q in lowest terms forces p and q to be both even.</p></section><section class="proof-panel" aria-label="Induction"><div class="proof-panel-heading"><span class="visual-kicker">Proof strategy 4</span><h4>Induction</h4></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-73-panel-4-title visual-73-panel-4-description"><title id="visual-73-panel-4-title">Induction</title><desc id="visual-73-panel-4-description">Induction</desc><defs><marker id="visual-73-panel-4-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-73-panel-4-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-73-panel-4-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-73-panel-4-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Base: n = 1</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Assume P(k)</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Prove P(k + 1)</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Conclude ∀n P(n)</tspan></text></svg></div><p class="proof-panel-caption">Prove the base case and the step from k to k + 1; then the claim holds for every positive integer n.</p></section></div><ul class="visual-notes"><li>Direct proof and contrapositive establish conditionals; contradiction eliminates a negation; induction needs both a base case and a general step.</li></ul><figcaption class="visual-caption" aria-live="polite">Each panel is a proof recipe; the worked algebra and justification appear in the lesson sections above.</figcaption></figure>
+<figure class="visual-figure visual-proof" data-visual data-visual-kind="proof"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Four proof strategies at a glance</h3></div><div class="proof-panels"><section class="proof-panel" aria-label="Direct proof"><div class="proof-panel-heading"><span class="visual-kicker">Proof strategy 1</span><h4>Direct proof</h4></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 570 120" role="img" aria-labelledby="visual-75-panel-1-title visual-75-panel-1-description"><title id="visual-75-panel-1-title">Direct proof</title><desc id="visual-75-panel-1-description">Direct proof</desc><defs><marker id="visual-75-panel-1-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-75-panel-1-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-75-panel-1-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Assume n = 2k</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">n² = 4k²</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">n² = 2(2k²)</tspan></text></svg></div><p class="proof-panel-caption">Even n has an even square: assume n = 2k, then n² = 4k² = 2(2k²).</p></section><section class="proof-panel" aria-label="Contrapositive"><div class="proof-panel-heading"><span class="visual-kicker">Proof strategy 2</span><h4>Contrapositive</h4></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 570 120" role="img" aria-labelledby="visual-75-panel-2-title visual-75-panel-2-description"><title id="visual-75-panel-2-title">Contrapositive</title><desc id="visual-75-panel-2-description">Contrapositive</desc><defs><marker id="visual-75-panel-2-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-75-panel-2-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-75-panel-2-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Assume n odd</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">n = 2k + 1</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">n² is odd</tspan></text></svg></div><p class="proof-panel-caption">Odd n has an odd square; this proves if n² is even, then n is even.</p></section><section class="proof-panel" aria-label="Contradiction"><div class="proof-panel-heading"><span class="visual-kicker">Proof strategy 3</span><h4>Contradiction</h4></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 570 120" role="img" aria-labelledby="visual-75-panel-3-title visual-75-panel-3-description"><title id="visual-75-panel-3-title">Contradiction</title><desc id="visual-75-panel-3-description">Contradiction</desc><defs><marker id="visual-75-panel-3-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-75-panel-3-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-75-panel-3-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Assume √2 = p/q</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">p and q both even</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Contradiction</tspan></text></svg></div><p class="proof-panel-caption">Assuming √2 = p/q in lowest terms forces p and q to be both even.</p></section><section class="proof-panel" aria-label="Induction"><div class="proof-panel-heading"><span class="visual-kicker">Proof strategy 4</span><h4>Induction</h4></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-75-panel-4-title visual-75-panel-4-description"><title id="visual-75-panel-4-title">Induction</title><desc id="visual-75-panel-4-description">Induction</desc><defs><marker id="visual-75-panel-4-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-75-panel-4-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-75-panel-4-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-75-panel-4-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Base: n = 1</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Assume P(k)</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Prove P(k + 1)</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Conclude ∀n P(n)</tspan></text></svg></div><p class="proof-panel-caption">Prove the base case and the step from k to k + 1; then the claim holds for every positive integer n.</p></section></div><ul class="visual-notes"><li>Direct proof and contrapositive establish conditionals; contradiction eliminates a negation; induction needs both a base case and a general step.</li></ul><figcaption class="visual-caption" aria-live="polite">Each panel is a proof recipe; the worked algebra and justification appear in the lesson sections above.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
 <ol>
@@ -168,32 +171,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Proof by contrapositive of P → Q proves…</legend>
+  <legend><span class="qnum">1.</span> To prove ‘If n² is even, then n is even’ by contrapositive, what statement do you prove instead?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Q → P</span>
+      <span>If n is even, then n² is even</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>¬Q → ¬P</span>
+      <span>If n is odd, then n² is odd</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>P ∧ Q</span>
+      <span>If n² is odd, then n is even</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>¬P ∧ ¬Q</span>
+      <span>For n = 2, n² = 4 is even</span>
     </label>
     
 
@@ -208,32 +211,124 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Induction requires…</legend>
+  <legend><span class="qnum">2.</span> Order the required steps of a mathematical induction proof for ∀n ≥ 1, P(n).</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q2">
+      
+      <li data-index="0">
+        <span class="order-text">Assume the inductive hypothesis P(k) holds for an arbitrary integer k ≥ 1</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">Conclude that P(n) holds for every positive integer n</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Prove the base case P(1) explicitly</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Derive P(k + 1) from P(k) and definitions</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q2" value="">
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which statements about proof by contradiction and induction are TRUE? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="checkbox" name="q_q3" value="0"
         >
-      <span>Only a base case</span>
+      <span>In a contradiction proof of Q, you assume ¬Q and derive a conflict with a premise, definition, or known theorem</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="checkbox" name="q_q3" value="1"
         >
-      <span>A base case and inductive step</span>
+      <span>Checking n = 1, 2, 3, 4, 5 is enough to complete an induction proof</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="checkbox" name="q_q3" value="2"
         >
-      <span>A counterexample</span>
+      <span>Omitting the base case in induction allows ‘proving’ false statements because the chain has no verified start</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="checkbox" name="q_q3" value="3"
         >
-      <span>Only examples</span>
+      <span>Proving a system state invariant (initial state safe + every transition preserves safety) uses the structure of induction</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> In the classic contradiction proof that √2 is irrational, what exact assumption is contradicted?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>That 2 is an even integer</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>That p/q was written in lowest terms (no common factor &gt; 1), since both p and q turn out even</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>That squares are positive</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>That fractions exist</span>
     </label>
     
 

@@ -1,8 +1,20 @@
-Objective Model-based systems engineering uses models as primary engineering artifacts. SysML provides standardized diagram types for requirements, structure, behavior, and parametrics.
+Objective
 
-Worked example A requirements diagram can link a need to a block; an internal block diagram can show interfaces; a sequence diagram can show an alarm interaction.
+In traditional document-based systems engineering, requirements live in a word processor, interface lists live in a spreadsheet, architecture lives in slide decks, and tests live in another tool. The moment someone updates a threshold in the requirements doc, three slide decks and two test tables silently go stale. Model-Based Systems Engineering (MBSE) treats an interconnected digital model as the single source of truth from which views and documents are generated.
 
-Your turn Why relate models instead of creating isolated diagrams?
+Document-centric versus model-centric workflows Document-centric: Changing a battery cutoff from 10% to 12% requires manual search-and-replace across 6 files—drift and contradictions are almost guaranteed on large projects. Model-centric (MBSE): The Battery block and R12_Cutoff requirement exist once in the model repository. Updating 10% → 12% propagates automatically to every linked block diagram, parametric power calculation, and verification table, and immediately flags impacted elements.
+
+The four pillars of SysML (introductory map)
+
+SysML (Systems Modeling Language) is the standard modeling language for MBSE. You do not need to memorize all nine diagram types—just understand the four pillars and what question each answers:
+
+,  Pillar ,  Key SysML diagrams ,  Engineering question answered ,  Energy monitor example , , ---, ---, ---, ---, ,  Requirements ,  Requirements diagram (req) ,  What must the system do, and what satisfies/verifies it? ,  R12 satisfied by Controller, verified by Test_T9 , ,  Structure ,  Block Definition (bdd), Internal Block (ibd) ,  What are the parts, and how do ports/interfaces connect? ,  ibd wires Sensor.v_out port to Controller.v_in , ,  Behavior ,  State Machine (stm), Sequence (sd), Activity (act) ,  How does the system respond to events over time? ,  sd traces Sensor → Controller → Display alarm sequence , ,  Parametrics ,  Parametric diagram (par) ,  What math/physics equations constrain performance? ,  t_alarm = t_sense + t_ctrl + t_tx + t_disp ≤ 2.0 s ,
+
+When lightweight models beat heavy MBSE
+
+MBSE carries real tooling and training overhead. Consistent with tailoring (Module 6.4), a 4-person startup building a bike-share dashboard does not need an enterprise SysML suite—version-controlled Markdown requirements, clean Mermaid/SVG diagrams, and automated traceability scripts apply the same single-source-of-truth principle at a fraction of the cost. Reserve full SysML tooling for multi-team, hardware-software, or regulated systems where document drift would be fatal.
+
+Your turn Why does linking requirements, structure, behavior, and parametrics in one model beat keeping isolated slide decks? Which SysML pillar would you check to verify whether subsystem latency budgets still sum below a 2.0 s limit after changing a radio link?
 
 Complex example
 

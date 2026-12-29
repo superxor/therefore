@@ -1,8 +1,18 @@
-Objective Verification can use inspection, analysis, demonstration, test, or a combination. Each requirement needs an appropriate method and acceptance criterion.
+Objective
 
-Worked example Inspect a wiring diagram; analyze timing; demonstrate a user alarm; test battery cutoff across temperatures.
+Every verifiable requirement needs a planned verification method and an objective acceptance criterion—recorded in a Verification Matrix long before hardware or code is finished. Testing everything physically is often too slow or destructive, while merely “looking at it” is too weak for safety-critical timing. Systems engineers match each requirement to the right rigor level using the four IADT methods.
 
-Your turn Why link each requirement to evidence?
+The four IADT verification methods
+
+,  Method ,  How evidence is gathered ,  Typical cost & rigor ,  Appropriate requirement examples , , ---, ---, ---, ---, ,  Inspection (I) ,  Visual/static examination of code, schemas, wiring diagrams, labels, or certs ,  Low cost; proves static compliance ,  Enclosure warning label present; API schema contains no PII field; torque spec documented , ,  Analysis (A) ,  Mathematical proof, simulation, thermal/timing budget models, FMEA ,  Moderate cost; covers extremes unsafe to test physically ,  Worst-case latency budget sums ≤ 2.0 s; thermal margin at 60°C; structural safety factor , ,  Demonstration (D) ,  Operating the real system under controlled conditions and observing qualitative behavior ,  Moderate cost; confirms functional flow ,  Triggering low-battery mode displays the correct alert screen and audio tone , ,  Test (T) ,  Operating the real system with calibrated instrumentation and quantitative pass/fail measurements ,  Highest cost & strongest empirical rigor ,  Measuring battery cutoff across 0°C–40°C with ±0.5% accuracy; p99 ingest latency ≤ 10 s under 10k packets ,
+
+Many high-risk requirements combine two methods—for example, Analysis across the full temperature envelope plus Test at the hottest and coldest boundary corners to anchor the model.
+
+Anatomy of a defensible test procedure
+
+A test is not “try it and see if it looks fine.” Every test case needs five explicit parts: Requirement link (ID): Exactly which requirement(s) this test verifies. Preconditions & configuration: Software/hardware version, calibration state, ambient conditions. Inputs & boundary cases: Include equivalence partitions (typical valid, typical invalid) and boundary values (e.g., 9.9%, 10.0%, 10.1% charge—remember Module 4.4 counterexample hunting!). Expected observable output & tolerance: Quantitative pass/fail criterion defined before running the test. Recorded evidence: Raw logs, timestamps, and tester sign-off.
+
+Your turn Why must every requirement be linked to a verification method and acceptance criterion in a Verification Matrix before build completes? Choose the best IADT method(s) for each requirement and justify briefly: (a) “The enclosure shall carry a CE compliance mark.” (b) “The bike-share API shall sustain 500 concurrent dock updates/s with p95 latency ≤ 250 ms.”
 
 Complex example
 

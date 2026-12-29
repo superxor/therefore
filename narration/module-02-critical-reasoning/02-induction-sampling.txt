@@ -1,20 +1,22 @@
 Objective
 
-Inductive generalization moves from observed cases to a broader claim. Sample size, representativeness, and independence affect how strong that support is.
+Inductive generalization moves from a set of observed cases (a sample) to a broader claim about an unobserved population or future operating regime. Because you almost never test every unit under every condition, the strength of your conclusion depends less on raw sample size than on how the sample was gathered.
 
 What makes inductive evidence strong?
 
-Evaluate the evidence before accepting the conclusion: Population: What group or conditions does the conclusion cover? Sample: Were the observed cases drawn from that population and under comparable conditions? Representativeness: Does the sample include the variety that matters? Independence: Are the cases genuinely separate observations, or repeated measurements of the same case? Alternative explanations: Could bias, chance, or a confounder explain the pattern?
+Before accepting a generalization, interrogate five properties of the evidence: Target population: Exactly what group, fleet, or operating envelope does the conclusion cover? Sampling frame & method: Were observed cases drawn randomly across that population, or merely picked because they were convenient? Representativeness: Does the sample cover the variation that actually affects the outcome (batches, temperatures, user types, peak loads)? Independence: Are the observations genuinely separate cases, or repeated measurements of the same unit/day disguised as a larger  N ? Missing data & alternative explanations: Could dropped failures, measurement drift, or confounders explain the pattern?
 
-A large biased sample can still mislead: size may make the wrong estimate look more precise without repairing systematic bias.
+Four recurring sampling traps
 
-Worked example
+,  Trap ,  What happens ,  Engineering / real-world example , , ---, ---, ---, ,  Convenience sampling ,  Testing whatever is easiest to reach ,  Surveying bike-share riders at one downtown sunny kiosk and extrapolating to winter commuters , ,  Survivorship bias ,  Counting only items that survived to be inspected ,  Analyzing only support tickets from devices that stayed online—missing units that died silently , ,  Non-independence ,  Treating correlated retries as separate trials ,  Running 1,000 automated requests against one cached response and claiming “99.9% uptime across 1,000 checks” , ,  Large biased sample ,  Scaling up a flawed collection method ,  Polling 50,000 voluntary respondents narrows random noise around the wrong answer ,
 
-Five batteries from one production batch may not represent batteries from another batch or environment. Even fifty batteries from that same batch would not automatically establish reliability across all operating conditions.
+A large biased sample is especially dangerous because narrow confidence intervals create an illusion of precision while leaving systematic error untouched.
+
+Worked examples Hardware batches: Five batteries from Monday’s production batch may not represent batteries from another supplier lot or cold outdoor enclosure. Testing fifty batteries from that same batch increases precision for Monday’s lot at room temperature without proving reliability across all operating conditions. Clinic alert triage: Evaluating a symptom-triage model on 4,000 daytime outpatient visits says little about 02:00 emergency-room admissions, where acuity and missing chart fields look completely different.
 
 Your turn
 
-Why can a large biased sample still mislead, and what would you check before generalising?
+A software vendor reports: “We tested our deployment script 500 times on our staging server with zero failures, so it will succeed across all customer clusters.” Name two sampling weaknesses in this claim, and state what evidence would actually strengthen the generalization.
 
 Complex example
 

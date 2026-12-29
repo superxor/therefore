@@ -86,23 +86,72 @@
       <a class="badge badge-quiz" href="#worksheet">worksheet</a>
     </p>
     
-    <p class="lesson-summary">Choose inspection, analysis, demonstration, or test—and link evidence.</p>
+    <p class="lesson-summary">Select Inspection, Analysis, Demonstration, or Test (IADT) and design counterexample-hunting tests.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 5.3: Verification Methods) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Verification can use inspection, analysis, demonstration, test, or a combination. Each requirement needs an appropriate method and acceptance criterion.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Inspect a wiring diagram; analyze timing; demonstrate a user alarm; test battery cutoff across temperatures.</p>
+<p>Every verifiable requirement needs a planned <strong>verification method</strong> and an objective <strong>acceptance criterion</strong>—recorded in a <strong>Verification Matrix</strong> long before hardware or code is finished. Testing everything physically is often too slow or destructive, while merely “looking at it” is too weak for safety-critical timing. Systems engineers match each requirement to the right rigor level using the four <strong>IADT</strong> methods.</p>
+<h2 id="the-four-iadt-verification-methods">The four IADT verification methods</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How evidence is gathered</th>
+<th>Typical cost &amp; rigor</th>
+<th>Appropriate requirement examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inspection (I)</strong></td>
+<td>Visual/static examination of code, schemas, wiring diagrams, labels, or certs</td>
+<td>Low cost; proves static compliance</td>
+<td>Enclosure warning label present; API schema contains no PII field; torque spec documented</td>
+</tr>
+<tr>
+<td><strong>Analysis (A)</strong></td>
+<td>Mathematical proof, simulation, thermal/timing budget models, FMEA</td>
+<td>Moderate cost; covers extremes unsafe to test physically</td>
+<td>Worst-case latency budget sums ≤ 2.0 s; thermal margin at 60°C; structural safety factor</td>
+</tr>
+<tr>
+<td><strong>Demonstration (D)</strong></td>
+<td>Operating the real system under controlled conditions and observing qualitative behavior</td>
+<td>Moderate cost; confirms functional flow</td>
+<td>Triggering low-battery mode displays the correct alert screen and audio tone</td>
+</tr>
+<tr>
+<td><strong>Test (T)</strong></td>
+<td>Operating the real system with calibrated instrumentation and quantitative pass/fail measurements</td>
+<td>Highest cost &amp; strongest empirical rigor</td>
+<td>Measuring battery cutoff across 0°C–40°C with ±0.5% accuracy; p99 ingest latency ≤ 10 s under 10k packets</td>
+</tr>
+</tbody>
+</table></div>
+<p>Many high-risk requirements combine two methods—for example, <strong>Analysis</strong> across the full temperature envelope plus <strong>Test</strong> at the hottest and coldest boundary corners to anchor the model.</p>
+<h2 id="anatomy-of-a-defensible-test-procedure">Anatomy of a defensible test procedure</h2>
+<p>A test is not “try it and see if it looks fine.” Every test case needs five explicit parts:
+1. <strong>Requirement link (ID):</strong> Exactly which requirement(s) this test verifies.
+2. <strong>Preconditions &amp; configuration:</strong> Software/hardware version, calibration state, ambient conditions.
+3. <strong>Inputs &amp; boundary cases:</strong> Include <strong>equivalence partitions</strong> (typical valid, typical invalid) and <strong>boundary values</strong> (e.g., 9.9%, 10.0%, 10.1% charge—remember Module 4.4 counterexample hunting!).
+4. <strong>Expected observable output &amp; tolerance:</strong> Quantitative pass/fail criterion defined <em>before</em> running the test.
+5. <strong>Recorded evidence:</strong> Raw logs, timestamps, and tester sign-off.</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Match method to requirement</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Method</th><th scope="col">Evidence</th></tr></thead><tbody><tr><th scope="row">Wiring</th><td class="visual-level-info">Inspect the approved diagram</td><td class="visual-level-neutral">Inspection record</td></tr><tr><th scope="row">Timing</th><td class="visual-level-info">Analyze the timing model</td><td class="visual-level-neutral">Analysis and assumptions</td></tr><tr><th scope="row">Battery cutoff</th><td class="visual-level-good">Test across temperatures</td><td class="visual-level-good">Test results</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Each requirement needs an appropriate method and acceptance criterion.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why link each requirement to evidence?</p>
-<details><summary>Solution</summary><p>It prevents unverified requirements and makes coverage visible.</p></details>
+<ol>
+<li>Why must every requirement be linked to a verification method and acceptance criterion in a Verification Matrix before build completes?</li>
+<li>Choose the best IADT method(s) for each requirement and justify briefly: (a) “The enclosure shall carry a CE compliance mark.” (b) “The bike-share API shall sustain 500 concurrent dock updates/s with p95 latency ≤ 250 ms.”</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Linking requirements to methods and criteria prevents unverified requirements from slipping into release, lets teams budget test rigs and schedules early, and catches untestable wording before code is written.</li>
+<li>(a) <strong>Inspection</strong> (static physical/visual check of the label and compliance certificate). (b) <strong>Test</strong> (instrumented load test measuring p95 latency quantitatively at 500 req/s—optionally paired with <strong>Analysis</strong> for peak-growth headroom).</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Match these requirements to verification methods and acceptance criteria: wiring connections, alarm timing within 2 seconds, display message content, and battery cutoff across temperatures. Then identify the separate evidence needed for user understanding.</p>
@@ -128,7 +177,7 @@
 
   
   <section class="quiz" id="quiz">
-    <h2>Verification methods and test planning check</h2>
+    <h2>Verification methods (IADT) and test planning check</h2>
     
     
 
@@ -139,7 +188,7 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Which is a standard verification method?</legend>
+  <legend><span class="qnum">1.</span> Which IADT method is best matched to verifying ‘The enclosure shall carry a CE compliance mark and warning label’?</legend>
 
   
     
@@ -152,19 +201,19 @@
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Popularity</span>
+      <span>Destructive thermal test</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Fallacy</span>
+      <span>Monte Carlo simulation</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Assumption</span>
+      <span>Operational field pilot</span>
     </label>
     
 
@@ -179,32 +228,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Analysis as verification uses…</legend>
+  <legend><span class="qnum">2.</span> Which IADT method is strongest for verifying ‘Under 500 concurrent dock updates/s, p95 ingest latency shall stay ≤ 250 ms’?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Models or calculations</span>
+      <span>Visual inspection of the code</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Only user preference</span>
+      <span>Instrumented quantitative Test under calibrated load</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Only popularity</span>
+      <span>Reading the user manual</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Only visual inspection</span>
+      <span>Stakeholder vote</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which elements belong inside every defensible verification test procedure? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Traceable link to specific requirement ID(s)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Defined preconditions, configuration version, and environment</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Boundary and off-nominal test inputs (not just nominal happy paths)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Pre-declared quantitative pass/fail acceptance criteria and recorded raw evidence</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Testing a 10% battery alarm threshold at 9.9%, 10.0%, and 10.1% applies which test-design principle linked to Module 4.4?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Boundary-value testing (probing exact edges where off-by-one or rounding counterexamples hide)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Survivorship bias</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Appeal to popularity</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Big-bang integration</span>
     </label>
     
 

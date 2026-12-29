@@ -1,8 +1,26 @@
-Objective An interface defines inputs, outputs, units, timing, protocols, ownership, and compatibility conditions.
+Objective
 
-Worked example “Controller → display: JSON object with message and level fields, UTF-8 encoded, within 2 seconds of trigger” is more precise than “display communicates.”
+Most costly system failures do not happen deep inside a single component—they happen between components. The famous 1999 Mars Climate Orbiter loss occurred because one subsystem output impulse in pound-force seconds while the receiving subsystem expected newton-seconds: both pieces passed unit tests, and the spacecraft still burned up. Interface management makes every boundary exchange explicit, owned, and verified.
 
-Your turn Why verify interface requirements?
+Five categories of interfaces to cover
+
+Engineers often remember software APIs and forget the physical or human boundary: Data / logical: Message schema, field names, encoding (UTF-8), units (SI/UTC), missing-value conventions, version number. Protocol & timing: Request/response vs. event stream, rate limits, max latency, retries, timeouts, ordering guarantees. Electrical & power: Voltage rails, current limits, connector pinouts, grounding, surge protection. Mechanical & thermal: Mounting dimensions, enclosure tolerances, heat dissipation paths. Human–machine (HMI): Display contrast, alarm acoustics, error messages, physical affordances.
+
+Discovering interfaces systematically: the  N to the power of 2  matrix
+
+With  N  subsystems, write them along the main diagonal of an  N times N  grid. Every off-diagonal cell (row i, col j) asks: what does Subsystem  i  send to Subsystem  j ? Empty cells confirm zero dependency; filled cells become numbered interface items that require an Interface Control Document (ICD).
+
+Connecting interfaces to logic (Module 3.2)
+
+Every interface contract is a pair of logical conditionals (Design by Contract): Precondition: If the caller supplies inputs matching the schema, units, and rate limit… Postcondition: Then the provider guarantees the specified output within the latency bound (or a defined error state).
+
+Look at the difference between prose and an ICD snippet: Weak: “Controller communicates with display.” Precise ICD: “Controller → Display over UART 115200-8N1: UTF-8 JSON {"message": string(<=64), "level": "info", "warn", "critical", "ts_utc": ISO8601}, delivered within 300 ms of trigger; if Display receives malformed JSON, retain last valid screen and raise DisplayParseFault.”
+
+Ownership and change control
+
+Every interface needs one named owner (and sign-off from both sides). Neither side may alter units, field names, or timing without a coordinated interface change review and regression test.
+
+Your turn Why can every individual subsystem pass its unit tests while the integrated system still fails completely? List three missing interface details in “The station sends bike counts to the cloud server.”
 
 Complex example
 

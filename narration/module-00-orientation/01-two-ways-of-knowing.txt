@@ -1,10 +1,24 @@
-Objective Reasoning asks whether a conclusion follows. Systems engineering asks whether a designed artifact will serve a real need.
+Objective
 
-The connection A claim such as “the monitor shall alarm when battery charge is below 10%” combines a logical claim (what must be true) with a system claim (what the artifact must do). Both can be checked with evidence.
+Logical reasoning asks whether a conclusion genuinely follows from its premises. Systems engineering asks whether a designed artifact will satisfy real stakeholder needs under real operating conditions. Neither discipline is enough on its own: clear reasoning without operational reality builds the wrong thing cleanly, while energetic building without clear reasoning hides contradictions until integration or failure.
 
-Worked example If a requirement says “for every operating mode,” one successful demonstration in one mode is not enough. A counterexample in another mode can falsify the universal claim.
+Why both questions matter
 
-Your turn Name one everyday decision and one physical system. What evidence would you want for each?
+Every serious engineering artifact rests on two parallel kinds of claims:
+
+,  Lens ,  Core question ,  What counts as evidence ,  Failure mode when skipped , , ---, ---, ---, ---, ,  Logical claim ,  Does this conclusion follow from the stated premises and constraints? ,  Premise reconstruction, truth tables, proof, or a counterexample ,  Contradictory requirements, hidden assumptions, invalid inferences , ,  System claim ,  Does the built artifact actually meet the stakeholder need in use? ,  Models, inspections, tests, field observation, and validation ,  A flawlessly built device that users misunderstand or ignore ,
+
+Notice the unifying idea of this course: a system requirement is also a logical claim, and every claim about a system needs evidence. When someone writes “the monitor shall alarm within 2 seconds whenever battery charge falls below 10%,” that sentence has a logical form (a universal conditional over operating states) and an empirical obligation (a test showing the hardware actually behaves that way).
+
+Two contrasting failure vignettes Valid reasoning, wrong system: A clinic designs an urgent-alert pager whose software satisfies every timing specification. Every rule is logically consistent and verified in the lab. In the ward, however, nurses already receive 40 alerts per hour and mute the pager within a week. The logic held; validation against the real operational environment failed. Real user need, broken logic: A city bike-share team wants docks to stay both unlocked for rapid emergency removal and physically locked whenever no active ride is billed, with no override mode specified. Both desires sound reasonable in a meeting, yet together they form a logical contradiction. Formalising the requirements early exposes the conflict before metal is cut.
+
+Worked example
+
+Suppose a specification claims: “For every operating mode, the controller alerts the operator if sensor input stalls.” Passing one sunny-day bench test in nominal mode does not prove that universal claim. In logic, a single mode where the controller freezes without alerting is a counterexample that falsifies the universal statement. In systems engineering, that same failure is an uncovered verification gap.
+
+Your turn
+
+Pick one everyday decision (such as choosing a route to the airport) and one engineered system (such as a bike-share dock or home smoke alarm). For each, write down: One logical assumption you are relying on. One piece of empirical evidence you would want before trusting it.
 
 Complex example
 

@@ -1,18 +1,22 @@
 Objective
 
-∀x P(x) says every object in the domain has P. ∃x P(x) says at least one object has P. These quantifiers are the core notation for formalising claims about collections.
+Quantifiers bind variables across a domain so we can make precise claims about collections: Universal quantifier ∀x P(x): every object x in the domain satisfies P(x). Existential quantifier ∃x P(x): at least one object x in the domain satisfies P(x) (one witness suffices).
 
-Worked example
+The four canonical translations (and the two classic traps)
 
-For a domain of batteries, ∀b Alarm(b) means every battery triggers an alarm under the stated condition. ∃b Alarm(b) needs only one witness.
+When a domain contains multiple kinds of objects (for instance, all events, or all batteries), we restrict a quantifier using a predicate. Choosing the wrong connective (→ vs. ∧) completely changes the meaning:
 
-Quantifier and connective scope
+,  English pattern ,  Correct formula ,  Why the other connective fails , , ---, ---, ---, ,  All  P  are  Q  ,  ∀x (P(x) → Q(x)) ,  ∀x (P(x) ∧ Q(x)) falsely claims every object in the domain is a  P ! , ,  Some  P  are  Q  ,  ∃x (P(x) ∧ Q(x)) ,  ∃x (P(x) → Q(x)) is vacuously true as soon as any non- P  exists! , ,  No  P  are  Q  ,  ∀x (P(x) → ¬Q(x)) (equiv. ¬∃x (P(x) ∧ Q(x))) ,  ∀x ¬(P(x) → Q(x)) wrongly claims everything is a  P  and not- Q  , ,  Some  P  are not  Q  ,  ∃x (P(x) ∧ ¬Q(x)) ,  Must assert a witness that both has  P  and lacks  Q  ,
 
-The choice of connective matters: “All batteries are low” can be written ∀b LowCharge(b) when the domain is all batteries. “All low batteries alarm” is ∀b(LowCharge(b) → Alarm(b)), not ∀b(LowCharge(b) ∧ Alarm(b)). The conditional restricts the claim to low batteries; the conjunction would incorrectly say every battery is both low and alarming. “Some battery is low” is ∃b LowCharge(b).
+Notice the rule of thumb: ∀ almost always pairs with → (restricting the universal claim to objects that satisfy the condition), while ∃ almost always pairs with ∧ (asserting a concrete witness that satisfies both properties).
 
-Your turn
+Worked examples: formalising real requirements Battery domain: For a domain of all batteries, ∀b Alarm(b) says every battery is alarming right now. “All low batteries alarm” is ∀b (LowCharge(b) → Alarm(b))—the conditional applies the alarm requirement only to low batteries without claiming every battery is low. “Some battery is low” is ∃b LowCharge(b). Audit logging requirement: “Every event is logged and no personal identifiers are logged.” Over a domain of system records with Event(e), Log(e), and PersonalIdentifier(e): ∀e (Event(e) → (Log(e) ∧ ¬PersonalIdentifier(e))) Again, the conditional keeps us from claiming every record in the universe is an event, while the inner conjunction enforces both logging and privacy. Bike-share constraint: “No bike needing repair shall be rented” over a domain of bikes: ∀b (NeedsRepair(b) → ¬Rented(b)), equivalently ¬∃b (NeedsRepair(b) ∧ Rented(b)).
 
-What is the difference in evidence needed to establish a universal claim and an existential claim?
+Evidence asymmetry: verification vs. witness
+
+Universal and existential claims demand opposite kinds of evidence: To prove ∀x P(x), checking a few examples is never enough—you need exhaustive coverage of the domain or a general proof. To disprove it, one counterexample suffices. To prove ∃x P(x), one verified witness suffices. To disprove it, you must rule out every object in the domain.
+
+Your turn What is the difference in evidence needed to establish a universal claim versus an existential claim? Formalise “Some urgent clinic alert was not acknowledged within 60 seconds” over a domain of alerts, using Urgent(a) and Ack60(a). Explain why using → instead of ∧ would break the translation.
 
 Complex example
 

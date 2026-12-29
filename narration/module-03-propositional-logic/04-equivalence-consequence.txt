@@ -1,8 +1,22 @@
-Objective A tautology is true in every row; a contradiction is false in every row. P and Q are equivalent when their columns match. Q is a consequence of premises when no row makes all premises true and Q false.
+Objective
 
-Worked example P ∨ ¬P is a tautology. P ∧ ¬P is a contradiction.
+Truth tables do more than evaluate one formula at a time—they give exact, mechanical definitions for five core logical properties and explain why classical inference rules preserve truth.
 
-Your turn How would you test whether an argument is valid?
+Five semantic concepts Tautology: True in every row (e.g. P ∨ ¬P, (P ∧ Q) → P). Adds no empirical constraint. Contradiction: False in every row (e.g. P ∧ ¬P). A contradictory requirement set has zero compliant designs! Contingency: True in at least one row and false in at least one row (most useful system requirements are contingent: they rule out bad states and allow good ones). Logical equivalence (A ≡ B):  A  and  B  have identical truth values in every row—they say the exact same thing (e.g. P → Q ≡ ¬P ∨ Q ≡ ¬Q → ¬P, and De Morgan’s laws). Logical consequence (validity): Conclusion  C  follows from premises  P subscript 1, and so on , P subscript k  if no row makes every premise T while making  C  F.
+
+Worked joint truth table: Modus Tollens (valid) vs. Affirming the Consequent (invalid)
+
+Let’s test Modus Tollens (P → Q, ¬Q ⊢ ¬P) in one joint table:
+
+,  P ,  Q ,  Premise 1: P → Q ,  Premise 2: ¬Q ,  Conclusion: ¬P ,  All premises T? , , ---, ---, ---, ---, ---, ---, ,  T ,  T ,  T ,  F ,  F ,  No , ,  T ,  F ,  F ,  T ,  F ,  No , ,  F ,  T ,  T ,  F ,  T ,  No , ,  F ,  F ,  T ,  T ,  T ,  Yes → Conclusion is T ,
+
+In the only row where both premises are true (FF), the conclusion ¬P is also true. Zero counterexample rows exist, so Modus Tollens is valid. By contrast, testing P → Q, Q ⊢ P hits a counterexample on row FT (P → Q is T, Q is T, yet P is F), proving affirming the consequent is invalid.
+
+Four workhorse inference rules to recognise on sight
+
+,  Rule ,  Pattern ,  Systems example , , ---, ---, ---, ,  Modus Ponens ,  P → Q, P ⊢ Q ,  If temp > 80°C, shut down. Temp is 84°C. Therefore shut down. , ,  Modus Tollens ,  P → Q, ¬Q ⊢ ¬P ,  If the link is live, heartbeat arrives. No heartbeat arrived. Therefore link is not live. , ,  Hypothetical Syllogism ,  P → Q, Q → R ⊢ P → R ,  If battery < 10%, enter low-power; if low-power, dim display. So battery < 10% implies dim display. , ,  Disjunctive Syllogism ,  P ∨ Q, ¬P ⊢ Q ,  Alert goes via SMS or pager. SMS gateway is down. Therefore route via pager. ,
+
+Your turn How do you use a joint truth table to prove that a set of three system requirements is inconsistent? Is P → Q logically equivalent to ¬P ∨ Q? Check all four rows mentally.
 
 Complex example
 

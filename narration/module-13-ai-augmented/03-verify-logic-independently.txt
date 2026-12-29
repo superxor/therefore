@@ -1,8 +1,24 @@
-Objective AI can generate a proof, plan, or argument that sounds rigorous but is not. Independent verification uses logical form, counterexamples, and appropriate evidence.
+Objective
 
-Worked example A detailed proof with an unjustified step is not verified. Ask what each step assumes and whether a counterexample exists.
+AI systems are remarkably good at mimicking the surface style of rigorous reasoning—numbered steps, LaTeX equations, formal words like “clearly” and “therefore”—while smuggling an invalid leap right in the middle. Independent verification checks logical form, probes for counterexamples, and runs direct tests before trusting a result. Just as importantly, it trains epistemic calibration: keeping your confidence aligned with your actual reliability.
 
-Your turn In the calibration lab, answer first and choose your confidence. Then examine whether your confidence matched the result.
+Worked teardown: spotting a fluent-but-broken AI proof
+
+Suppose you ask an AI to verify a safety claim about a bike-share dispatch rule: Claim: “If every active dock passes heartbeat checks, then no station has stale data. Our dashboard shows zero stations with stale data today; therefore every active dock passed heartbeat checks, and the network is fault-free.”
+
+Audit it line by line with Modules 1–4: Extract the logical form: Premise 1 is P → Q (AllHeartbeatsOK → NoStaleData). Premise 2 is Q (NoStaleData). Conclusion 1 is P (AllHeartbeatsOK). Check validity: P → Q, Q ⊢ P is affirming the consequent (Module 2.4 / 3.4)! Construct a counterexample: Suppose the staleness-detection job itself crashed at 07:00—so the dashboard shows “zero stale stations” (Q = T) even though 12 docks went silent (P = F)! Spot quantifier creep: The bonus conclusion “the network is fault-free” does not follow from heartbeats alone (a dock could send valid heartbeats while reporting stuck bike counts).
+
+Notice how quickly independent formalisation demolishes a paragraph that sounded completely sensible on first read.
+
+Three habits for independent verification Compute or test independently: For numbers (Bayes posteriors, expected value, latency sums, truth tables), recalculate by hand or with a short script rather than checking the AI’s arithmetic visually. Hunt counterexamples deliberately: Test boundary values (0, empty sets, offline modes, negations) against every universal statement the AI makes. Verify citations and API behavior against ground truth: Run the code, read the actual datasheet, or check the actual standard text.
+
+What epistemic calibration means
+
+Calibration measures whether your stated confidence matches your real accuracy over time: Well-calibrated: When you say “high confidence,” you are right almost every time; when unsure, you mark “low confidence” and go check. Overconfident (dangerous with AI!): Marking “high confidence” on fluent answers that turn out wrong—a classic signature of automation bias. Underconfident: Distrusting answers you actually proved rigorously.
+
+Your turn
+
+Complete the Calibration lab below: answer each statement independently first, choose your honest confidence level, and inspect where your confidence matched or outran reality.
 
 Complex example
 

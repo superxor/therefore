@@ -86,23 +86,73 @@
       
     </p>
     
-    <p class="lesson-summary">Challenge models with “what if?” questions.</p>
+    <p class="lesson-summary">Stress-test models with sensitivity sweeps, FMEA tables, and logical AND/OR fault trees.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 6.7: Technical Assessment &amp; Fault Analysis) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Simulation explores behavior under conditions. Sensitivity analysis changes assumptions. Fault analysis asks what happens when elements or interfaces fail.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Vary sensor noise and battery capacity; then simulate a stuck sensor and missing display message.</p>
-<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Nominal and abnormal cases</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Noise</th><th scope="col">Fault</th><th scope="col">Outcome to examine</th></tr></thead><tbody><tr><th scope="row">Nominal</th><td class="visual-level-neutral">Within range</td><td class="visual-level-neutral">None</td><td class="visual-level-good">Expected behavior</td></tr><tr><th scope="row">High noise</th><td class="visual-level-warn">Above range</td><td class="visual-level-neutral">None</td><td class="visual-level-warn">Alarm quality</td></tr><tr><th scope="row">Stuck sensor</th><td class="visual-level-neutral">Within range</td><td class="visual-level-bad">Stuck value</td><td class="visual-level-bad">Detection and safe state</td></tr><tr><th scope="row">Missing message</th><td class="visual-level-neutral">Within range</td><td class="visual-level-bad">Message lost</td><td class="visual-level-warn">Display receives nothing; integration behavior</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Simulation is useful when the cases include relevant variation and faults.</figcaption></figure>
+<p>Building a model is only half the value; <strong>challenging the model with adversarial “what if?” questions</strong> is where engineering insight happens. Three analytical techniques catch failures far earlier and cheaper than physical testing alone: <strong>simulation</strong>, <strong>sensitivity analysis</strong>, and <strong>fault analysis</strong> (FMEA and Fault Tree Analysis).</p>
+<h2 id="simulation-and-sensitivity-analysis">Simulation and sensitivity analysis</h2>
+<ul>
+<li><strong>Simulation</strong> executes a mathematical or behavioral model across operating profiles (vary load, ambient temperature, traffic arrival rates, and sensor noise). Crucially, remember <strong>model validity</strong>: a simulation only mirrors reality within its stated assumptions—always calibrate it against real physical measurements where possible.</li>
+<li><strong>Sensitivity analysis</strong> varies one input assumption at a time (e.g., ±20% battery aging, 2× network jitter, 3× alert rate) to see <strong>which parameters drive system margin</strong> and which barely matter. Focus expensive testing and design margin on the high-sensitivity drivers.</li>
+</ul>
+<h2 id="bottom-up-fault-analysis-fmea">Bottom-up fault analysis: FMEA</h2>
+<p><strong>Failure Modes and Effects Analysis (FMEA)</strong> works <strong>bottom-up</strong>: list each component or interface, ask how it can fail, trace the local and system-level effect, check how the system detects it, and assign a mitigation:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Failure mode</th>
+<th>System effect</th>
+<th>Detection mechanism</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltage sensor</td>
+<td>Stuck at last valid reading (e.g. 52%)</td>
+<td>Battery drains past 10% with zero alarm</td>
+<td>Flat-line check over 60 s under non-zero current</td>
+<td>Raise <code>SensorStuckFault</code> + enter safe mode</td>
+</tr>
+<tr>
+<td>Display UART</td>
+<td>Dropped/corrupted packet</td>
+<td>Silent screen during outage</td>
+<td>Missing <code>ack</code> within 300 ms + CRC check</td>
+<td>Retry once, then sound independent controller buzzer</td>
+</tr>
+<tr>
+<td>Clinic triage API</td>
+<td>Timeout &gt; 5 s during lab burst</td>
+<td>Delayed urgent alert to ward</td>
+<td>Watchdog timer + queue-depth alarm</td>
+<td>Fallback directly to legacy ward pager</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="top-down-fault-analysis-fault-tree-analysis-fta">Top-down fault analysis: Fault Tree Analysis (FTA)</h2>
+<p><strong>Fault Tree Analysis</strong> works <strong>top-down</strong> from an unacceptable <strong>top hazard</strong> (e.g., <em>“Homeowner misses critical outage alarm”</em>) and decomposes its causes using <strong>logical <code>AND</code> and <code>OR</code> gates</strong> directly from Module 3:
+- <strong><code>OR</code> gate:</strong> Top hazard occurs if <em>any one</em> child event occurs → exposes a <strong>single point of failure</strong> (e.g., <code>ControllerPowerLost OR BuzzerFailed</code> when no backup indicator exists).
+- <strong><code>AND</code> gate:</strong> Top hazard occurs <em>only</em> if <em>all</em> child events occur together → confirms <strong>independent defense-in-depth</strong> (e.g., <code>PrimaryDisplayFailed AND BackupHardwareBuzzerFailed</code>).</p>
+<p>A <strong>minimal cut set</strong> is the smallest combination of faults that triggers the top hazard. Any cut set of size 1 is a single-point failure that must be engineered out or formally accepted.</p>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Top-down Fault Tree with logical AND gate (defense-in-depth)</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 470 270" role="img" aria-labelledby="visual-95-title visual-95-description"><title id="visual-95-title">Top-down Fault Tree with logical AND gate (defense-in-depth)</title><desc id="visual-95-description">Top-down Fault Tree with logical AND gate (defense-in-depth)</desc><defs><marker id="visual-95-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="105.0" y1="88.0" x2="105.0" y2="135.0" class="visual-arrow" marker-end="url(#visual-95-arrow)"></line><line x1="276.65" y1="82.7" x2="168.35" y2="140.3" class="visual-arrow" marker-end="url(#visual-95-arrow)"></line><line x1="200.0" y1="174.0" x2="245.0" y2="174.0" class="visual-arrow" marker-end="url(#visual-95-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Primary Display Failed</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Backup Buzzer Failed</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="166" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">AND Gate (both must</tspan><tspan x="105" dy="16">fail)</tspan></text><rect x="255" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="166" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Hazard: Outage Alarm</tspan><tspan x="340" dy="16">Missed</tspan></text></svg></div><ul class="visual-notes"><li>Verify that primary and backup barriers do not share a common-cause power or firmware failure.</li></ul><figcaption class="visual-caption" aria-live="polite">An AND gate confirms redundancy (both barriers must fail); an OR gate exposes a single point of failure.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why can a nominal simulation miss risk?</p>
-<details><summary>Solution</summary><p>Nominal cases omit abnormal inputs and failures that may produce unsafe behavior.</p></details>
+<ol>
+<li>Why can a passing nominal simulation leave a system dangerously exposed in the field?</li>
+<li>Write one FMEA row (failure mode, system effect, detection, mitigation) for a <strong>CI/CD automated deployment script</strong> or <strong>bike-share dock lock</strong>.</li>
+</ol>
+<details><summary>One answer</summary><ol>
+<li>Nominal simulations only sample clean inputs and healthy components; they omit stuck sensors, packet drops, timing jitter, degraded batteries, and user mistakes where safety hazards actually arise.</li>
+<li>Example (bike-share lock): <strong>Component:</strong> Solenoid latch. <strong>Failure mode:</strong> Jammed open by winter ice. <strong>Effect:</strong> Bike appears docked while physically removable (theft/billing error). <strong>Detection:</strong> Hall-effect reed switch verifies bolt-closed position after 2 s. <strong>Mitigation:</strong> Reject dock completion, alert rider to try adjacent dock, and flag dock <code>MaintenanceNeeded</code>.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Design a simulation plan for a monitor with sensor noise, variable battery capacity, a stuck sensor, and a missing display message. Separate nominal, sensitivity, and fault cases and state the expected safe behaviour.</p>
@@ -138,32 +188,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Sensitivity analysis changes…</legend>
+  <legend><span class="qnum">1.</span> How do FMEA and Fault Tree Analysis (FTA) complement each other?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Assumptions to see effect on outcomes</span>
+      <span>FMEA works bottom-up from component failure modes to system effects; FTA works top-down from a top hazard using AND/OR logic gates</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Only lesson order</span>
+      <span>Both work exclusively on financial spreadsheets</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only proof labels</span>
+      <span>FMEA uses only AND gates while FTA has no tables</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only stakeholder names</span>
+      <span>They are identical procedures</span>
     </label>
     
 
@@ -178,32 +228,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Fault analysis explores…</legend>
+  <legend><span class="qnum">2.</span> In a Fault Tree, what does a minimal cut set of size 1 (fed through an OR gate directly to the top hazard) signify?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Nominal behavior only</span>
+      <span>Redundant defense-in-depth</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Failures and abnormal conditions</span>
+      <span>A single point of failure (SPOF) that alone can trigger the hazard</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Only valid arguments</span>
+      <span>An impossible event</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Only disposal</span>
+      <span>A validated requirement</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> What are valid uses of sensitivity analysis on an engineering simulation model? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Identifying which uncertain assumptions (e.g., battery aging, jitter) have the largest impact on safety margin</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Focusing expensive physical testing on high-sensitivity parameters</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Checking whether design conclusions stay stable across realistic parameter ranges</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Proving a simulation needs zero physical calibration</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> A voltage sensor freezes at 52% while battery current is actively discharging. Which detection mechanism catches this failure mode in FMEA?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Checking only whether the last number is between 0% and 100%</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>A flat-line / plausibility check flagging unchanged voltage over 60 s under non-zero load</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Increasing display brightness</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Removing the sensor altogether</span>
     </label>
     
 

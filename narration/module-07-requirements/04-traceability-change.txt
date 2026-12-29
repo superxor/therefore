@@ -1,8 +1,24 @@
-Objective Traceability records relationships among stakeholder needs, requirements, design elements, and verification evidence.
+Objective
 
-Worked example Need N7 → requirement R12 → controller design D4 → verification test T9.
+Requirements change on almost every real project—a regulation updates, a supplier discontinues a chip, or a user pilot uncovers a missed edge case. Without traceability and change control, a single late edit silently invalidates tests, breaks interfaces, or leaves orphaned code behind.
 
-Your turn Why assess impact before changing a requirement?
+Bidirectional traceability: forward and backward
+
+A Requirements Traceability Matrix (RTM) links artifacts in both directions: Stakeholder Need N7 ↔ System Requirement R12 ↔ Subsystem Design D4 ↔ Interface ICD-2 ↔ Verification Test T9
+
+Checking both directions catches two completely different defects: Forward trace (Need → Req → Design → Test): Catches omissions. A need with no requirement means a promised capability was dropped; a requirement with no test means an unverified claim is about to ship. Backward trace (Test / Design / Req → Need or ADR): Catches orphans and gold-plating. A requirement or feature that traces to no stakeholder need and no approved architectural decision wastes budget and adds failure modes without delivering value.
+
+Notice the logical parallel to Module 1: traceability is the argument reconstruction of an engineering project—every design feature must cite the premise (need or decision) that justifies its existence.
+
+Controlled change management: impact analysis before approval
+
+Once requirements are baselined (approved at SRR/PDR), changes move through a structured Change Request (CR) rather than hallway edits: Describe the proposed change and rationale: What is changing, and what new evidence justifies it? Run a traceability impact analysis: Follow every link from the modified requirement to affected subsystems, interfaces, budgets (power/latency/cost), risks, user docs, and regression tests. Review and decide (CCB / Technical Lead): Approve, reject, or defer with explicit cost/schedule impact. Update baseline and re-verify: Increment version numbers and re-run affected tests so artifacts never drift out of sync.
+
+Worked example: one small change, four ripple effects
+
+Changing R12 on the home energy monitor from “alarm within 2 s” to “alarm within 500 ms” looks like editing one digit in a spreadsheet. Tracing R12 reveals four cascading impacts: the sensor sampling interval (D2) must double in frequency, increasing battery draw (affecting R4 battery life), requiring a faster controller–display baud rate (ICD-2), and invalidating timing test T9.
+
+Your turn What specific defect does backward traceability catch that forward traceability misses? Before approving a request to shorten the bike-share telemetry interval from 60 s to 5 s, name three linked artifacts you would inspect in an impact analysis.
 
 Complex example
 

@@ -2,7 +2,7 @@
 
 Therefore is a local-first, browser-based curriculum for learning logic, critical reasoning, systems engineering, and AI-assisted reasoning.
 
-The published site contains **13 modules and 53 lessons**, with worked examples, quizzes, prose labs, journals, worksheets, planning and review tools, search, export, and light/dark themes.
+The published site contains **14 modules and 55 lessons**, with worked examples, quizzes, prose labs, journals, worksheets, planning and review tools, search, export, and light/dark themes.
 
 ## View the site
 

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capstone I: Problem framing, requirements, and architecture &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-12-capstone/01-problem-requirements-architecture", "moduleId": "module-12-capstone", "slug": "01-problem-requirements-architecture", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-12-capstone", "slug": "02-modeling-vv-design-review"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Integrated Systems Capstone
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Capstone I: Problem framing, requirements, and architecture</h1>
+    <p class="lesson-meta">
+      Lesson 1 of 2 in this module
+      
+      
+      
+      <a class="badge badge-quiz" href="#worksheet">worksheet</a>
+    </p>
+    
+    <p class="lesson-summary">Take a city bike-share dispatch system from stakeholder needs through formalised requirements, decomposition, and interfaces.</p>
+    
+    
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 4: System Design Processes) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>Up to this point, you practised reasoning and systems engineering one tool at a time—mostly on a home energy monitor. A real system requires <strong>combining every tool in a fresh domain</strong>. In this two-part capstone, you will engineer a <strong>City Bike-Share Dispatch &amp; Rebalancing System</strong> from stakeholder needs through architecture, modeling, verification, validation, and an adversarial design review.</p>
+<h2 id="the-capstone-scenario-metrocycle-dispatch">The capstone scenario: MetroCycle Dispatch</h2>
+<p>A mid-sized city operates 120 bike-share stations and 6 electric rebalancing vans. Commuters complain that residential stations run empty by 08:15 while downtown docks fill completely by 08:30, forcing riders to circle for open docks. Operations managers want van drivers to receive clear rebalancing routes, city regulators require strict driver-safety and privacy compliance (no raw rider identities exposed to van tablets), and maintenance staff need broken bikes flagged before dispatchers count them as available.</p>
+<h2 id="step-1-boundary-stakeholders-and-conops">Step 1: Boundary, stakeholders, and ConOps</h2>
+<p>Start by drawing the <strong>system boundary</strong> before inventing software:
+- <strong>System of Interest (MetroCycle Dispatch):</strong> Station occupancy telemetry ingestion, forecasting/rebalancing engine, van-tablet dispatch interface, and maintenance-flag sync.
+- <strong>External environment:</strong> Physical bike docks, cellular carriers, municipal traffic conditions, commuters, van drivers, and city privacy auditors.
+- <strong>Concept of Operations (ConOps):</strong> During morning peak (06:30–09:30), station sensors publish dock counts every 60 seconds; when a tier-1 station drops below 3 usable bikes or 3 open docks (or is predicted to within 20 minutes), the engine assigns the closest van with capacity and routes it without distracting the driver while in motion.</p>
+<h2 id="step-2-verifiable-requirements-and-logical-formalisation">Step 2: Verifiable requirements and logical formalisation</h2>
+<p>Translate stakeholder needs into unambiguous, atomic <strong>EARS-format requirements</strong>, then stress-test them with predicate logic from Modules 3–4:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement (EARS syntax)</th>
+<th>Formal invariant check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R1</strong></td>
+<td>While a station is online, the telemetry service shall ingest dock-status updates within 10 s of transmission for at least 99% of messages.</td>
+<td>Performance + measurable threshold</td>
+</tr>
+<tr>
+<td><strong>R2</strong></td>
+<td>When a bike is flagged <code>NeedsRepair</code>, the availability counter shall exclude that bike from rentable stock within 30 s.</td>
+<td><code>∀b (NeedsRepair(b) → ¬Countable(b))</code></td>
+</tr>
+<tr>
+<td><strong>R3</strong></td>
+<td>The van-tablet payload shall contain zero rider personal identifiers.</td>
+<td><code>∀p (Payload(p) → ¬HasPII(p))</code></td>
+</tr>
+<tr>
+<td><strong>R4</strong></td>
+<td>While van speed exceeds 5 km/h, the tablet shall lock interactive route editing and emit audio-only prompts.</td>
+<td><code>∀v (Moving(v) → (LockedUI(v) ∧ AudioOnly(v)))</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice how formalising R2 and R4 immediately reveals boundary questions: what if a station goes <em>offline</em> (<code>¬Online(s)</code>)? What if GPS speed is temporarily lost (<code>SpeedUnknown(v)</code>)? Logic forces you to specify <strong>fail-safe defaults</strong> before coding.</p>
+<h2 id="step-3-decomposition-interfaces-and-trade-screening">Step 3: Decomposition, interfaces, and trade screening</h2>
+<p>Decompose MetroCycle Dispatch into four high-cohesion subsystems—<strong>Telemetry Ingest</strong>, <strong>Fleet State Store</strong>, <strong>Dispatch Optimizer</strong>, and <strong>Van Tablet Client</strong>—with an explicit Interface Control Document (units, JSON schema, timestamps in UTC, staleness timeout = 180 s). When comparing two routing architectures (centralized cloud solver vs. local tablet heuristic), apply <strong>mandatory screening first</strong>: any option that exposes rider IDs (violating R3) or requires manual typing while driving (violating R4) is disqualified before comparing latency or cloud cost.</p>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>MetroCycle Dispatch — system boundary and data flow</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 470 270" role="img" aria-labelledby="visual-103-title visual-103-description"><title id="visual-103-title">MetroCycle Dispatch — system boundary and data flow</title><desc id="visual-103-description">MetroCycle Dispatch — system boundary and data flow</desc><defs><marker id="visual-103-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><rect x="10" y="10" width="425" height="203" rx="14" class="visual-boundary"></rect><text x="20" y="222" class="visual-boundary-label" text-anchor="start"><tspan x="20" dy="0">MetroCycle Dispatch</tspan><tspan x="20" dy="16">boundary</tspan></text><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-103-arrow)"></line><line x1="276.65" y1="82.7" x2="168.35" y2="140.3" class="visual-arrow" marker-end="url(#visual-103-arrow)"></line><line x1="200.0" y1="174.0" x2="245.0" y2="174.0" class="visual-arrow" marker-end="url(#visual-103-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Telemetry Ingest (≤10 s)</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="41" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Fleet State Store (R2,</tspan><tspan x="340" dy="16">Stale &gt;180 s)</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="166" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Dispatch Optimizer (zero</tspan><tspan x="105" dy="16">PII)</tspan></text><rect x="255" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="166" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Van Tablet Client (lock</tspan><tspan x="340" dy="16">&gt;5 km/h)</tspan></text></svg></div><ul class="visual-notes"><li>Physical docks, cellular carriers, drivers, and regulators sit outside the boundary.</li><li>Every arrow requires an explicit interface contract (schema, UTC time, timeout).</li></ul><figcaption class="visual-caption" aria-live="polite">Station telemetry flows inside the system boundary through state management and optimization to van tablets.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Using the worksheet below, write one <strong>new</strong> verifiable requirement for MetroCycle Dispatch handling <strong>stale station telemetry</strong> (when a station stops reporting for more than 3 minutes), allocate it to a subsystem, and state its logical form.</p>
+<details><summary>One answer</summary><p>“If no telemetry packet is received from station $s$ for more than 180 s, the Fleet State Store shall mark station $s$ as <code>Stale</code> and exclude it from automated dispatch until a fresh packet arrives.” Formal form: <code>∀s (SilentOver180(s) → (MarkedStale(s) ∧ ¬AutoDispatch(s)))</code>. Allocated to <strong>Fleet State Store</strong> with an interface alert to <strong>Dispatch Optimizer</strong>.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>A city councilor asks to add a requirement: “R5: Every rebalancing van shall deliver bikes to every empty tier-1 station within 15 minutes during rush hour, while keeping total fleet size at 6 vans.” Audit R5 for logical consistency, feasibility, and hidden assumptions, then propose a defensible repair.</p>
+<details><summary>Complex solution</summary><ol>
+<li><strong>Formalise R5 and test feasibility:</strong> R5 asserts a universal guarantee (<code>∀s ∀t (EmptyTier1(s, t) → ServedWithin15m(s, t))</code>) under a fixed resource cap (6 vans). A single counterexample—7 simultaneous empty stations spread across congested corridors—makes R5 physically impossible to satisfy.</li>
+<li><strong>Expose hidden assumptions:</strong> R5 assumes travel times stay under 15 minutes regardless of traffic and that simultaneous shortages never exceed available van capacity.</li>
+<li><strong>Repair into a verifiable, feasible requirement:</strong> Replace the impossible universal guarantee with a measurable service-level target and clear operating conditions: “Under normal weekday traffic (excluding declared weather emergencies), the dispatch system shall restore at least 90% of empty tier-1 stations within 25 minutes using the 6-van fleet, prioritizing stations by predicted rider demand.”</li>
+<li><strong>Traceability impact:</strong> Update the ConOps, priority-scoring logic in the Dispatch Optimizer, and operational validation metrics so expectations match physical capacity.</li>
+</ol>
+<p><strong>Takeaway:</strong> Formalising a requirement exposes infeasible universal guarantees before an engineering team wastes months trying to build a contradiction.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Capstone I check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-12-capstone/01-problem-requirements-architecture/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> Which formal expression best captures R2: ‘Every bike flagged NeedsRepair is excluded from countable stock’?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>∀b (NeedsRepair(b) ∧ ¬Countable(b))</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>∀b (NeedsRepair(b) → ¬Countable(b))</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>∃b (NeedsRepair(b) → ¬Countable(b))</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>∀b (¬Countable(b) → NeedsRepair(b))</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Which items belong inside a complete Interface Control Document between Dispatch Optimizer and Van Tablet? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q2" value="0"
+        >
+      <span>Exact JSON schema, field types, and UTC timestamp format</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q2" value="1"
+        >
+      <span>Maximum latency and staleness timeout behavior</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q2" value="2"
+        >
+      <span>Privacy constraint prohibiting rider PII fields</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q2" value="3"
+        >
+      <span>The tablet vendor’s marketing slogan</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Order the front-end systems engineering steps for MetroCycle Dispatch from earliest to latest.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q3">
+      
+      <li data-index="0">
+        <span class="order-text">Screen architecture alternatives against mandatory requirements</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">Define system boundary, stakeholders, and ConOps</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Decompose into cohesive subsystems and specify interfaces</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Write verifiable EARS requirements and check logical consistency</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q3" value="">
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Why did R5 (‘serve every empty tier-1 station within 15 minutes using 6 vans’) fail logical audit?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>It used the word ‘shall’</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>A single realistic counterexample (7 simultaneous distant shortages) violates the universal guarantee under fixed capacity</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Six vans can never move bikes</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Requirements cannot include time numbers</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+  <section class="worksheet" id="worksheet">
+  <h2>Capstone design package: framing, requirements, and interfaces</h2>
+  <p>Build a coherent, traceable front-end design slice for MetroCycle Dispatch (or your own chosen system).</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-12-capstone/01-problem-requirements-architecture/worksheet">
+    
+    <div class="worksheet-field">
+      <label for="field_boundary_conops"><strong>System boundary &amp; ConOps summary</strong></label>
+      
+      <textarea id="field_boundary_conops" name="field_boundary_conops" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Boundary includes Telemetry Ingest, Fleet State Store, Dispatch Optimizer, and Van Tablet Client. External elements: physical docks, cellular carrier, traffic, commuters, drivers, and regulators. During rush hours, 60-second dock counts drive automated van routing within safety and privacy bounds.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_formal_req"><strong>One new verifiable requirement + formal logical invariant</strong></label>
+      
+      <textarea id="field_formal_req" name="field_formal_req" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Requirement: If no telemetry packet arrives from station s for &gt; 180 s, Fleet State Store shall mark s Stale and exclude it from auto-dispatch. Invariant: ∀s (SilentOver180(s) → (MarkedStale(s) ∧ ¬AutoDispatch(s))).</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_interface_spec"><strong>Critical interface specification (sender, receiver, payload, timing, failure behavior)</strong></label>
+      
+      <textarea id="field_interface_spec" name="field_interface_spec" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Optimizer → Van Tablet: HTTPS JSON {job_id, station_id, target_delta, issued_utc}, zero rider PII, max latency 5 s, retry with exponential backoff; if offline &gt; 180 s, tablet shows cached route + Offline banner.</p>
+      </details>
+      
+    </div>
+    
+
+    
+    <fieldset class="worksheet-table" data-table-id="requirements_trace">
+      <legend><strong>Requirements allocation &amp; screening table</strong></legend>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Req ID</th><th>Allocated subsystem</th><th>Mandatory constraint?</th><th>Key edge case</th><th aria-label="Row actions"></th></tr></thead>
+          <tbody>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Requirements allocation &amp; screening table row 1 column 1"
+                name="table_requirements_trace_0_0" value=""></td>
+              
+              <td><input type="text" aria-label="Requirements allocation &amp; screening table row 1 column 2"
+                name="table_requirements_trace_0_1" value=""></td>
+              
+              <td><input type="text" aria-label="Requirements allocation &amp; screening table row 1 column 3"
+                name="table_requirements_trace_0_2" value=""></td>
+              
+              <td><input type="text" aria-label="Requirements allocation &amp; screening table row 1 column 4"
+                name="table_requirements_trace_0_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Requirements allocation &amp; screening table row 2 column 1"
+                name="table_requirements_trace_1_0" value=""></td>
+              
+              <td><input type="text" aria-label="Requirements allocation &amp; screening table row 2 column 2"
+                name="table_requirements_trace_1_1" value=""></td>
+              
+              <td><input type="text" aria-label="Requirements allocation &amp; screening table row 2 column 3"
+                name="table_requirements_trace_1_2" value=""></td>
+              
+              <td><input type="text" aria-label="Requirements allocation &amp; screening table row 2 column 4"
+                name="table_requirements_trace_1_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn add-row">+ Add row</button>
+      
+      <details class="write-model">
+        <summary>Show model table</summary>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Req ID</th><th>Allocated subsystem</th><th>Mandatory constraint?</th><th>Key edge case</th></tr></thead>
+          <tbody><tr><td>R2</td><td>Fleet State Store</td><td>Yes</td><td>Repair flag arrives while van is en route</td></tr><tr><td>R3</td><td>Dispatch Optimizer / API</td><td>Yes (privacy)</td><td>Debug logs accidentally echo rider token</td></tr><tr><td>R4</td><td>Van Tablet Client</td><td>Yes (safety)</td><td>GPS signal drops in downtown tunnel</td></tr></tbody>
+        </table></div>
+      </details>
+      
+    </fieldset>
+    
+    <button class="btn btn-primary" type="submit">Save worksheet</button>
+  </form>
+</section>
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-12-capstone/01-problem-requirements-architecture.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-12-capstone/01-problem-requirements-architecture/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../../module-11-engineering-management/03-configuration-quality-decisions/index.html">&larr; Configuration, data, quality, and decision records</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-12-capstone/01-problem-requirements-architecture/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-12-capstone/01-problem-requirements-architecture/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

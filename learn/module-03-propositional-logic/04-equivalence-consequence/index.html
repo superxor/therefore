@@ -82,25 +82,120 @@
       Lesson 4 of 5 in this module
       
       
-      
+      <a class="badge badge-quiz" href="exercises/index.html">exercises</a>
       
     </p>
     
-    <p class="lesson-summary">Use truth tables to test logical claims.</p>
+    <p class="lesson-summary">Test validity, equivalence, and core inference rules with semantic precision.</p>
     
+    
+    <p class="reading">Read: forall x: Calgary (Ch. 12: Semantic Concepts) — https://forallx.openlogicproject.org/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A tautology is true in every row; a contradiction is false in every row. P and Q are equivalent when their columns match. Q is a consequence of premises when no row makes all premises true and Q false.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>P ∨ ¬P is a tautology. P ∧ ¬P is a contradiction.</p>
+<p>Truth tables do more than evaluate one formula at a time—they give exact, mechanical definitions for five core logical properties and explain why classical <strong>inference rules</strong> preserve truth.</p>
+<h2 id="five-semantic-concepts">Five semantic concepts</h2>
+<ul>
+<li><strong>Tautology:</strong> True in <strong>every</strong> row (e.g. <code>P ∨ ¬P</code>, <code>(P ∧ Q) → P</code>). Adds no empirical constraint.</li>
+<li><strong>Contradiction:</strong> False in <strong>every</strong> row (e.g. <code>P ∧ ¬P</code>). A contradictory requirement set has <strong>zero</strong> compliant designs!</li>
+<li><strong>Contingency:</strong> True in at least one row and false in at least one row (most useful system requirements are contingent: they rule out bad states and allow good ones).</li>
+<li><strong>Logical equivalence (<code>A ≡ B</code>):</strong> $A$ and $B$ have <strong>identical</strong> truth values in every row—they say the exact same thing (e.g. <code>P → Q ≡ ¬P ∨ Q ≡ ¬Q → ¬P</code>, and De Morgan’s laws).</li>
+<li><strong>Logical consequence (validity):</strong> Conclusion $C$ follows from premises $P_1, \dots, P_k$ if <strong>no row</strong> makes every premise <code>T</code> while making $C$ <code>F</code>.</li>
+</ul>
+<h2 id="worked-joint-truth-table-modus-tollens-valid-vs-affirming-the-consequent-invalid">Worked joint truth table: Modus Tollens (valid) vs. Affirming the Consequent (invalid)</h2>
+<p>Let’s test <strong>Modus Tollens</strong> (<code>P → Q</code>, <code>¬Q</code> ⊢ <code>¬P</code>) in one joint table:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>P</code></th>
+<th><code>Q</code></th>
+<th>Premise 1: <code>P → Q</code></th>
+<th>Premise 2: <code>¬Q</code></th>
+<th>Conclusion: <code>¬P</code></th>
+<th>All premises T?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>No</td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>No</td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>No</td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td><strong>T</strong></td>
+<td><strong>T</strong></td>
+<td><strong>T</strong></td>
+<td><strong>Yes → Conclusion is T</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>In the only row where both premises are true (<code>FF</code>), the conclusion <code>¬P</code> is also true. Zero counterexample rows exist, so <strong>Modus Tollens is valid</strong>. By contrast, testing <code>P → Q, Q ⊢ P</code> hits a counterexample on row <code>FT</code> (<code>P → Q</code> is <code>T</code>, <code>Q</code> is <code>T</code>, yet <code>P</code> is <code>F</code>), proving <strong>affirming the consequent is invalid</strong>.</p>
+<h2 id="four-workhorse-inference-rules-to-recognise-on-sight">Four workhorse inference rules to recognise on sight</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Pattern</th>
+<th>Systems example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modus Ponens</strong></td>
+<td><code>P → Q</code>, <code>P</code> ⊢ <code>Q</code></td>
+<td>If temp &gt; 80°C, shut down. Temp is 84°C. Therefore shut down.</td>
+</tr>
+<tr>
+<td><strong>Modus Tollens</strong></td>
+<td><code>P → Q</code>, <code>¬Q</code> ⊢ <code>¬P</code></td>
+<td>If the link is live, heartbeat arrives. No heartbeat arrived. Therefore link is not live.</td>
+</tr>
+<tr>
+<td><strong>Hypothetical Syllogism</strong></td>
+<td><code>P → Q</code>, <code>Q → R</code> ⊢ <code>P → R</code></td>
+<td>If battery &lt; 10%, enter low-power; if low-power, dim display. So battery &lt; 10% implies dim display.</td>
+</tr>
+<tr>
+<td><strong>Disjunctive Syllogism</strong></td>
+<td><code>P ∨ Q</code>, <code>¬P</code> ⊢ <code>Q</code></td>
+<td>Alert goes via SMS or pager. SMS gateway is down. Therefore route via pager.</td>
+</tr>
+</tbody>
+</table></div>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Tautology, contradiction, and consequence</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Truth-table result</th><th scope="col">Classification</th></tr></thead><tbody><tr><th scope="row">P ∨ ¬P</th><td class="visual-level-good">True in all four rows</td><td class="visual-level-good">Tautology</td></tr><tr><th scope="row">P ∧ ¬P</th><td class="visual-level-bad">True in no rows</td><td class="visual-level-bad">Contradiction</td></tr><tr><th scope="row">P → Q</th><td class="visual-level-info">True in three of four rows</td><td class="visual-level-neutral">Contingent</td></tr><tr><th scope="row">P, therefore Q</th><td class="visual-level-bad">P true, Q false is a counterexample</td><td class="visual-level-bad">Invalid</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">A tautology is true in every row; a contradiction in none; an invalid argument has a row with all premises true and conclusion false.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>How would you test whether an argument is valid?</p>
-<details><summary>Solution</summary><p>Look for a row where every premise is true and the conclusion is false; if none exists, the argument is valid.</p></details>
+<ol>
+<li>How do you use a joint truth table to prove that a set of three system requirements is <strong>inconsistent</strong>?</li>
+<li>Is <code>P → Q</code> logically equivalent to <code>¬P ∨ Q</code>? Check all four rows mentally.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Put all three requirements as columns in one truth table. If <strong>no row</strong> makes all three requirements true simultaneously, the set is inconsistent (a contradiction) and cannot be built without changing at least one requirement.</li>
+<li><strong>Yes.</strong> <code>¬P ∨ Q</code> is false only when <code>¬P</code> is false (<code>P = T</code>) and <code>Q</code> is false (<code>Q = F</code>)—the exact same single false row (<code>TF</code>) as <code>P → Q</code>.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Compare two arguments: (1) P → Q, P; therefore Q. (2) Q → P, P; therefore Q. Use truth-table rows to decide validity and explain the difference.</p>
@@ -114,6 +209,87 @@
   </div>
 
   
+  <section class="truth-table-lab" id="truth-table">
+  <h2>Build a truth table: ¬(P ∨ Q)</h2>
+  <p>Evaluate ‘neither P nor Q’ across all four assignments and compare with ¬P ∧ ¬Q (De Morgan&#39;s law).</p>
+  
+  <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/04-equivalence-consequence/truth-table">
+    <div class="table-scroll">
+      <table class="truth-table-grid">
+        <thead>
+          <tr>
+            <th>P</th><th>Q</th>
+            <th>¬(P ∨ Q)</th>
+            <th>Check</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          
+          <tr>
+            <td>T</td><td>T</td>
+            <td>
+              <select name="cell_0" aria-label="Row 1 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>T</td><td>F</td>
+            <td>
+              <select name="cell_1" aria-label="Row 2 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>F</td><td>T</td>
+            <td>
+              <select name="cell_2" aria-label="Row 3 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>F</td><td>F</td>
+            <td>
+              <select name="cell_3" aria-label="Row 4 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <button class="btn btn-primary" type="submit">Check table</button>
+    <a class="btn-link" href="index.html#truth-table">Reset</a>
+  </form>
+  
+</section>
+  
 
   
 
@@ -125,7 +301,7 @@
 
   
   <section class="quiz" id="quiz">
-    <h2>Tautologies, contradictions, equivalence, and consequence check</h2>
+    <h2>Equivalence, consequence, and inference rules check</h2>
     
     
 
@@ -136,32 +312,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> A tautology is…</legend>
+  <legend><span class="qnum">1.</span> What does it mean for a set of system requirements to be logically inconsistent (a contradiction)?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>False in every row</span>
+      <span>At least one requirement is longer than 20 words</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>True in every row</span>
+      <span>No truth assignment makes all requirements true simultaneously—zero compliant designs exist</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>True in exactly one row</span>
+      <span>Every requirement is a tautology</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Always atomic</span>
+      <span>The requirements use two different variables</span>
     </label>
     
 
@@ -176,32 +352,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> An invalid argument has a row where…</legend>
+  <legend><span class="qnum">2.</span> ‘If the link is live (L), a heartbeat arrives (H). No heartbeat arrived (¬H). Therefore the link is not live (¬L).’ Which valid inference rule is this?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>All premises and conclusion are false</span>
+      <span>Modus Ponens</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>All premises are true and conclusion false</span>
+      <span>Modus Tollens</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Conclusion is true</span>
+      <span>Affirming the consequent</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>No premise is true</span>
+      <span>Disjunctive syllogism</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which formulas are logically equivalent to P → Q? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>¬P ∨ Q</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>¬Q → ¬P</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Q → P</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>¬(P ∧ ¬Q)</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> In a joint truth table for premises P₁, P₂ and conclusion C, when is the argument VALID?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Whenever C has at least one T row</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Whenever no row makes both P₁ and P₂ true while making C false</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Whenever P₁ and P₂ are tautologies</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Whenever C is identical to P₁</span>
     </label>
     
 

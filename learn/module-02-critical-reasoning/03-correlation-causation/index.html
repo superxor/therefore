@@ -82,32 +82,72 @@
       Lesson 3 of 4 in this module
       
       
-      
+      <a class="badge badge-quiz" href="exercises/index.html">exercises</a>
       
     </p>
     
-    <p class="lesson-summary">Avoid inferring a cause from association alone.</p>
+    <p class="lesson-summary">Distinguish causal mechanisms from confounders, reverse causation, and chance.</p>
     
+    
+    <p class="reading">Read: Introduction to Logic and Critical Thinking (Ch. 4: Causal Reasoning) — https://open.umn.edu/opentextbooks/textbooks/introduction-to-logic-and-critical-thinking</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Two variables can correlate because one causes the other, because a third variable affects both, or by chance. Correlation is evidence to investigate, not proof of causation.</p>
+<p>When two variables move together (<strong>correlation</strong>), humans instinctively jump to “the first causes the second.” Yet association alone is compatible with at least four distinct causal structures. Correlation is a valuable <strong>lead to investigate</strong>, never standalone proof of causation.</p>
+<h2 id="four-ways-math0-and-math1-can-correlate">Four ways $A$ and $B$ can correlate</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Pattern</th>
+<th>Example</th>
+<th>Why naive intervention fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Direct cause</strong></td>
+<td>$A \to B$</td>
+<td>Higher CPU clock speed increases power draw</td>
+<td>Changing $A$ genuinely changes $B$</td>
+</tr>
+<tr>
+<td><strong>Reverse causation</strong></td>
+<td>$B \to A$</td>
+<td>Bike stations with more maintenance vans have more broken bikes—because broken bikes attract vans</td>
+<td>Removing vans does not fix broken bikes</td>
+</tr>
+<tr>
+<td><strong>Common cause (confounder)</strong></td>
+<td>$C \to A$ and $C \to B$</td>
+<td>Screen brightness correlates with battery drain partly because older display models are both brighter-set and less efficient</td>
+<td>Adjusting $A$ alone misses $C$’s effect</td>
+</tr>
+<tr>
+<td><strong>Coincidence / selection (collider)</strong></td>
+<td>Noise or filtering</td>
+<td>Checking 50 metrics after a release yields one spurious correlation by chance</td>
+<td>Pattern disappears out-of-sample</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice a subtle fifth trap called <strong>collider (selection) bias</strong>: if you only inspect incidents that triggered an escalation, two independent causes (say, network lag and bad user input) can appear negatively correlated inside the escalated set simply because having one made escalation likely without needing the other.</p>
 <h2 id="worked-example">Worked example</h2>
-<p>Higher screen brightness may correlate with battery drain, but display model could influence both: some displays are brighter and less power-efficient. A confounder can create or distort an association without the proposed causal relationship.</p>
-<h2 id="what-evidence-helps">What evidence helps?</h2>
-<ul>
-<li>Change one proposed cause while holding other relevant conditions constant.</li>
-<li>Use a controlled experiment or a well-designed comparison.</li>
-<li>Look for a plausible mechanism and consistent results across conditions.</li>
-<li>Consider reverse causation and confounders before making a causal claim.</li>
-</ul>
-<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A plausible confounding structure</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 470 270" role="img" aria-labelledby="visual-62-title visual-62-description"><title id="visual-62-title">A plausible confounding structure</title><desc id="visual-62-description">A plausible confounding structure</desc><defs><marker id="visual-62-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-62-arrow)"></line><line x1="105.0" y1="88.0" x2="105.0" y2="135.0" class="visual-arrow" marker-end="url(#visual-62-arrow)"></line><line x1="276.65" y1="82.7" x2="168.35" y2="140.3" class="visual-arrow" marker-end="url(#visual-62-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Display model</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Screen brightness</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Battery drain</tspan></text></svg></div><ul class="visual-notes"><li>Compare brightness within the same display model, or control for model.</li></ul><figcaption class="visual-caption" aria-live="polite">Display model can influence both screen brightness and battery drain: some displays are brighter and less power-efficient. The brightness → drain arrow is the association to investigate, not proof of causation.</figcaption></figure>
+<p>Suppose field logs show that home energy monitors with higher average screen brightness suffer faster battery drain. Before blaming brightness alone, ask what <strong>confounder</strong> could drive both: display hardware revision $C$ might ship with higher default luminance <em>and</em> a less efficient backlight driver, or households in bright rooms might also run hotter ambient temperatures that degrade batteries.</p>
+<h2 id="what-evidence-actually-supports-a-causal-claim">What evidence actually supports a causal claim?</h2>
+<ol>
+<li><strong>Controlled intervention (randomization):</strong> Randomly assign units to change <em>only</em> the proposed cause $A$ while holding other conditions equal. Randomization breaks the link between unknown confounders $C$ and treatment $A$.</li>
+<li><strong>Stratification or controlled comparison:</strong> When randomization is impossible (e.g. safety incidents), compare outcomes <em>within</em> each level of known confounders (within each display model, at matched ambient temperature).</li>
+<li><strong>Dose–response and temporal order:</strong> Verify that the cause precedes the effect and that varying its magnitude shifts the outcome predictably.</li>
+<li><strong>Plausible mechanism:</strong> Check whether physics, software logic, or human workflow explains <em>how</em> $A$ produces $B$, and replicate across settings.</li>
+</ol>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A plausible confounding structure</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 470 270" role="img" aria-labelledby="visual-64-title visual-64-description"><title id="visual-64-title">A plausible confounding structure</title><desc id="visual-64-description">A plausible confounding structure</desc><defs><marker id="visual-64-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-64-arrow)"></line><line x1="105.0" y1="88.0" x2="105.0" y2="135.0" class="visual-arrow" marker-end="url(#visual-64-arrow)"></line><line x1="276.65" y1="82.7" x2="168.35" y2="140.3" class="visual-arrow" marker-end="url(#visual-64-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Display model</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Screen brightness</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Battery drain</tspan></text></svg></div><ul class="visual-notes"><li>Compare brightness within the same display model, or control for model.</li></ul><figcaption class="visual-caption" aria-live="polite">Display model can influence both screen brightness and battery drain: some displays are brighter and less power-efficient. The brightness → drain arrow is the association to investigate, not proof of causation.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>What evidence would help distinguish causation?</p>
-<details><summary>One answer</summary><p>A controlled experiment that changes brightness within each display model and holds other conditions constant. Consistent results under varied conditions would strengthen the causal inference.</p></details>
+<p>A hospital notices that patients assigned to the new AI triage queue have higher readmission rates than patients in the standard queue, and concludes the AI queue is harming care. Suggest one <strong>confounder</strong> and one <strong>reverse-causation or selection</strong> explanation, then describe what evidence would test the causal claim.</p>
+<details><summary>One answer</summary><p>A likely <strong>confounder</strong> is baseline patient severity: nurses may route sicker, more complex patients to the new queue, so severity drives both queue assignment and readmission. A <strong>controlled test</strong> (such as randomized assignment within equivalent severity bands, or comparing matched severity strata before and after rollout) would separate the queue’s true causal effect from patient mix.</p></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Screen brightness correlates with battery drain. Display model may influence both brightness and drain. Design an investigation that distinguishes these explanations and state what result would support each one.</p>
@@ -143,32 +183,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> A confounder is…</legend>
+  <legend><span class="qnum">1.</span> Screen brightness correlates with battery drain, but older display models are both set brighter and draw more power per nit. Here, display model is a:</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>A variable associated with both exposure and outcome</span>
+      <span>Confounder (common cause)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Always the cause</span>
+      <span>Deductive tautology</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>A type of proof</span>
+      <span>Randomization control</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>A system boundary</span>
+      <span>Counterexample to probability</span>
     </label>
     
 
@@ -183,32 +223,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Correlation alone establishes…</legend>
+  <legend><span class="qnum">2.</span> Why does randomized assignment in a controlled experiment help establish causation?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Causation</span>
+      <span>It eliminates the need to measure outcomes</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>A controlled experiment</span>
+      <span>It breaks systematic links between unknown confounders and which units receive the intervention</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>An association</span>
+      <span>It guarantees 100% deductive certainty</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>A valid deduction</span>
+      <span>It increases sample bias intentionally</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Suppose variable A and variable B strongly correlate in observational logs. Which causal structures remain possible before further testing? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>A causes B</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>B causes A (reverse causation)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>A third variable C causes both A and B</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Chance or selection/collider bias</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Patients routed to a new AI triage queue show higher readmission rates because nurses send sicker cases there. Which evidence best isolates the AI queue’s true effect?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Collecting 10× more unadjusted observational logs</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Randomized or severity-stratified comparison of matched patients across both queues</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Removing readmission tracking from the dashboard</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Surveying only the software vendor</span>
     </label>
     
 

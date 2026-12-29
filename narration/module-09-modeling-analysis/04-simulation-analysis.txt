@@ -1,8 +1,22 @@
-Objective Simulation explores behavior under conditions. Sensitivity analysis changes assumptions. Fault analysis asks what happens when elements or interfaces fail.
+Objective
 
-Worked example Vary sensor noise and battery capacity; then simulate a stuck sensor and missing display message.
+Building a model is only half the value; challenging the model with adversarial “what if?” questions is where engineering insight happens. Three analytical techniques catch failures far earlier and cheaper than physical testing alone: simulation, sensitivity analysis, and fault analysis (FMEA and Fault Tree Analysis).
 
-Your turn Why can a nominal simulation miss risk?
+Simulation and sensitivity analysis Simulation executes a mathematical or behavioral model across operating profiles (vary load, ambient temperature, traffic arrival rates, and sensor noise). Crucially, remember model validity: a simulation only mirrors reality within its stated assumptions—always calibrate it against real physical measurements where possible. Sensitivity analysis varies one input assumption at a time (e.g., ±20% battery aging, 2× network jitter, 3× alert rate) to see which parameters drive system margin and which barely matter. Focus expensive testing and design margin on the high-sensitivity drivers.
+
+Bottom-up fault analysis: FMEA
+
+Failure Modes and Effects Analysis (FMEA) works bottom-up: list each component or interface, ask how it can fail, trace the local and system-level effect, check how the system detects it, and assign a mitigation:
+
+,  Component ,  Failure mode ,  System effect ,  Detection mechanism ,  Mitigation , , ---, ---, ---, ---, ---, ,  Voltage sensor ,  Stuck at last valid reading (e.g. 52%) ,  Battery drains past 10% with zero alarm ,  Flat-line check over 60 s under non-zero current ,  Raise SensorStuckFault + enter safe mode , ,  Display UART ,  Dropped/corrupted packet ,  Silent screen during outage ,  Missing ack within 300 ms + CRC check ,  Retry once, then sound independent controller buzzer , ,  Clinic triage API ,  Timeout > 5 s during lab burst ,  Delayed urgent alert to ward ,  Watchdog timer + queue-depth alarm ,  Fallback directly to legacy ward pager ,
+
+Top-down fault analysis: Fault Tree Analysis (FTA)
+
+Fault Tree Analysis works top-down from an unacceptable top hazard (e.g., “Homeowner misses critical outage alarm”) and decomposes its causes using logical AND and OR gates directly from Module 3: OR gate: Top hazard occurs if any one child event occurs → exposes a single point of failure (e.g., ControllerPowerLost OR BuzzerFailed when no backup indicator exists). AND gate: Top hazard occurs only if all child events occur together → confirms independent defense-in-depth (e.g., PrimaryDisplayFailed AND BackupHardwareBuzzerFailed).
+
+A minimal cut set is the smallest combination of faults that triggers the top hazard. Any cut set of size 1 is a single-point failure that must be engineered out or formally accepted.
+
+Your turn Why can a passing nominal simulation leave a system dangerously exposed in the field? Write one FMEA row (failure mode, system effect, detection, mitigation) for a CI/CD automated deployment script or bike-share dock lock.
 
 Complex example
 

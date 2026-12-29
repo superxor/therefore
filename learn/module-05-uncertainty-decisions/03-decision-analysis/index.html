@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Decision analysis and trade studies &middot; Therefore</title>
+  <title>Decision analysis under uncertainty &middot; Therefore</title>
   <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
   <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
   <link rel="stylesheet" href="../../../static/style.css">
@@ -77,7 +77,7 @@
   </nav>
 
   <header class="lesson-head">
-    <h1>Decision analysis and trade studies</h1>
+    <h1>Decision analysis under uncertainty</h1>
     <p class="lesson-meta">
       Lesson 3 of 3 in this module
       
@@ -86,21 +86,40 @@
       <a class="badge badge-quiz" href="#worksheet">worksheet</a>
     </p>
     
-    <p class="lesson-summary">Compare alternatives using explicit, requirement-linked criteria.</p>
+    <p class="lesson-summary">Structure uncertain choices with decision trees, dominance, value of information, and sensitivity.</p>
     
+    
+    <p class="reading">Read: SEBoK: Decision Management — https://sebokwiki.org/wiki/Decision_Management</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A trade study defines alternatives and criteria, evaluates them consistently, and records assumptions and sensitivity.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Compare battery capacity, cost, mass, and safety for two controller designs. A high score in one criterion should not hide a failed mandatory requirement.</p>
-<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Screen constraints before comparing preferences</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Mandatory safety</th><th scope="col">Weighted score</th><th scope="col">Decision</th></tr></thead><tbody><tr><th scope="row">A</th><td class="visual-level-good">Pass</td><td class="visual-level-neutral">82</td><td class="visual-level-good">Eligible for comparison</td></tr><tr><th scope="row">B</th><td class="visual-level-bad">Fail</td><td class="visual-level-neutral">95</td><td class="visual-level-bad">Reject or redesign</td></tr><tr><th scope="row">C</th><td class="visual-level-good">Pass</td><td class="visual-level-neutral">76</td><td class="visual-level-good">Eligible for comparison</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">A high score is useful only among alternatives that satisfy mandatory requirements.</figcaption></figure>
+<p>When you must choose among alternatives <em>before</em> key uncertainties resolve, ad-hoc debate blends preferences, guesses, and constraints together. <strong>Decision analysis</strong> makes the structure explicit using four tools: <strong>mandatory screening</strong>, <strong>decision trees</strong>, <strong>dominance</strong>, and <strong>Value of Information (VOI)</strong> plus <strong>sensitivity analysis</strong>. (Later, Module 8.4 applies structured Pugh and weighted trade-study matrices to full engineering architecture selection.)</p>
+<h2 id="four-tools-for-decisions-under-uncertainty">Four tools for decisions under uncertainty</h2>
+<ol>
+<li><strong>Screen mandatory constraints first:</strong> Any option that violates a non-negotiable safety, legal, or interface requirement is eliminated or redesigned immediately—no amount of cost savings or weighted score can compensate for noncompliance.</li>
+<li><strong>Check for dominance:</strong> Option A <strong>strictly dominates</strong> Option B if A is at least as good as B under every possible future state and strictly better in at least one. Drop dominated options before spending time debating weights.</li>
+<li><strong>Map decision trees (decision nodes vs. chance nodes):</strong> Draw your controllable choices as squares and uncertain external events as circles with probabilities summing to 1. Fold the tree back from right to left to compare expected outcomes and worst-case branches.</li>
+<li><strong>Compute Value of Information (VOI):</strong> Before committing to an irreversible choice, ask: <em>how much is it worth to run a test or prototype that reveals the uncertain state first?</em> If the test costs less than the expected improvement in your decision, <strong>test before committing</strong>; if the test would not change your choice regardless of result, skip it!</li>
+</ol>
+<h2 id="worked-example-test-now-or-ship-now">Worked example: test now or ship now?</h2>
+<p>A bike-share team must choose a cold-weather lock actuator before winter. There is a 30% chance winter icing will jam the cheaper Actuator A (cost USD 20,000; failure retrofit cost USD 100,000). Actuator B costs USD 45,000 and will not jam.
+- <strong>Without testing:</strong> Expected cost of A = <code>20,000 + 0.30(100,000) = USD 50,000</code>. Cost of B = <code>USD 45,000</code>. So B is preferred.
+- <strong>With a reliable cold-chamber test (cost USD 5,000):</strong> If the test shows icing won’t jam A (70% chance), pick A (<code>USD 20,000</code>); if it shows jamming (30% chance), pick B (<code>USD 45,000</code>). Expected hardware cost drops to <code>0.70(20,000) + 0.30(45,000) = USD 27,500</code>—saving <strong>USD 17,500</strong> compared to buying B blindly! Since the test costs only USD 5,000 (&lt; USD 17,500 VOI), running the test is clearly worth it.</p>
+<h2 id="sensitivity-analysis-test-your-assumptions">Sensitivity analysis: test your assumptions</h2>
+<p>Never stop at one baseline calculation. Ask: <em>how far would the icing probability (or criterion weight) have to shift before the winning choice flips?</em> In the example above, A and B tie at $20{,}000 + 100{,}000p = 45{,}000 \implies p = 25\%$. Because $25\%$ is close to our $30\%$ estimate, the decision is <strong>sensitive</strong>—another strong signal to gather evidence rather than guess.</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Structured decision analysis under uncertainty</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-78-title visual-78-description"><title id="visual-78-title">Structured decision analysis under uncertainty</title><desc id="visual-78-description">Structured decision analysis under uncertainty</desc><defs><marker id="visual-78-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-78-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-78-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-78-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">1. Screen mandatory</tspan><tspan x="105" dy="16">constraints</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="49" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">2. Drop dominated</tspan><tspan x="295" dy="16">options</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="49" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">3. Map tree &amp; Value of</tspan><tspan x="485" dy="16">Info</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="49" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">4. Run sensitivity flip</tspan><tspan x="675" dy="16">test</tspan></text></svg></div><ul class="visual-notes"><li>Run a test before committing whenever Value of Information exceeds test cost.</li></ul><figcaption class="visual-caption" aria-live="polite">Screen mandatory constraints and dominated options first, then compute Value of Information and test sensitivity.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>What should happen if an alternative violates a mandatory requirement?</p>
-<details><summary>Solution</summary><p>It should be rejected or redesigned regardless of its weighted score.</p></details>
+<ol>
+<li>What should happen if an alternative has the highest score (or lowest expected cost) yet violates a mandatory safety constraint?</li>
+<li>Suppose a test costs USD 2,000, but you have already decided you must buy Option B no matter what the test reports. What is the test’s Value of Information?</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>It must be rejected or redesigned regardless of its score or expected value; mandatory requirements are hard constraints, not compensable preferences.</li>
+<li><strong>USD 0.</strong> Information has positive decision value only when different outcomes can actually change the action you take.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Three controller designs are compared on cost (60%) and reliability (40%), using benefit scores where higher is better. A is compliant with scores 8 and 9; B is compliant with 9 and 8; C scores 10 and 10 but violates a mandatory safety requirement. Find the preferred compliant design, then test what happens if reliability’s weight becomes 70% and cost’s becomes 30%.</p>
@@ -125,7 +144,7 @@
 
   
   <section class="quiz" id="quiz">
-    <h2>Decision analysis and trade studies check</h2>
+    <h2>Decision analysis under uncertainty check</h2>
     
     
 
@@ -136,32 +155,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> A mandatory requirement in a trade study…</legend>
+  <legend><span class="qnum">1.</span> What should happen if an alternative has the lowest expected cost but violates a mandatory safety constraint?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Is just another weight</span>
+      <span>Accept it because low cost compensates</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Can disqualify an alternative</span>
+      <span>Reject it or redesign it before scoring preferences</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Is always optional</span>
+      <span>Quietly delete the safety requirement</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Replaces criteria</span>
+      <span>Double its score weight</span>
     </label>
     
 
@@ -176,34 +195,126 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Sensitivity analysis asks…</legend>
+  <legend><span class="qnum">2.</span> When does Option A strictly dominate Option B in a decision under uncertainty?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Whether rankings change under reasonable assumptions</span>
+      <span>When A is at least as good as B under every possible future state and strictly better in at least one</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Whether the diagram is colorful</span>
+      <span>When A is cheaper in only one scenario</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Whether all scores are equal</span>
+      <span>When A was proposed by the senior engineer</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Whether a proof is valid</span>
+      <span>When B has more pages of documentation</span>
     </label>
     
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> A cold-chamber test costs USD 5,000 and lowers expected actuator cost from USD 45,000 to USD 27,500 (a USD 17,500 Value of Information). What should you do?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Skip the test because USD 5,000 is an extra expense</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>Run the test before committing, because its Value of Information (USD 17,500) exceeds its cost (USD 5,000)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>Buy the unverified cheaper actuator blindly</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>Value of Information is always zero</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Order the core steps of structured decision analysis under uncertainty.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q4">
+      
+      <li data-index="0">
+        <span class="order-text">Run sensitivity checks to see where small assumption shifts flip the winner</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">Screen out alternatives violating mandatory constraints and drop dominated options</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Map decision nodes, chance nodes, probabilities, and payoffs (plus Value of Information)</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Frame the decision objective, constraints, and key uncertainties</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q4" value="">
 
   
 

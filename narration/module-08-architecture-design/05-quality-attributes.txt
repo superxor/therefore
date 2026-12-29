@@ -1,8 +1,24 @@
-Objective Reliability concerns continued correct function; safety concerns avoidance of unacceptable harm; human factors concerns usable interaction under real conditions.
+Objective
 
-Worked example A monitor needs fault detection, safe-state behavior, clear alarms, and usable controls—not just correct nominal calculations.
+You cannot “bolt on” reliability, safety, security, or usability after the architecture is built—they are emergent, cross-cutting quality attributes shaped by how elements are structured and isolated. A system that passes every nominal bench test can still fail catastrophically when a sensor drifts, an attacker probes an API, or a tired human misreads a screen.
 
-Your turn Why consider abnormal conditions?
+Four pillars of dependable architecture
+
+,  Attribute ,  Core question ,  Key architectural patterns , , ---, ---, ---, ,  Reliability ,  Does it keep working over time under expected conditions? ,  Eliminating single points of failure (SPOFs), parallel redundancy, watchdogs, graceful degradation , ,  Safety ,  Does it prevent unacceptable harm even when parts do fail? ,  Hazard hierarchy (eliminate → guard → warn), fail-safe vs. fail-operational modes, independent hardware interlocks , ,  Security & privacy ,  Does it resist intentional misuse, tampering, or data leaks? ,  Misuse cases & threat modeling, least privilege, authentication/encryption, data minimization (zero unnecessary PII) , ,  Human factors (HMI) ,  Can real humans operate it safely under stress, noise, or fatigue? ,  Poka-yoke (error-proofing), clear alarm prioritization (preventing alarm fatigue), legible contrast & unambiguous feedback ,
+
+Reliability is NOT safety
+
+Beginners often equate reliability with safety, yet they can pull in opposite directions: A fail-safe home energy monitor cuts power to a faulty battery relay immediately—slightly reducing availability (reliability) to prevent thermal runaway (safety). A fail-operational flight controller or hospital ventilator cannot simply shut off; it needs independent redundant channels so one fault keeps safe operation alive.
+
+Similarly, adding parallel redundancy only eliminates a single point of failure if the backups do not share a common-cause failure (two redundant servers plugged into the same single power strip still fail together!).
+
+Thinking in misuse cases (security & human error)
+
+Alongside normal ConOps scenarios, write 2–3 misuse / abuse cases: Unintentional human error: A tired nurse taps “Dismiss All” instead of “Snooze 5 min” because both buttons sit 4 mm apart in identical gray. Intentional misuse: An attacker replays stale bike-dock packets to unlock bikes without paying, or scrapes rider location history from an unauthenticated van tablet API.
+
+Designing physical spacing, confirmation dialogs for destructive actions, signed tokens, and PII-free payloads addresses these risks at the architectural root.
+
+Your turn Why can a highly reliable component still belong to an unsafe system, and what is a common-cause failure? Name one human-factors failure and one security misuse case for a home energy monitor that connects to a mobile app.
 
 Complex example
 

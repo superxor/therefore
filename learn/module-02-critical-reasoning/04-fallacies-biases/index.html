@@ -86,36 +86,53 @@
       
     </p>
     
-    <p class="lesson-summary">Recognise reasoning patterns without relying on mere label-matching.</p>
+    <p class="lesson-summary">Recognise defective forms, weak support, and cognitive biases without mere label-matching.</p>
     
+    
+    <p class="reading">Read: Introduction to Logic and Critical Thinking (Ch. 5: Fallacies) — https://open.umn.edu/opentextbooks/textbooks/introduction-to-logic-and-critical-thinking</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A <strong>fallacy</strong> is a recurring reasoning pattern that undermines support. <strong>Formal fallacies</strong> depend on an invalid logical form; <strong>informal fallacies</strong> involve irrelevant support, ambiguity, or unwarranted assumptions. Cognitive biases can shape attention and judgment, but a bias label is not an argument analysis.</p>
+<p>A <strong>fallacy</strong> is a recurring reasoning error that weakens or breaks support for a conclusion. <strong>Formal fallacies</strong> fail because of an invalid logical structure regardless of topic; <strong>informal fallacies</strong> fail because of irrelevant premises, shifted meanings, or unwarranted assumptions. <strong>Cognitive biases</strong> are systematic psychological tendencies that skew what evidence we notice or trust—crucial to spot in engineering and AI workflows, though naming a bias never replaces analyzing the argument itself.</p>
 <h2 id="formal-fallacies-the-form-is-invalid">Formal fallacies: the form is invalid</h2>
-<p>These arguments can fail regardless of the particular subject matter:</p>
+<p>These patterns allow true premises with a false conclusion in any domain:</p>
 <ul>
-<li><strong>Affirming the consequent:</strong> “If P, then Q. Q. Therefore P.” The premise “if P, then Q” does not say that Q can arise only from P.</li>
-<li><strong>Denying the antecedent:</strong> “If P, then Q. Not P. Therefore not Q.” Q might also have another cause.</li>
+<li><strong>Affirming the consequent:</strong> “If $P$, then $Q$. $Q$ is true. Therefore $P$.” (<em>Example:</em> “If the fuse blew, the screen is dark. The screen is dark, so the fuse blew.” The battery could simply be unplugged.)</li>
+<li><strong>Denying the antecedent:</strong> “If $P$, then $Q$. Not $P$. Therefore not $Q$.” (<em>Example:</em> “If a patch breaks unit tests, it has a bug. Unit tests passed, so it has no bugs.”)</li>
+<li><strong>Undistributed middle / illicit conversion:</strong> Concluding “All $B$ are $A$” from “All $A$ are $B$.”</li>
 </ul>
-<p>To check a formal fallacy, write the form and look for a counterexample: make the premises true while the conclusion is false.</p>
+<p>To verify a formal fallacy, strip out the story, write the abstract form, and construct one counterexample where every premise is true and the conclusion is false.</p>
 <h2 id="informal-fallacies-the-support-is-defective">Informal fallacies: the support is defective</h2>
-<p>These often concern relevance or clarity rather than logical form:</p>
+<p>These errors hide inside language, relevance, or hidden assumptions:</p>
 <ul>
-<li><strong>Appeal to popularity:</strong> “Everyone uses it, so it must be safe.” Popularity alone is not safety evidence.</li>
-<li><strong>Ad hominem:</strong> attacking the speaker instead of examining the claim.</li>
-<li><strong>Straw man:</strong> replacing a claim with an easier-to-refute version.</li>
-<li><strong>Begging the question:</strong> assuming the conclusion within a premise.</li>
-<li><strong>False dilemma:</strong> presenting two options as exhaustive when others exist.</li>
+<li><strong>Appeal to popularity:</strong> “Everyone uses this design, so it must be safe.” Adoption rate is not safety evidence.</li>
+<li><strong>Equivocation:</strong> Shifting a key term’s meaning mid-argument (using <em>“valid”</em> to mean “valid JSON” in premise 1 and “clinically valid” in the conclusion).</li>
+<li><strong>Composition / division:</strong> Assuming a property of every part holds of the whole (individually fast services still deadlock together), or vice versa.</li>
+<li><strong>Straw man &amp; motte-and-bailey:</strong> Attacking a distorted version of an objection, or retreating from a bold claim to a trivial one when challenged.</li>
+<li><strong>Begging the question:</strong> Smuggling the conclusion into a premise in different words.</li>
+<li><strong>False dilemma:</strong> Presenting two options as exhaustive (“either ship without tests or miss the market”) when staged or scoped options exist.</li>
+<li><strong>Ad hominem:</strong> Dismissing a critique by attacking the person rather than checking their premises.</li>
 </ul>
-<p>A fallacious argument can still have a true conclusion. The fallacy tells us that the given support is defective, not that the conclusion is automatically false.</p>
+<p>Remember the <strong>fallacy fallacy</strong>: spotting a fallacy proves the <em>given argument</em> is defective—it does <strong>not</strong> prove the conclusion itself is false.</p>
+<h2 id="cognitive-and-automation-biases-in-engineering-and-ai">Cognitive and automation biases in engineering and AI</h2>
+<p>Even skilled analysts fall prey to predictable mental shortcuts:
+- <strong>Confirmation bias:</strong> Searching for tests that confirm a favourite design while skipping adversarial edge cases.
+- <strong>Anchoring:</strong> Letting an initial estimate—or an AI’s first drafted architecture—lock your thinking before framing constraints.
+- <strong>Availability heuristic:</strong> Overweighting vivid recent outages while ignoring silent, higher-probability risks.
+- <strong>Automation bias:</strong> Deferring to a fluent automated output (an LLM explanation or alert score) even when contradictory evidence is in front of you.</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A fallacy label is a starting point</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">What goes wrong?</th><th scope="col">Better response</th></tr></thead><tbody><tr><th scope="row">Affirming the consequent</th><td class="visual-level-bad">Q does not imply P</td><td class="visual-level-neutral">Test the form with a counterexample</td></tr><tr><th scope="row">Appeal to popularity</th><td class="visual-level-warn">Popularity is irrelevant to safety</td><td class="visual-level-neutral">Seek safety evidence</td></tr><tr><th scope="row">Straw man</th><td class="visual-level-warn">A weaker claim replaces the original</td><td class="visual-level-neutral">Restate the actual claim</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Inspect the actual form or support rather than relying on a name.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Repair “Everyone uses this design, so it must be safe” by asking for safety evidence rather than counting users.</p>
-<details><summary>One answer</summary><p>“Among 100 representative users, no safety-critical failures occurred in the test scenario; broader validation is still needed.” This replaces popularity with relevant evidence and retains appropriate uncertainty.</p></details>
+<ol>
+<li>Identify the fallacy in “Our new deploy script passed linting, and if a script has syntax errors it fails linting—so our script has no bugs.”</li>
+<li>Repair “Everyone uses this design, so it must be safe” into an evidence-backed statement.</li>
+</ol>
+<details><summary>One answer</summary><ol>
+<li><strong>Denying the antecedent</strong> (plus equivocation between <em>syntax errors</em> and <em>all bugs</em>): passing linting does not rule out logic errors, race conditions, or runtime failures.</li>
+<li>“Among 100 representative units tested across the target temperature and load envelope, no safety-critical failures occurred; field validation is still required before broad release.”</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Analyse: “If the sensor is connected, the alarm works. The alarm works, so the sensor is connected. Everyone uses this design, so it is safe. You are wrong because you do not understand the design.” Identify the reasoning defects and repair the support.</p>
@@ -140,7 +157,7 @@
 
   
   <section class="quiz" id="quiz">
-    <h2>Formal and informal fallacies check</h2>
+    <h2>Formal fallacies, informal fallacies, and biases check</h2>
     
     
 
@@ -151,32 +168,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> What is the best response to a fallacy label?</legend>
+  <legend><span class="qnum">1.</span> ‘If a patch breaks unit tests, it has a bug. Unit tests passed, so it has no bugs.’ Which formal fallacy is this?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Memorize more labels</span>
+      <span>Affirming the consequent</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Examine the actual premises and evidence</span>
+      <span>Denying the antecedent</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Assume the conclusion is false</span>
+      <span>Ad hominem</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Ignore the argument</span>
+      <span>Straw man</span>
     </label>
     
 
@@ -191,32 +208,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Appeal to popularity uses…</legend>
+  <legend><span class="qnum">2.</span> Premise 1 uses ‘valid’ to mean ‘valid JSON syntax,’ while the conclusion uses ‘valid’ to mean ‘clinically accurate.’ Which informal fallacy occurred?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Number of people as support for truth or safety</span>
+      <span>Equivocation</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>A controlled test</span>
+      <span>False dilemma</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>A counterexample</span>
+      <span>Modus tollens</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>A truth table</span>
+      <span>Appeal to popularity</span>
     </label>
     
 
@@ -231,32 +248,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">3.</span> Affirming the consequent is an example of which kind of fallacy?</legend>
+  <legend><span class="qnum">3.</span> Which cognitive biases pose the biggest risks when engineers review fluent AI-generated design proposals? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="0"
+      <input type="checkbox" name="q_q3" value="0"
         >
-      <span>A formal fallacy because the argument form can be invalid</span>
+      <span>Automation bias (deferring to polished automated output despite conflicting evidence)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="1"
+      <input type="checkbox" name="q_q3" value="1"
         >
-      <span>An informal fallacy because it always uses ambiguous language</span>
+      <span>Anchoring (letting the AI’s initial draft lock down design framing)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="2"
+      <input type="checkbox" name="q_q3" value="2"
         >
-      <span>A valid deductive argument</span>
+      <span>Confirmation bias (testing only nominal cases that support the draft)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="3"
+      <input type="checkbox" name="q_q3" value="3"
         >
-      <span>A strong inductive argument</span>
+      <span>Deductive validity</span>
     </label>
     
 
@@ -271,32 +288,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">4.</span> Does identifying a fallacy prove that the conclusion is false?</legend>
+  <legend><span class="qnum">4.</span> If you spot a fallacy in someone’s argument for conclusion C, what does that prove about C?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q4" value="0"
         >
-      <span>Yes, always</span>
+      <span>C must be factually false</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q4" value="1"
         >
-      <span>No; it shows that the given support is defective, so the conclusion needs better evaluation</span>
+      <span>The given support for C is defective, though C could still turn out true on other evidence</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q4" value="2"
         >
-      <span>Yes, unless the conclusion is a requirement</span>
+      <span>C is a tautology</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q4" value="3"
         >
-      <span>Only when a truth table is used</span>
+      <span>No further evidence should be examined</span>
     </label>
     
 

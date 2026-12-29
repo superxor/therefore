@@ -1,8 +1,22 @@
-Objective A system is a set of interacting elements organized to achieve a purpose. Its boundary separates it from the environment.
+Objective
 
-Worked example For a home energy monitor, the boundary might include the controller, sensors, battery, and display. The electrical grid, user, and weather are environmental elements.
+A system is a set of interacting elements organized to achieve a stated purpose that no isolated element can achieve alone. Before writing a single requirement, systems engineers draw the system boundary—the explicit line separating what the project builds and controls from the surrounding operating environment that affects it.
 
-Your turn Why can the boundary choice change the requirements?
+Three zones every project must distinguish
+
+Ambiguous boundaries cause budget blowouts and finger-pointing at integration time. Separate every artifact into one of three zones:
+
+,  Zone ,  Who controls it? ,  Role ,  Example (Home Energy Monitor) ,  Example (Clinic Alert Triage) , , ---, ---, ---, ---, ---, ,  System of Interest (SoI) ,  Your engineering team ,  Built, verified, and delivered to meet requirements ,  Sensors, controller, battery, display ,  Alert router, priority rules engine, nurse dashboard , ,  Enabling Systems ,  Project / operations support ,  Needed to build, test, deploy, or maintain the SoI—not part of the live product ,  Calibration test rig, factory flasher, installer manual ,  Staging EHR simulator, staff training portal, CI/CD runner , ,  Operating Environment ,  External world ,  Interacts across the boundary via inputs, outputs, and constraints ,  Electrical grid, homeowner, ambient heat/humidity ,  Hospital Wi-Fi, ward noise, patients, privacy regulators ,
+
+Notice the direct link to Module 4 (Domains): drawing a system boundary is the systems-engineering equivalent of fixing the domain of discourse. Just as changing a logical domain flips which objects a quantifier covers, widening or narrowing a system boundary changes which interfaces you own, which failures you must mitigate, and what your verification team must test.
+
+Drawing a context diagram
+
+A context diagram places the System of Interest as a single box in the center and draws labeled arrows to every external actor and system crossing the boundary. Each arrow is a candidate external interface (power, telemetry, user input, regulatory logs). If an external actor appears in a stakeholder meeting but has no arrow on the context diagram, you have either missed an interface or misdrawn the boundary.
+
+Worked examples Home energy monitor: Placing the homeowner’s Wi-Fi router outside the boundary means your monitor cannot guarantee internet uptime—instead, you must specify how the monitor behaves when Wi-Fi drops (local audible alarm + buffered logs). Pulling a cellular modem inside the boundary eliminates the Wi-Fi dependency but adds antenna design, SIM billing, and carrier certification to your scope. City bike-share dispatch: Keeping physical street docks outside the dispatch-software boundary means the software treats dock telemetry as an external input that can arrive late or corrupted, forcing explicit staleness handling.
+
+Your turn Why does moving a system boundary change the project’s requirements and verification scope? For a city bike-share mobile app, name two elements inside the System of Interest, one Enabling System, and two elements in the Operating Environment.
 
 Complex example
 

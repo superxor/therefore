@@ -86,21 +86,81 @@
       
     </p>
     
-    <p class="lesson-summary">Visualize all/some/no claims and categorical reasoning.</p>
+    <p class="lesson-summary">Visualize all/some/no claims and test categorical syllogisms rigorously.</p>
     
+    
+    <p class="reading">Read: Fundamental Methods of Logic (Ch. 3: Categorical Logic) — https://open.umn.edu/opentextbooks/textbooks/fundamental-methods-of-logic</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Sets group objects. “All A are B” means A ⊆ B; “some A are B” means A ∩ B ≠ ∅; “no A are B” means A ∩ B = ∅.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>If all sensors in mode A transmit, then the mode-A sensor set is contained in the transmitting set. A non-transmitting mode-A sensor would be a counterexample.</p>
-<figure class="visual-figure visual-venn" data-visual data-visual-kind="venn"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Explore all, some, and no</h3></div><div class="visual-controls" role="group" aria-label="Explore set relationships"><button type="button" class="visual-control" data-visual-control="all" data-caption="A ⊆ B: the A region is entirely inside B." aria-pressed="false">All A are B</button><button type="button" class="visual-control" data-visual-control="some" data-caption="A ∩ B ≠ ∅: at least one object is shared." aria-pressed="false">Some A are B</button><button type="button" class="visual-control" data-visual-control="no" data-caption="A ∩ B = ∅: the regions are disjoint." aria-pressed="false">No A are B</button></div><div class="visual-variants"><div class="visual-variant" data-visual-variant="all"><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 220 170" role="img" aria-labelledby="visual-60-all-title visual-60-all-description"><title id="visual-60-all-title">All A are B</title><desc id="visual-60-all-description">A ⊆ B: the A region is entirely inside B.</desc><defs><marker id="visual-60-all-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><circle cx="110" cy="76" r="58" class="visual-set-b"></circle><circle cx="110" cy="76" r="30" class="visual-set-a"></circle><text x="110" y="82" class="visual-set-label">A</text><text x="110" y="151" class="visual-set-label">B</text></svg></div><p class="visual-variant-caption">A ⊆ B: the A region is entirely inside B.</p></div><div class="visual-variant" data-visual-variant="some"><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 220 170" role="img" aria-labelledby="visual-60-some-title visual-60-some-description"><title id="visual-60-some-title">Some A are B</title><desc id="visual-60-some-description">A ∩ B ≠ ∅: at least one object is shared.</desc><defs><marker id="visual-60-some-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><circle cx="82" cy="76" r="53" class="visual-set-a visual-set-transparent"></circle><circle cx="138" cy="76" r="53" class="visual-set-b visual-set-transparent"></circle><circle cx="110" cy="76" r="7" class="visual-object"></circle><text x="42" y="82" class="visual-set-label">A</text><text x="178" y="82" class="visual-set-label">B</text></svg></div><p class="visual-variant-caption">A ∩ B ≠ ∅: at least one object is shared.</p></div><div class="visual-variant" data-visual-variant="no"><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 220 170" role="img" aria-labelledby="visual-60-no-title visual-60-no-description"><title id="visual-60-no-title">No A are B</title><desc id="visual-60-no-description">A ∩ B = ∅: the regions are disjoint.</desc><defs><marker id="visual-60-no-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><circle cx="60" cy="76" r="45" class="visual-set-a"></circle><circle cx="160" cy="76" r="45" class="visual-set-b"></circle><text x="60" y="82" class="visual-set-label">A</text><text x="160" y="82" class="visual-set-label">B</text></svg></div><p class="visual-variant-caption">A ∩ B = ∅: the regions are disjoint.</p></div></div><figcaption class="visual-caption" aria-live="polite">Choose a relationship to see its set diagram. The dot marks a shared object in the ‘some’ case.</figcaption></figure>
+<p>Sets let us represent categories cleanly and test categorical arguments visually without relying on gut feel. In set notation, the four classical categorical claims translate directly:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Pattern</th>
+<th>Set notation</th>
+<th>Visual rule on a Venn diagram</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Universal affirmative (A)</strong></td>
+<td>All A are B</td>
+<td>$A \subseteq B$ ($A \cap B^c = \emptyset$)</td>
+<td>Shade the part of A outside B (it is empty)</td>
+</tr>
+<tr>
+<td><strong>Universal negative (E)</strong></td>
+<td>No A are B</td>
+<td>A ∩ B = ∅</td>
+<td>Shade the overlap between A and B (it is empty)</td>
+</tr>
+<tr>
+<td><strong>Particular affirmative (I)</strong></td>
+<td>Some A are B</td>
+<td>A ∩ B ≠ ∅</td>
+<td>Place an <strong>X</strong> inside the overlap of A and B</td>
+</tr>
+<tr>
+<td><strong>Particular negative (O)</strong></td>
+<td>Some A are not B</td>
+<td>$A \cap B^c \neq \emptyset$</td>
+<td>Place an <strong>X</strong> in the part of A outside B</td>
+</tr>
+</tbody>
+</table></div>
+<p>In logic, <strong>“some” always means “at least one.”</strong> Saying “some A are B” (A ∩ B ≠ ∅) does <em>not</em> imply that some A are not B—it leaves open whether all A are B. Likewise, <strong>“no A are B”</strong> means A ∩ B = ∅: the two sets share zero members.</p>
+<h2 id="testing-a-3-term-syllogism-with-a-venn-diagram">Testing a 3-term syllogism with a Venn diagram</h2>
+<p>A <strong>categorical syllogism</strong> links three sets (minor term $S$, major term $P$, and middle term $M$) using two premises and a conclusion. To test validity with three overlapping circles:</p>
+<ol>
+<li><strong>Diagram only the premises</strong>—never draw the conclusion.</li>
+<li><strong>Draw universal (shaded) premises before particular (X) premises</strong>, because shading may eliminate one side of a region and force where the X must sit.</li>
+<li>If an X could go in either of two unshaded sub-regions, <strong>place the X on the border line</strong> between them to record your uncertainty.</li>
+<li><strong>Inspect the result:</strong> the syllogism is <strong>valid</strong> if and only if the conclusion is already forced by the diagram.</li>
+</ol>
+<h2 id="worked-examples">Worked examples</h2>
+<p><strong>Valid syllogism (Barbara):</strong>
+- Premise 1: All mode-A sensors ($A$) are transmitting devices ($B$). → Shade $A$ outside $B$.
+- Premise 2: All calibrated units ($C$) are mode-A sensors ($A$). → Shade $C$ outside $A$.
+- Check conclusion: “All calibrated units are transmitting devices.” Every remaining unshaded region of $C$ lies inside $B$, so the conclusion is forced. A non-transmitting mode-A sensor would be a counterexample to Premise 1.</p>
+<p><strong>Invalid syllogism (undistributed middle):</strong>
+- Premise 1: All critical alerts ($A$) trigger a buzzer ($B$). → Shade $A$ outside $B$.
+- Premise 2: All battery warnings ($C$) trigger a buzzer ($B$). → Shade $C$ outside $B$.
+- Proposed conclusion: “Therefore all battery warnings are critical alerts.” Looking at the diagram, the region of $C$ inside $B$ but <em>outside</em> $A$ is still unshaded! Both groups share $B$, so $C$ does not have to sit inside $A$.</p>
+<figure class="visual-figure visual-venn" data-visual data-visual-kind="venn"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Explore all, some, and no</h3></div><div class="visual-controls" role="group" aria-label="Explore set relationships"><button type="button" class="visual-control" data-visual-control="all" data-caption="A ⊆ B: the A region is entirely inside B." aria-pressed="false">All A are B</button><button type="button" class="visual-control" data-visual-control="some" data-caption="A ∩ B ≠ ∅: at least one object is shared." aria-pressed="false">Some A are B</button><button type="button" class="visual-control" data-visual-control="no" data-caption="A ∩ B = ∅: the regions are disjoint." aria-pressed="false">No A are B</button></div><div class="visual-variants"><div class="visual-variant" data-visual-variant="all"><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 220 170" role="img" aria-labelledby="visual-62-all-title visual-62-all-description"><title id="visual-62-all-title">All A are B</title><desc id="visual-62-all-description">A ⊆ B: the A region is entirely inside B.</desc><defs><marker id="visual-62-all-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><circle cx="110" cy="76" r="58" class="visual-set-b"></circle><circle cx="110" cy="76" r="30" class="visual-set-a"></circle><text x="110" y="82" class="visual-set-label">A</text><text x="110" y="151" class="visual-set-label">B</text></svg></div><p class="visual-variant-caption">A ⊆ B: the A region is entirely inside B.</p></div><div class="visual-variant" data-visual-variant="some"><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 220 170" role="img" aria-labelledby="visual-62-some-title visual-62-some-description"><title id="visual-62-some-title">Some A are B</title><desc id="visual-62-some-description">A ∩ B ≠ ∅: at least one object is shared.</desc><defs><marker id="visual-62-some-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><circle cx="82" cy="76" r="53" class="visual-set-a visual-set-transparent"></circle><circle cx="138" cy="76" r="53" class="visual-set-b visual-set-transparent"></circle><circle cx="110" cy="76" r="7" class="visual-object"></circle><text x="42" y="82" class="visual-set-label">A</text><text x="178" y="82" class="visual-set-label">B</text></svg></div><p class="visual-variant-caption">A ∩ B ≠ ∅: at least one object is shared.</p></div><div class="visual-variant" data-visual-variant="no"><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 220 170" role="img" aria-labelledby="visual-62-no-title visual-62-no-description"><title id="visual-62-no-title">No A are B</title><desc id="visual-62-no-description">A ∩ B = ∅: the regions are disjoint.</desc><defs><marker id="visual-62-no-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><circle cx="60" cy="76" r="45" class="visual-set-a"></circle><circle cx="160" cy="76" r="45" class="visual-set-b"></circle><text x="60" y="82" class="visual-set-label">A</text><text x="160" y="82" class="visual-set-label">B</text></svg></div><p class="visual-variant-caption">A ∩ B = ∅: the regions are disjoint.</p></div></div><figcaption class="visual-caption" aria-live="polite">Choose a relationship to see its set diagram. The dot marks a shared object in the ‘some’ case.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>What does “some A are B” allow?</p>
-<details><summary>Solution</summary><p>It allows at least one shared object; it does not say all A are B or that no A are B.</p></details>
+<ol>
+<li>What does “some A are B” allow, and what single claim does it rule out?</li>
+<li>Test mentally or on paper: “No expired certificates are trusted. Some legacy gateways are not trusted. Therefore some legacy gateways have expired certificates.” Valid or invalid?</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>“Some A are B” (A ∩ B ≠ ∅) guarantees at least one shared object; it rules out “No A are B” (A ∩ B = ∅), while still allowing either “all A are B” or “some A are not B.”</li>
+<li><strong>Invalid.</strong> In a 3-circle diagram, shading the overlap of Expired and Trusted still leaves an unshaded region of Legacy Gateways that is neither Trusted nor Expired (for example, a brand-new gateway with a misconfigured clock).</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Let A be mode-A sensors, T be transmitting sensors, P be battery-powered sensors, and O be offline sensors. Given “all A are T,” “some A are P,” and “no A are O,” which conclusions follow: some P transmit; all P transmit; no P are offline?</p>
@@ -136,32 +196,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> ‘No A are B’ means the sets are…</legend>
+  <legend><span class="qnum">1.</span> In logic, what does ‘Some A are B’ (A ∩ B ≠ ∅) guarantee?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Identical</span>
+      <span>At least one object belongs to both A and B</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Disjoint</span>
+      <span>Some A are definitely not B</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Overlapping partially</span>
+      <span>All A are B</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Unrelated in every possible world</span>
+      <span>A and B are disjoint</span>
     </label>
     
 
@@ -176,32 +236,124 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Which sentence asserts at least one overlap?</legend>
+  <legend><span class="qnum">2.</span> Evaluate: ‘All critical alerts trigger a buzzer. All battery warnings trigger a buzzer. Therefore all battery warnings are critical alerts.’</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>All A are B</span>
+      <span>Valid—both groups share the buzzer set</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>No A are B</span>
+      <span>Invalid—battery warnings can sit inside Buzzer yet outside Critical Alerts (undistributed middle)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Some A are B</span>
+      <span>Sound because buzzers are loud</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Every A is not B</span>
+      <span>Valid only when no buzzers sound</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Order the steps for testing a 3-term categorical syllogism with a Venn diagram.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q3">
+      
+      <li data-index="0">
+        <span class="order-text">Check whether the conclusion is already forced by the diagram</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">Draw universal (shaded) premises first</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Draw particular (X) premises next, placing X on a border if ambiguous</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Set up three overlapping circles for the three terms without drawing the conclusion</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q3" value="">
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Which set expressions match their categorical statements? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="0"
+        >
+      <span>‘All A are B’ ↔ A ⊆ B</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="1"
+        >
+      <span>‘No A are B’ ↔ A ∩ B = ∅</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="2"
+        >
+      <span>‘Some A are B’ ↔ A ∩ B ≠ ∅</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="3"
+        >
+      <span>‘No A are B’ ↔ A ⊆ B</span>
     </label>
     
 

@@ -1,8 +1,26 @@
-Objective P → Q is false only when P is true and Q is false. Its contrapositive is ¬Q → ¬P and is logically equivalent.
+Objective
 
-Worked example “If charge is below 10%, then alarm” has contrapositive “If no alarm, then charge is not below 10%.” The converse “If alarm, then low charge” need not hold.
+Engineering requirements, safety interlocks, and API contracts are built out of conditional statements. In logic, P → Q (“if  P , then  Q ”) links an antecedent ( P ) to a consequent ( Q ), while the biconditional P ↔ Q (“ P  if and only if  Q ”) requires both directions at once: (P → Q) ∧ (Q → P).
 
-Your turn What is the converse of P → Q?
+Truth conditions and why vacuous truth makes sense
+
+P → Q is false in only one case: when  P  is true and  Q  is false. In the other three rows (TT, FT, FF), P → Q is true:
+
+,  P ,  Q ,  P → Q ,  P ↔ Q ,  Requirement interpretation , , ---, ---, ---, ---, ---, ,  T ,  T ,  T ,  T ,  Trigger happened, required action occurred (promise kept) , ,  T ,  F ,  F ,  F ,  Trigger happened, required action failed (violation!) , ,  F ,  T ,  T ,  F ,  Trigger did not happen; action occurred for another reason (conditional not violated, biconditional violated) , ,  F ,  F ,  T ,  T ,  Trigger did not happen; action did not occur (promise vacuously kept) ,
+
+Beginners often stumble over the F → T and F → F rows (vacuous truth). Think of a requirement as a contract: “If battery charge is below 10%, the monitor shall sound the alarm.” When battery charge is 80% (P = F), the monitor has not broken that rule—even if you press a manual test button (Q = T) or keep it silent (Q = F). If you also want to forbid alarms above 10%, you must write the biconditional P ↔ Q.
+
+Converse, inverse, and contrapositive
+
+Every conditional P → Q has three close relatives. Only one of them is always logically equivalent to the original:
+
+,  Form ,  Symbols ,  Meaning for “If charge < 10%, then alarm” ,  Equivalent to P → Q? , , ---, ---, ---, ---, ,  Original ,  P → Q ,  If charge < 10%, then alarm ,  — , ,  Contrapositive ,  ¬Q → ¬P ,  If no alarm, then charge is not < 10% ,  Yes (always) , ,  Converse ,  Q → P ,  If alarm, then charge < 10% ,  No (alarm could be a sensor fault) , ,  Inverse ,  ¬P → ¬Q ,  If charge is not < 10%, then no alarm ,  No (equivalent to converse!) ,
+
+Necessary versus sufficient conditions (“if” vs. “only if”) P is sufficient for Q (P → Q): “ Q  if  P .” Knowing  P  is enough to guarantee  Q . Q is necessary for P (P → Q): “ P  only if  Q .” Without  Q ,  P  cannot hold. “If and only if” (P ↔ Q):  P  is both necessary and sufficient for  Q .
+
+Example (bike-share): “A rider can unlock a bike only if their account has a valid payment method” translates to Unlock → ValidPayment (NOT ValidPayment → Unlock—having a card on file does not force a bike to unlock!).
+
+Your turn Write the converse, inverse, and contrapositive of P → Q. Which one is logically equivalent to P → Q? Translate “The deployment runs only if all checks pass” using D (deployment runs) and C (checks pass).
 
 Complex example
 

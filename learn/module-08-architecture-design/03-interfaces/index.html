@@ -86,23 +86,45 @@
       <a class="badge badge-quiz" href="#worksheet">worksheet</a>
     </p>
     
-    <p class="lesson-summary">Specify and control how elements exchange information and resources.</p>
+    <p class="lesson-summary">Discover, specify, and control physical, data, protocol, and human interfaces.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 4.3: Interface Management) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>An interface defines inputs, outputs, units, timing, protocols, ownership, and compatibility conditions.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>“Controller → display: JSON object with <code>message</code> and <code>level</code> fields, UTF-8 encoded, within 2 seconds of trigger” is more precise than “display communicates.”</p>
-<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>An interface is a contract</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Data and format</th><th scope="col">Timing</th><th scope="col">Ownership</th></tr></thead><tbody><tr><th scope="row">Controller → display</th><td class="visual-level-info">JSON {message, level}; UTF-8 encoding</td><td class="visual-level-good">Within 2 s of trigger</td><td class="visual-level-neutral">Display owner coordinates changes</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Element-level tests can pass while mismatched exchanges fail in integration.</figcaption></figure>
+<p>Most costly system failures do not happen deep inside a single component—they happen <strong>between</strong> components. The famous 1999 Mars Climate Orbiter loss occurred because one subsystem output impulse in pound-force seconds while the receiving subsystem expected newton-seconds: both pieces passed unit tests, and the spacecraft still burned up. <strong>Interface management</strong> makes every boundary exchange explicit, owned, and verified.</p>
+<h2 id="five-categories-of-interfaces-to-cover">Five categories of interfaces to cover</h2>
+<p>Engineers often remember software APIs and forget the physical or human boundary:
+1. <strong>Data / logical:</strong> Message schema, field names, encoding (UTF-8), units (SI/UTC), missing-value conventions, version number.
+2. <strong>Protocol &amp; timing:</strong> Request/response vs. event stream, rate limits, max latency, retries, timeouts, ordering guarantees.
+3. <strong>Electrical &amp; power:</strong> Voltage rails, current limits, connector pinouts, grounding, surge protection.
+4. <strong>Mechanical &amp; thermal:</strong> Mounting dimensions, enclosure tolerances, heat dissipation paths.
+5. <strong>Human–machine (HMI):</strong> Display contrast, alarm acoustics, error messages, physical affordances.</p>
+<h2 id="discovering-interfaces-systematically-the-math0-matrix">Discovering interfaces systematically: the $N^2$ matrix</h2>
+<p>With $N$ subsystems, write them along the main diagonal of an $N \times N$ grid. Every off-diagonal cell <code>(row i, col j)</code> asks: <em>what does Subsystem $i$ send to Subsystem $j$?</em> Empty cells confirm zero dependency; filled cells become numbered interface items that require an <strong>Interface Control Document (ICD)</strong>.</p>
+<h2 id="connecting-interfaces-to-logic-module-32">Connecting interfaces to logic (Module 3.2)</h2>
+<p>Every interface contract is a pair of logical <strong>conditionals</strong> (<strong>Design by Contract</strong>):
+- <strong>Precondition:</strong> <em>If</em> the caller supplies inputs matching the schema, units, and rate limit…
+- <strong>Postcondition:</strong> <em>Then</em> the provider guarantees the specified output within the latency bound (or a defined error state).</p>
+<p>Look at the difference between prose and an ICD snippet:
+- Weak: “Controller communicates with display.”
+- Precise ICD: “<code>Controller → Display</code> over UART 115200-8N1: UTF-8 JSON <code>{"message": string(&lt;=64), "level": "info"|"warn"|"critical", "ts_utc": ISO8601}</code>, delivered within 300 ms of trigger; if Display receives malformed JSON, retain last valid screen and raise <code>DisplayParseFault</code>.”</p>
+<h2 id="ownership-and-change-control">Ownership and change control</h2>
+<p>Every interface needs <strong>one named owner</strong> (and sign-off from both sides). Neither side may alter units, field names, or timing without a coordinated interface change review and regression test.</p>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Explicit interface contracts across subsystem boundaries</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 470 270" role="img" aria-labelledby="visual-89-title visual-89-description"><title id="visual-89-title">Explicit interface contracts across subsystem boundaries</title><desc id="visual-89-description">Explicit interface contracts across subsystem boundaries</desc><defs><marker id="visual-89-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><rect x="10" y="10" width="425" height="203" rx="14" class="visual-boundary"></rect><text x="20" y="222" class="visual-boundary-label" text-anchor="start"><tspan x="20" dy="0">Owned internal</tspan><tspan x="20" dy="16">interfaces (ICDs)</tspan></text><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-89-arrow)"></line><line x1="276.65" y1="82.7" x2="168.35" y2="140.3" class="visual-arrow" marker-end="url(#visual-89-arrow)"></line><line x1="200.0" y1="174.0" x2="245.0" y2="174.0" class="visual-arrow" marker-end="url(#visual-89-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="41" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Voltage Sensor (mV @ 10</tspan><tspan x="105" dy="16">Hz)</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="41" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Controller (UART</tspan><tspan x="340" dy="16">115200-8N1)</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="166" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Display (UTF-8 JSON</tspan><tspan x="105" dy="16">&lt;=300 ms)</tspan></text><rect x="255" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="174" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Homeowner (HMI &gt;=4.5:1)</tspan></text></svg></div><ul class="visual-notes"><li>Preconditions and postconditions form a logical conditional contract on every link.</li></ul><figcaption class="visual-caption" aria-live="polite">Each arrow needs a named owner, schema, units, timing bound, and malformed-input behavior.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why verify interface requirements?</p>
-<details><summary>Solution</summary><p>Element-level tests can pass while mismatched interfaces prevent the integrated system from working.</p></details>
+<ol>
+<li>Why can every individual subsystem pass its unit tests while the integrated system still fails completely?</li>
+<li>List three missing interface details in “The station sends bike counts to the cloud server.”</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Each subsystem’s unit tests often mock the other side using its <em>own</em> assumptions about units, timing, encoding, or error handling—hiding mismatches until the real elements connect.</li>
+<li>Any three of: transport/auth protocol (HTTPS/MQTT + TLS), exact payload schema &amp; units (usable vs. broken bikes, UTC timestamp), send frequency &amp; retry/timeout policy, and behavior when the network is offline.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>The controller specification says it sends plain alarm text encoded as UTF-8 within 2 seconds. The display specification requires a JSON object with <code>message</code> and <code>level</code> fields. Both elements pass their individual tests. Find the integration problem and define a verification contract.</p>
@@ -138,32 +160,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> An interface specification should include…</legend>
+  <legend><span class="qnum">1.</span> What caused the 1999 Mars Climate Orbiter loss despite subsystems passing their own unit tests?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Only a name</span>
+      <span>A missing variable name</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Data, units, timing, and compatibility</span>
+      <span>An unverified interface unit mismatch (pound-force seconds sent where newton-seconds were expected)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only source code</span>
+      <span>Insufficient slide-deck colors</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>A proof</span>
+      <span>Too many truth-table rows</span>
     </label>
     
 
@@ -178,32 +200,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Interface management assigns…</legend>
+  <legend><span class="qnum">2.</span> Which details belong in a complete Interface Control Document (ICD)? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="checkbox" name="q_q2" value="0"
         >
-      <span>Ownership and control of exchanges</span>
+      <span>Exact schema, data types, encoding, and SI/UTC units</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="checkbox" name="q_q2" value="1"
         >
-      <span>Only visual style</span>
+      <span>Timing, latency limits, retry/timeout policy, and malformed-input handling</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="checkbox" name="q_q2" value="2"
         >
-      <span>Only proof steps</span>
+      <span>Named interface owner and change-review sign-off</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="checkbox" name="q_q2" value="3"
         >
-      <span>Only stakeholder names</span>
+      <span>Unstated verbal agreements between developers</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> How does an N² matrix help discover interfaces among N subsystems?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Subsystems sit on the diagonal and every off-diagonal cell (i, j) explicitly asks what Subsystem i sends to Subsystem j</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>It squares the project budget</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>It replaces all testing</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>It only counts electrical wires</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> How do interface preconditions and postconditions connect directly to Module 3 logic?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>They form a conditional contract: IF the caller meets input preconditions, THEN the provider guarantees the postcondition output</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>They are logical contradictions</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>They forbid using quantifiers</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>They only apply to truth tables with 2 rows</span>
     </label>
     
 

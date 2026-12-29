@@ -86,31 +86,68 @@
       
     </p>
     
-    <p class="lesson-summary">Assess whether evidence represents the wider population.</p>
+    <p class="lesson-summary">Assess whether observed evidence represents the wider population.</p>
     
+    
+    <p class="reading">Read: Introduction to Logic and Critical Thinking (Ch. 4: Inductive Arguments) — https://open.umn.edu/opentextbooks/textbooks/introduction-to-logic-and-critical-thinking</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Inductive generalization moves from observed cases to a broader claim. Sample size, representativeness, and independence affect how strong that support is.</p>
+<p>Inductive generalization moves from a set of observed cases (a <strong>sample</strong>) to a broader claim about an unobserved <strong>population</strong> or future operating regime. Because you almost never test every unit under every condition, the strength of your conclusion depends less on raw sample size than on <strong>how</strong> the sample was gathered.</p>
 <h2 id="what-makes-inductive-evidence-strong">What makes inductive evidence strong?</h2>
-<p>Evaluate the evidence before accepting the conclusion:</p>
+<p>Before accepting a generalization, interrogate five properties of the evidence:</p>
 <ul>
-<li><strong>Population:</strong> What group or conditions does the conclusion cover?</li>
-<li><strong>Sample:</strong> Were the observed cases drawn from that population and under comparable conditions?</li>
-<li><strong>Representativeness:</strong> Does the sample include the variety that matters?</li>
-<li><strong>Independence:</strong> Are the cases genuinely separate observations, or repeated measurements of the same case?</li>
-<li><strong>Alternative explanations:</strong> Could bias, chance, or a confounder explain the pattern?</li>
+<li><strong>Target population:</strong> Exactly what group, fleet, or operating envelope does the conclusion cover?</li>
+<li><strong>Sampling frame &amp; method:</strong> Were observed cases drawn randomly across that population, or merely picked because they were convenient?</li>
+<li><strong>Representativeness:</strong> Does the sample cover the variation that actually affects the outcome (batches, temperatures, user types, peak loads)?</li>
+<li><strong>Independence:</strong> Are the observations genuinely separate cases, or repeated measurements of the same unit/day disguised as a larger $N$?</li>
+<li><strong>Missing data &amp; alternative explanations:</strong> Could dropped failures, measurement drift, or confounders explain the pattern?</li>
 </ul>
-<p>A large biased sample can still mislead: size may make the wrong estimate look more precise without repairing systematic bias.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Five batteries from one production batch may not represent batteries from another batch or environment. Even fifty batteries from that same batch would not automatically establish reliability across all operating conditions.</p>
-<figure class="visual-figure visual-bars" data-visual data-visual-kind="bars"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Coverage matters more than size alone</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 700 164" role="img" aria-labelledby="visual-61-title visual-61-description"><title id="visual-61-title">Coverage matters more than size alone</title><desc id="visual-61-description">Coverage matters more than size alone</desc><defs><marker id="visual-61-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><text x="12" y="38" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">One batch</tspan></text><rect x="200" y="20" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="20" width="66.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="38" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">limited</tspan></text><text x="12" y="86" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">Several batches</tspan></text><rect x="200" y="68" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="68" width="198.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="86" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">partial</tspan></text><text x="12" y="134" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">Batches + conditions</tspan></text><rect x="200" y="116" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="116" width="330.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="134" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">broad</tspan></text></svg></div><ul class="visual-notes"><li>A large biased sample can be precisely wrong.</li></ul><figcaption class="visual-caption" aria-live="polite">Illustrative coverage of relevant conditions; these values are not experimental measurements.</figcaption></figure>
+<h2 id="four-recurring-sampling-traps">Four recurring sampling traps</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Trap</th>
+<th>What happens</th>
+<th>Engineering / real-world example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Convenience sampling</strong></td>
+<td>Testing whatever is easiest to reach</td>
+<td>Surveying bike-share riders at one downtown sunny kiosk and extrapolating to winter commuters</td>
+</tr>
+<tr>
+<td><strong>Survivorship bias</strong></td>
+<td>Counting only items that survived to be inspected</td>
+<td>Analyzing only support tickets from devices that stayed online—missing units that died silently</td>
+</tr>
+<tr>
+<td><strong>Non-independence</strong></td>
+<td>Treating correlated retries as separate trials</td>
+<td>Running 1,000 automated requests against one cached response and claiming “99.9% uptime across 1,000 checks”</td>
+</tr>
+<tr>
+<td><strong>Large biased sample</strong></td>
+<td>Scaling up a flawed collection method</td>
+<td>Polling 50,000 voluntary respondents narrows random noise around the <em>wrong</em> answer</td>
+</tr>
+</tbody>
+</table></div>
+<p>A large biased sample is especially dangerous because narrow confidence intervals create an illusion of precision while leaving systematic error untouched.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<ul>
+<li><strong>Hardware batches:</strong> Five batteries from Monday’s production batch may not represent batteries from another supplier lot or cold outdoor enclosure. Testing fifty batteries from that <em>same</em> batch increases precision for Monday’s lot at room temperature without proving reliability across all operating conditions.</li>
+<li><strong>Clinic alert triage:</strong> Evaluating a symptom-triage model on 4,000 daytime outpatient visits says little about 02:00 emergency-room admissions, where acuity and missing chart fields look completely different.</li>
+</ul>
+<figure class="visual-figure visual-bars" data-visual data-visual-kind="bars"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Coverage matters more than size alone</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 700 164" role="img" aria-labelledby="visual-63-title visual-63-description"><title id="visual-63-title">Coverage matters more than size alone</title><desc id="visual-63-description">Coverage matters more than size alone</desc><defs><marker id="visual-63-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><text x="12" y="38" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">One batch</tspan></text><rect x="200" y="20" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="20" width="66.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="38" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">limited</tspan></text><text x="12" y="86" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">Several batches</tspan></text><rect x="200" y="68" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="68" width="198.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="86" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">partial</tspan></text><text x="12" y="134" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">Batches + conditions</tspan></text><rect x="200" y="116" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="116" width="330.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="134" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">broad</tspan></text></svg></div><ul class="visual-notes"><li>A large biased sample can be precisely wrong.</li></ul><figcaption class="visual-caption" aria-live="polite">Illustrative coverage of relevant conditions; these values are not experimental measurements.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why can a large biased sample still mislead, and what would you check before generalising?</p>
-<details><summary>Solution</summary><p>Size does not repair systematic bias; it can make the wrong estimate more precise. Check the population, sampling method, relevant conditions, and alternative explanations before generalising.</p></details>
+<p>A software vendor reports: “We tested our deployment script 500 times on our staging server with zero failures, so it will succeed across all customer clusters.” Name two sampling weaknesses in this claim, and state what evidence would actually strengthen the generalization.</p>
+<details><summary>Solution</summary><p>First, the 500 runs on one staging server are <strong>non-independent</strong> and <strong>unrepresentative</strong> of customer variation (OS versions, network policies, hardware, and existing state). Second, increasing repeats from 50 to 500 on the same box cannot repair systematic bias. Stronger evidence would sample across distinct customer environments, configurations, and partial-failure states.</p></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Forty batteries from one production batch are tested at 25°C; 38 pass. A manager concludes that all batteries across future batches and temperatures are reliable. Evaluate the observed rate, coverage, and a better evidence plan.</p>
@@ -209,32 +246,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Which sample is most representative?</legend>
+  <legend><span class="qnum">1.</span> Why can a very large sample (e.g., 50,000 cases) still produce a seriously misleading estimate?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Five convenient friends</span>
+      <span>Large samples are slower to average</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>One batch only</span>
+      <span>Size reduces random noise around the sample mean but does not remove systematic sampling bias</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>A random sample across relevant batches and conditions</span>
+      <span>Populations are always smaller than 50,000</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only successful cases</span>
+      <span>Random sampling cannot use large numbers</span>
     </label>
     
 
@@ -249,32 +286,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> A large biased sample can…</legend>
+  <legend><span class="qnum">2.</span> Analyzing error logs only from monitors that remained connected to Wi-Fi—ignoring units that died silently—is an example of:</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Guarantee truth</span>
+      <span>Survivorship bias</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Be precisely wrong</span>
+      <span>Random stratified sampling</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Eliminate confounding</span>
+      <span>Modus tollens</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Prove causation</span>
+      <span>Deductive soundness</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which flaws weaken the claim ‘We ran 500 automated retries on one staging server with 100% pass, so all customer clusters will succeed’? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Observations are non-independent repeats on the same machine</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>One staging server fails to represent diverse customer OS, network, and load conditions</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Increasing repeats on the same box cannot eliminate selection bias</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Automated tests are never allowed in induction</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> To estimate fleet battery reliability across four supplier batches and indoor/outdoor climates, which sample design is strongest?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>100 batteries from the cheapest supplier tested at 25°C</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Stratified random sample across all four batches tested across both indoor and outdoor temperature extremes</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Only batteries returned under warranty</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Five batteries picked from the top of one shipping pallet</span>
     </label>
     
 

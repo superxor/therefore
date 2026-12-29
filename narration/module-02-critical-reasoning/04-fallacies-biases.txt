@@ -1,22 +1,24 @@
 Objective
 
-A fallacy is a recurring reasoning pattern that undermines support. Formal fallacies depend on an invalid logical form; informal fallacies involve irrelevant support, ambiguity, or unwarranted assumptions. Cognitive biases can shape attention and judgment, but a bias label is not an argument analysis.
+A fallacy is a recurring reasoning error that weakens or breaks support for a conclusion. Formal fallacies fail because of an invalid logical structure regardless of topic; informal fallacies fail because of irrelevant premises, shifted meanings, or unwarranted assumptions. Cognitive biases are systematic psychological tendencies that skew what evidence we notice or trust—crucial to spot in engineering and AI workflows, though naming a bias never replaces analyzing the argument itself.
 
 Formal fallacies: the form is invalid
 
-These arguments can fail regardless of the particular subject matter: Affirming the consequent: “If P, then Q. Q. Therefore P.” The premise “if P, then Q” does not say that Q can arise only from P. Denying the antecedent: “If P, then Q. Not P. Therefore not Q.” Q might also have another cause.
+These patterns allow true premises with a false conclusion in any domain: Affirming the consequent: “If  P , then  Q .  Q  is true. Therefore  P .” (Example: “If the fuse blew, the screen is dark. The screen is dark, so the fuse blew.” The battery could simply be unplugged.) Denying the antecedent: “If  P , then  Q . Not  P . Therefore not  Q .” (Example: “If a patch breaks unit tests, it has a bug. Unit tests passed, so it has no bugs.”) Undistributed middle / illicit conversion: Concluding “All  B  are  A ” from “All  A  are  B .”
 
-To check a formal fallacy, write the form and look for a counterexample: make the premises true while the conclusion is false.
+To verify a formal fallacy, strip out the story, write the abstract form, and construct one counterexample where every premise is true and the conclusion is false.
 
 Informal fallacies: the support is defective
 
-These often concern relevance or clarity rather than logical form: Appeal to popularity: “Everyone uses it, so it must be safe.” Popularity alone is not safety evidence. Ad hominem: attacking the speaker instead of examining the claim. Straw man: replacing a claim with an easier-to-refute version. Begging the question: assuming the conclusion within a premise. False dilemma: presenting two options as exhaustive when others exist.
+These errors hide inside language, relevance, or hidden assumptions: Appeal to popularity: “Everyone uses this design, so it must be safe.” Adoption rate is not safety evidence. Equivocation: Shifting a key term’s meaning mid-argument (using “valid” to mean “valid JSON” in premise 1 and “clinically valid” in the conclusion). Composition / division: Assuming a property of every part holds of the whole (individually fast services still deadlock together), or vice versa. Straw man & motte-and-bailey: Attacking a distorted version of an objection, or retreating from a bold claim to a trivial one when challenged. Begging the question: Smuggling the conclusion into a premise in different words. False dilemma: Presenting two options as exhaustive (“either ship without tests or miss the market”) when staged or scoped options exist. Ad hominem: Dismissing a critique by attacking the person rather than checking their premises.
 
-A fallacious argument can still have a true conclusion. The fallacy tells us that the given support is defective, not that the conclusion is automatically false.
+Remember the fallacy fallacy: spotting a fallacy proves the given argument is defective—it does not prove the conclusion itself is false.
 
-Your turn
+Cognitive and automation biases in engineering and AI
 
-Repair “Everyone uses this design, so it must be safe” by asking for safety evidence rather than counting users.
+Even skilled analysts fall prey to predictable mental shortcuts: Confirmation bias: Searching for tests that confirm a favourite design while skipping adversarial edge cases. Anchoring: Letting an initial estimate—or an AI’s first drafted architecture—lock your thinking before framing constraints. Availability heuristic: Overweighting vivid recent outages while ignoring silent, higher-probability risks. Automation bias: Deferring to a fluent automated output (an LLM explanation or alert score) even when contradictory evidence is in front of you.
+
+Your turn Identify the fallacy in “Our new deploy script passed linting, and if a script has syntax errors it fails linting—so our script has no bugs.” Repair “Everyone uses this design, so it must be safe” into an evidence-backed statement.
 
 Complex example
 

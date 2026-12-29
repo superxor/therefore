@@ -86,7 +86,7 @@
       <a class="badge badge-quiz" href="#worksheet">worksheet</a>
     </p>
     
-    <p class="lesson-summary">Plan verification, validation, adversarial tests, and human oversight.</p>
+    <p class="lesson-summary">Adapt V&amp;V for stochastic AI components—covering eval suites, distribution shift, red-teaming, and real human oversight.</p>
     
     
     <p class="reading">Read: SEBoK: Verification and Validation of AI-Enabled Systems — https://sebokwiki.org/wiki/Verification_and_Validation_of_Systems_in_Which_AI_is_a_Key_Element</p>
@@ -95,14 +95,58 @@
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>AI-enabled systems need evaluation beyond nominal examples. Consider incorrect outputs, adversarial inputs, privacy, security, failure modes, and when a human must review.</p>
+<p>Classical software verification assumes deterministic code: given the same input, the function returns the same output every time. <strong>AI-enabled systems break that assumption.</strong> Models are probabilistic, sensitive to tiny phrasing or sensor-noise changes, and prone to silent degradation when the real world shifts away from their training or benchmark distribution. Evaluating an AI-enabled system demands extending Module 10’s V&amp;V toolkit.</p>
+<h2 id="why-classical-vv-alone-is-not-enough">Why classical V&amp;V alone is not enough</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Challenge</th>
+<th>Classical deterministic system</th>
+<th>AI-enabled / ML system</th>
+<th>Required V&amp;V adaptation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repeatability</strong></td>
+<td>Same input → identical output</td>
+<td>Stochastic sampling / subtle prompt sensitivity</td>
+<td>Statistical pass rates across repeated trials + confidence intervals</td>
+</tr>
+<tr>
+<td><strong>Coverage</strong></td>
+<td>Boundary values &amp; equivalence classes</td>
+<td>High-dimensional unstructured text/image/sensor inputs</td>
+<td>Stratified golden datasets + slice-level error analysis (not just one overall average!)</td>
+</tr>
+<tr>
+<td><strong>Drift</strong></td>
+<td>Code stays constant until patched</td>
+<td><strong>Distribution shift:</strong> user language, seasons, or clinical patterns change over time</td>
+<td>Continuous post-deployment telemetry, drift alerts, and scheduled re-validation</td>
+</tr>
+<tr>
+<td><strong>Adversarial misuse</strong></td>
+<td>Malformed packets, SQL injection</td>
+<td><strong>Prompt injection</strong>, data poisoning, jailbreaks, PII extraction</td>
+<td>Dedicated <strong>red-teaming</strong> and strict output guardrails/sandboxing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="benchmark-success-operational-validation">Benchmark success ≠ operational validation</h2>
+<p>A model scoring 95% on a public benchmark or curated lab dataset can fail badly in your actual workflow. Always check <strong>slice performance</strong> (how does it perform on rare high-severity cases, noisy mobile inputs, or non-native phrasing?) and run <strong>shadow-mode operational validation</strong> (Module 10.4) before letting AI actions affect live users or equipment.</p>
+<h2 id="meaningful-human-oversight-versus-rubber-stamping">Meaningful human oversight versus rubber-stamping</h2>
+<p>Teams often write “a human will review AI outputs” as a magic safety blanket. Because of <strong>automation bias</strong>, tired operators reviewing 200 AI recommendations an hour quickly degrade into rubber-stamps. Effective <strong>human-in-the-loop (HITL)</strong> design requires:
+1. <strong>Bounded scope &amp; clear escalation triggers:</strong> Route routine low-risk checks automatically and reserve human attention for high-uncertainty or high-consequence decisions.
+2. <strong>Evidence-first UI:</strong> Show the underlying primary sources, uncertainty/confidence cues, and traceable requirement links—not just a confident summary sentence.
+3. <strong>Override telemetry:</strong> Measure how often humans override the AI (0% overrides over a month is a warning sign of rubber-stamping, not perfection!).</p>
 <h2 id="worked-example">Worked example</h2>
-<p>A requirements reviewer AI might hallucinate a requirement. Verification should include claim-level checks, traceability, adversarial cases, and human approval.</p>
-<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Evaluate beyond nominal examples</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Evaluation</th><th scope="col">Control</th></tr></thead><tbody><tr><th scope="row">Hallucinated requirement</th><td class="visual-level-info">Claim-level checks + traceability</td><td class="visual-level-neutral">Independent verification</td></tr><tr><th scope="row">Adversarial input</th><td class="visual-level-warn">Adversarial tests + operational validation</td><td class="visual-level-neutral">Define acceptable response</td></tr><tr><th scope="row">Human override</th><td class="visual-level-good">Reviewer has evidence and authority</td><td class="visual-level-good">Record decisions and residual risk</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Include incorrect outputs, adversarial inputs, privacy, security, and failure modes in the evaluation plan.</figcaption></figure>
+<p>Consider an AI requirements-reviewer that flags ambiguous requirements. Verification checks deterministic schema compliance and recall on a seeded dataset of known defects; adversarial tests inject contradictory clauses and prompt-injection text inside requirements; operational validation compares AI+engineer reviews against independent senior-engineer reviews; and human approval remains mandatory before any baseline change.</p>
+<figure class="visual-figure visual-timeline" data-visual data-visual-kind="timeline"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Four-layer V&amp;V pipeline for AI-enabled systems</h3></div><ol class="visual-timeline" aria-label="Four-layer V&amp;V pipeline for AI-enabled systems"><li><span class="visual-step-number">1</span><span>Offline Verification: stratified slice metrics and repeated-trial confidence intervals</span></li><li><span class="visual-step-number">2</span><span>Adversarial Red-Teaming: prompt injection, stuck/spoofed inputs, and privacy leakage checks</span></li><li><span class="visual-step-number">3</span><span>Operational Validation: shadow-mode parallel run and bounded pilot against real workflows</span></li><li><span class="visual-step-number">4</span><span>Sustainment &amp; HITL Telemetry: distribution-shift alerts and human override-rate audits</span></li></ol><ul class="visual-notes"><li>A 0% human override rate under high review load is a warning sign of rubber-stamping.</li></ul><figcaption class="visual-caption" aria-live="polite">Offline benchmark averages are only Layer 1—add adversarial tests, shadow validation, and live drift telemetry.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Complete the V&amp;V matrix. Include at least one validation activity and one human-oversight control.</p>
-<details><summary>Key distinction</summary><p>A model can pass a benchmark and still fail in a particular operational context.</p></details>
+<p>Complete the <strong>AI system V&amp;V matrix</strong> worksheet below. Include at least one quantitative offline verification check, one adversarial/security test, one operational validation pilot, and one concrete human-oversight control that resists rubber-stamping.</p>
+<details><summary>Key distinction</summary><p>High accuracy on an aggregate offline benchmark does not establish operational safety; slice metrics, adversarial tests, drift monitoring, and structured human oversight are all required.</p></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>A requirements-reviewer AI can invent a requirement, misunderstand adversarial inputs, and expose private context. Design an evaluation plan with claim checks, traceability, adversarial tests, operational validation, and human oversight.</p>
@@ -119,6 +163,93 @@
 
   
 
+  
+  <section class="ai-lab" id="ai-microscope">
+  <h2>AI Response Microscope: Vendor AI evaluation summary</h2>
+  <p>Audit an AI vendor&#39;s V&amp;V summary for a dispatch-forecasting model. Separate bounded test evidence from vague or unsupported safety claims.</p>
+  <blockquote class="ai-response">On a 2025 summer holdout dataset of 5,000 station-hours, mean absolute error was 1.8 bikes per station. The model adapts smoothly to city events. Because an operator clicks Approve on each batch, human oversight guarantees zero routing errors. No adversarial testing is needed because station sensors are internal.</blockquote>
+  
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/05-evaluate-ai-systems/ai-microscope">
+    
+    
+    <fieldset class="claim-card">
+      <legend>1. On the 5,000 summer station-hour holdout set, MAE was 1.8 bikes/station.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c1">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>2. The model adapts smoothly to city events.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c2">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>3. Having an operator click Approve guarantees zero routing errors.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c3">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>4. No adversarial or fault testing is needed because sensors are internal.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c4">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    <button class="btn btn-primary" type="submit">Check claims</button>
+  </form>
+</section>
   
 
   
@@ -138,32 +269,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Which is an AI-specific verification concern?</legend>
+  <legend><span class="qnum">1.</span> Why is an aggregate 95% score on a static offline benchmark insufficient to approve an AI-enabled system for live clinical or fleet use?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Only font size</span>
+      <span>Aggregate averages can hide catastrophic failures on rare high-severity slices, distribution shift, and adversarial inputs</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Hallucinated claims and unsupported outputs</span>
+      <span>Benchmarks are never allowed in verification</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only proof length</span>
+      <span>95% is always worse than 50%</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only color contrast</span>
+      <span>Live systems never experience drift</span>
     </label>
     
 
@@ -178,32 +309,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Human oversight is most useful when…</legend>
+  <legend><span class="qnum">2.</span> An operator approves 200 AI recommendations per hour with a 0% override rate for a full month. What should a careful engineer investigate first?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>The human can review evidence and override the system</span>
+      <span>Celebrate—0% overrides proves the AI is infallible</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>The human ignores the output</span>
+      <span>Investigate rubber-stamping and automation bias (overloaded operators clicking Approve without meaningful scrutiny)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Automation is always allowed</span>
+      <span>Remove all logging</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>No records are kept</span>
+      <span>Double the recommendation rate to 400/hour</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which controls make human-in-the-loop (HITL) oversight genuinely effective? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Reserving human review for high-uncertainty or high-consequence decisions rather than flooding operators</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Showing primary source evidence, uncertainty cues, and traceable requirement links in the UI</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Tracking override telemetry and auditing calibration periodically</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Showing only a single confident summary sentence with a giant green Approve button</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> What is ‘distribution shift’ in an AI-enabled system?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>When live operational inputs diverge over time from the training/benchmark data (e.g., winter weather, new phrasing, new patient mix), degrading accuracy silently</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Moving a server rack to another room</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Changing a variable name in Python</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Running a deterministic truth table</span>
     </label>
     
 

@@ -86,32 +86,74 @@
       <a class="badge badge-quiz" href="#worksheet">worksheet</a>
     </p>
     
-    <p class="lesson-summary">Preserve scope and meaning when converting language to logic.</p>
+    <p class="lesson-summary">Preserve scope, conditions, and meaning when converting prose into propositional logic.</p>
     
+    
+    <p class="reading">Read: forall x: Calgary (Ch. 8–9: Translating English to SL) — https://forallx.openlogicproject.org/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>“All,” “any,” “only,” “and,” and “or” can change meaning. <strong>Formalisation</strong> means translating a claim into symbols while preserving its domain, connectives, negation, and scope.</p>
-<h2 id="a-practical-formalisation-checklist">A practical formalisation checklist</h2>
+<p>Natural language hides scope and conditions inside words like “unless,” “only when,” “all,” “any,” “and,” and “or.” <strong>Formalisation</strong> translates a prose claim or engineering requirement into logical symbols while preserving its <strong>domain</strong>, <strong>connectives</strong>, negation, and <strong>scope</strong>—so ambiguity gets caught on paper instead of in production.</p>
+<h2 id="a-practical-five-step-formalisation-checklist">A practical five-step formalisation checklist</h2>
 <ol>
-<li><strong>Understand the claim:</strong> What exactly is being asserted or required?</li>
-<li><strong>Choose the domain:</strong> Which objects does the statement range over?</li>
-<li><strong>Identify atomic claims:</strong> Name simple propositions or predicates before combining them.</li>
-<li><strong>Map connectives:</strong> Use ¬, ∧, ∨, →, and ↔ only after checking what each word means.</li>
-<li><strong>Check scope and meaning:</strong> Test the result against examples and, where useful, a truth table.</li>
+<li><strong>Read the operational intent:</strong> What exact state or action is being required or forbidden?</li>
+<li><strong>Fix the domain and context:</strong> Are we talking about one operating cycle, one device, or a collection of objects?</li>
+<li><strong>Name positive atomic claims:</strong> Choose clear, positive propositions (<code>Low</code>, <code>Alarm</code>, <code>Override</code>) rather than baking <code>not</code> into a letter, so negations stay explicit.</li>
+<li><strong>Map connectives carefully:</strong> Check whether “or” is inclusive or exclusive, whether “only if” reverses the arrow, and how “unless” works.</li>
+<li><strong>Test scope against edge cases:</strong> Plug in concrete <code>T/F</code> scenarios (or a truth table) to confirm your formula forbids what should be forbidden and allows what should be allowed.</li>
 </ol>
-<p>For propositions, let <code>P</code> mean “the battery is low” and <code>Q</code> mean “the alarm is on.” Then “The battery is low and the alarm is off” becomes <code>P ∧ ¬Q</code>. “If the battery is low, then the alarm is on” becomes <code>P → Q</code>; the arrow does not assert that the battery is low.</p>
-<h2 id="quantified-requirements">Quantified requirements</h2>
-<p>“Every event is logged and no personal identifiers are logged” needs a domain and a quantifier. With <code>Event(e)</code>, <code>Log(e)</code>, and <code>PersonalIdentifier(e)</code> as predicates, a possible rendering is:</p>
-<p><code>∀e(Event(e) → (Log(e) ∧ ¬PersonalIdentifier(e)))</code></p>
-<p>The conditional is important: it applies the requirement to each event in the domain without claiming that every object is an event.</p>
-<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Formalize without changing the meaning</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-68-title visual-68-description"><title id="visual-68-title">Formalize without changing the meaning</title><desc id="visual-68-description">Formalize without changing the meaning</desc><defs><marker id="visual-68-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-68-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-68-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-68-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Choose the domain</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Name atomic predicates</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="49" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Map connectives and</tspan><tspan x="485" dy="16">scope</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Check examples</tspan></text></svg></div><ul class="visual-notes"><li>∀b(Low(b) → Alarm(b)) is the restricted claim.</li></ul><figcaption class="visual-caption" aria-live="polite">Domain, predicates, connectives, and scope all matter.</figcaption></figure>
+<h2 id="tricky-english-requirement-patterns">Tricky English requirement patterns</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>English phrasing</th>
+<th>Propositional form</th>
+<th>Common mistake to avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Alarm sounds <strong>if</strong> battery is low”</td>
+<td><code>L → A</code></td>
+<td>Writing <code>A → L</code> (forbids manual test alarms)</td>
+</tr>
+<tr>
+<td>“Bike unlocks <strong>only when</strong> payment is valid”</td>
+<td><code>U → V</code></td>
+<td>Writing <code>V → U</code> (wrong direction!)</td>
+</tr>
+<tr>
+<td>“Deploy is blocked <strong>unless</strong> tests pass”</td>
+<td><code>¬T → B</code> (equiv. <code>T ∨ B</code>)</td>
+<td>Confusing <em>unless</em> with <em>if and only if</em></td>
+</tr>
+<tr>
+<td>“Do not both open valve A and close valve B”</td>
+<td><code>¬(A ∧ B)</code></td>
+<td>Writing <code>¬A ∧ ¬B</code> (too strict!)</td>
+</tr>
+<tr>
+<td>“If outage and backup low, shed load or alert”</td>
+<td><code>(O ∧ L) → (S ∨ A)</code></td>
+<td>Omitting parentheses around <code>O ∧ L</code> or <code>S ∨ A</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="worked-examples-across-domains">Worked examples across domains</h2>
+<ul>
+<li><strong>Energy monitor:</strong> Let <code>P</code> = “the battery is low” and <code>Q</code> = “the alarm is on.” “The battery is low and the alarm is off” is <code>P ∧ ¬Q</code>. “If the battery is low, then the alarm is on” is <code>P → Q</code>—notice the arrow does <strong>not</strong> assert that the battery is currently low; it constrains what must happen <em>whenever</em> it is.</li>
+<li><strong>CI/CD release gate:</strong> “A production release proceeds only if automated tests pass and either a senior reviewer approves or an emergency incident flag is active.” With <code>R</code> (release), <code>T</code> (tests pass), <code>A</code> (reviewer approves), <code>E</code> (emergency flag): <code>R → (T ∧ (A ∨ E))</code>. Dropping the outer parentheses around <code>A ∨ E</code> would accidentally let an emergency flag bypass automated tests!</li>
+</ul>
+<h2 id="where-propositional-logic-reaches-its-boundary">Where propositional logic reaches its boundary</h2>
+<p>Propositional logic treats whole sentences as indivisible letters. When a requirement ranges over a whole collection of objects—such as <em>“Every event is logged and no personal identifiers are logged”</em>—we need a <strong>domain</strong>, <strong>predicates</strong>, and <strong>quantifiers</strong> (<code>∀</code> for <em>every</em>, <code>∃</code> for <em>some</em>). Module 4 develops predicate logic in full; keep this boundary in mind whenever a specification says <em>every</em>, <em>any</em>, <em>no</em>, or <em>at least one</em>.</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Formalize without changing the meaning</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-70-title visual-70-description"><title id="visual-70-title">Formalize without changing the meaning</title><desc id="visual-70-description">Formalize without changing the meaning</desc><defs><marker id="visual-70-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-70-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-70-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-70-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Choose the domain</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Name atomic predicates</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="49" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Map connectives and</tspan><tspan x="485" dy="16">scope</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Check examples</tspan></text></svg></div><ul class="visual-notes"><li>∀b(Low(b) → Alarm(b)) is the restricted claim.</li></ul><figcaption class="visual-caption" aria-live="polite">Domain, predicates, connectives, and scope all matter.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Formalise “No battery below 10% shall be used” for a domain of batteries. Let <code>Low(b)</code> mean “b is below 10%” and <code>Use(b)</code> mean “b is used.”</p>
-<details><summary>One answer</summary><p><code>∀b(Low(b) → ¬Use(b))</code>. Equivalently, <code>¬∃b(Low(b) ∧ Use(b))</code>: there is no low battery that is used.</p></details>
+<p>Translate this clinic-alert rule into propositional logic, naming each positive atomic proposition first:
+“The pager sounds unless quiet mode is enabled, and if a code-blue is active then the pager sounds even in quiet mode.”</p>
+<details><summary>One answer</summary><p>Let <code>P</code> = “the pager sounds,” <code>Q</code> = “quiet mode is enabled,” and <code>C</code> = “a code-blue is active.” Then: <code>(¬Q → P) ∧ (C → P)</code> (or equivalently <code>(¬Q ∨ C) → P</code>). Notice that when <code>Q = T</code> and <code>C = T</code>, the second clause overrides quiet mode and forces <code>P = T</code>.</p></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>For a domain of batteries, let Connected(b), Low(b), and Alarm(b) be predicates. Translate: “For every connected battery, the controller shall alarm exactly when the battery is below 10%. No requirement is imposed for disconnected batteries.” Compare this with a translation that forgets the reverse direction.</p>
@@ -124,6 +166,87 @@
 <p><strong>Takeaway:</strong> Domain, conditional scope, and biconditional meaning must all be preserved.</p></details>
   </div>
 
+  
+  <section class="truth-table-lab" id="truth-table">
+  <h2>Build a truth table: ¬P ∨ Q</h2>
+  <p>Check ‘unless P is false, Q must hold’ (¬P ∨ Q) and see why it is equivalent to P → Q.</p>
+  
+  <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/05-translating-requirements/truth-table">
+    <div class="table-scroll">
+      <table class="truth-table-grid">
+        <thead>
+          <tr>
+            <th>P</th><th>Q</th>
+            <th>¬P ∨ Q</th>
+            <th>Check</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          
+          <tr>
+            <td>T</td><td>T</td>
+            <td>
+              <select name="cell_0" aria-label="Row 1 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>T</td><td>F</td>
+            <td>
+              <select name="cell_1" aria-label="Row 2 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>F</td><td>T</td>
+            <td>
+              <select name="cell_2" aria-label="Row 3 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>F</td><td>F</td>
+            <td>
+              <select name="cell_3" aria-label="Row 4 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <button class="btn btn-primary" type="submit">Check table</button>
+    <a class="btn-link" href="index.html#truth-table">Reset</a>
+  </form>
+  
+</section>
   
 
   
@@ -147,32 +270,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> What should you identify before formalizing a requirement?</legend>
+  <legend><span class="qnum">1.</span> Let R = release proceeds, T = tests pass, A = reviewer approves, E = emergency flag active. Which formula preserves scope for ‘Release proceeds only if tests pass and either a reviewer approves or an emergency flag is active’?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Its font</span>
+      <span>R → (T ∧ (A ∨ E))</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Its domain and quantifiers</span>
+      <span>(R → T ∧ A) ∨ E</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Its color</span>
+      <span>(T ∧ A) → (R ∨ E)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Its author</span>
+      <span>T → (R ∧ A ∧ E)</span>
     </label>
     
 
@@ -187,32 +310,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> ‘Every event’ suggests which quantifier?</legend>
+  <legend><span class="qnum">2.</span> How does ‘The deployment is blocked (B) unless tests pass (T)’ translate into propositional logic?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>∃</span>
+      <span>¬T → B (equivalently T ∨ B)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>∀</span>
+      <span>T → B</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>↔</span>
+      <span>B ∧ T</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>∧</span>
+      <span>¬B ∧ ¬T</span>
     </label>
     
 
@@ -227,34 +350,86 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">3.</span> Which translation best preserves ‘All low batteries alarm’?</legend>
+  <legend><span class="qnum">3.</span> Which habits prevent translation errors during formalisation? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="0"
+      <input type="checkbox" name="q_q3" value="0"
         >
-      <span>∀b(Low(b) ∧ Alarm(b))</span>
+      <span>Naming atomic letters as positive claims rather than baking ‘not’ into them</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="1"
+      <input type="checkbox" name="q_q3" value="1"
         >
-      <span>∀b(Low(b) → Alarm(b))</span>
+      <span>Checking parentheses and main connective scope against concrete T/F edge cases</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="2"
+      <input type="checkbox" name="q_q3" value="2"
         >
-      <span>∃b(Low(b) → Alarm(b))</span>
+      <span>Verifying whether ‘or’ is inclusive or exclusive and which way ‘only if’ points</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q3" value="3"
+      <input type="checkbox" name="q_q3" value="3"
         >
-      <span>¬∀b Alarm(b)</span>
+      <span>Replacing every English connective with ∧ for simplicity</span>
     </label>
     
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Order the practical formalisation checklist from first step to last.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q4">
+      
+      <li data-index="0">
+        <span class="order-text">Test scope and edge cases against concrete assignments or a truth table</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">Read the operational intent of the claim</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Name positive atomic propositions and fix the domain/context</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Map connectives and parentheses carefully</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q4" value="">
 
   
 

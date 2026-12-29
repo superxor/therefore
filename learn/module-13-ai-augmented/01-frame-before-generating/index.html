@@ -86,23 +86,73 @@
       <a class="badge badge-quiz" href="#worksheet">worksheet</a>
     </p>
     
-    <p class="lesson-summary">Define the problem and success criteria before asking AI for a solution.</p>
+    <p class="lesson-summary">Define stakeholders, constraints, falsification criteria, and unknowns before prompting AI.</p>
     
     
-    <p class="reading">Read: NIST AI Risk Management Framework — https://www.nist.gov/itl/ai-risk-management-framework</p>
+    <p class="reading">Read: NIST AI Risk Management Framework (MAP Function) — https://www.nist.gov/itl/ai-risk-management-framework</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A useful AI interaction starts with a framed problem, not a request for an answer. Define stakeholders, context, constraints, success criteria, and unknowns.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>“Build an AI app” is vague. “For homeowners, design a monitor that alerts within 2 seconds during outages, subject to safety and privacy constraints” gives AI something useful to evaluate.</p>
-<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Frame before generating</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-101-title visual-101-description"><title id="visual-101-title">Frame before generating</title><desc id="visual-101-description">Frame before generating</desc><defs><marker id="visual-101-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-101-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-101-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-101-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Stakeholders + context</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Constraints + unknowns</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Success criteria</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Generate + verify</tspan></text></svg></div><ul class="visual-notes"><li>‘Build an AI app’ is vague; a framed problem gives output something to be evaluated against.</li></ul><figcaption class="visual-caption" aria-live="polite">A useful prompt defines the problem and the evidence needed to evaluate the result.</figcaption></figure>
+<p>Generative AI can produce a plausible 2,000-word requirements spec, architecture, or code patch in ten seconds. That speed creates a subtle trap rooted in <strong>anchoring and automation bias (Module 2.4)</strong>: once a polished AI draft lands on your screen, human reviewers tend to tweak its wording instead of questioning whether it solved the right problem. <strong>Framing before generating</strong> puts independent reasoning back in the driver’s seat.</p>
+<h2 id="why-vague-prompts-silently-smuggle-assumptions">Why vague prompts silently smuggle assumptions</h2>
+<p>When you type <em>“Design an AI home energy monitor”</em> or <em>“Write requirements for a clinic alert app,”</em> the model does not pause to ask what you omitted—it fills every gap with average internet boilerplate. It may assume cloud-only Wi-Fi (breaking outage safety), skip privacy constraints (leaking patient PII), or invent vague “fast and reliable” statements that cannot be verified. Every omitted constraint becomes a hidden premise you did not choose.</p>
+<h2 id="the-five-part-problem-frame">The five-part Problem Frame</h2>
+<p>Before opening an AI tool—and before accepting any draft—write down five compact elements in your own words:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Frame element</th>
+<th>Question to answer first</th>
+<th>Example (Home Energy Monitor)</th>
+<th>Example (Bike-Share Dispatch)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Stakeholders &amp; users</strong></td>
+<td>Who benefits, operates, maintains, or regulates?</td>
+<td>Homeowners, electricians, safety body</td>
+<td>Commuters, van drivers, city privacy officer</td>
+</tr>
+<tr>
+<td><strong>2. Operational context</strong></td>
+<td>Where and under what stresses does it run?</td>
+<td>Nighttime AC/Wi-Fi outage, 500 lux day, 0°C–40°C</td>
+<td>Rush-hour congestion, cellular dead zones</td>
+</tr>
+<tr>
+<td><strong>3. Hard constraints</strong></td>
+<td>What mandatory rules cannot be traded away?</td>
+<td>Local alarm works without Wi-Fi; battery cutoff &lt; 10%</td>
+<td>Zero rider PII on van tablets; UI locked &gt; 5 km/h</td>
+</tr>
+<tr>
+<td><strong>4. Success &amp; falsification criteria</strong></td>
+<td>What measurable evidence proves pass or fail?</td>
+<td>Alarm ≤ 2 s at ≥ 4.5:1 contrast; ≥ 99/100 cycles</td>
+<td>≥ 20% drop in empty tier-1 station minutes</td>
+</tr>
+<tr>
+<td><strong>5. Explicit unknowns</strong></td>
+<td>What facts must still be checked rather than guessed?</td>
+<td>Typical garage noise level; true battery aging curve</td>
+<td>Downtown curb unloading restrictions</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice how this mirrors <strong>Modules 6–7 (ConOps + EARS requirements)</strong>: you are giving the AI a bounded problem to help explore—<em>not</em> delegating the definition of value or safety.</p>
+<h2 id="worked-contrast">Worked contrast</h2>
+<ul>
+<li><strong>Unframed request:</strong> “Build a home energy monitor app.” → Output invents cloud dashboards, skips local outage alerts, and offers zero acceptance criteria.</li>
+<li><strong>Framed request:</strong> “For homeowners during AC and router outages, propose two architecture alternatives for a monitor that emits a local alarm within 2 s below 10% charge under 500 lux, obeys UL clearance and zero-cloud-PII constraints, and lists the top three failure modes we must test.” Now you can inspect the output against explicit criteria—and reject anything that violates them.</li>
+</ul>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Frame before generating</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-105-title visual-105-description"><title id="visual-105-title">Frame before generating</title><desc id="visual-105-description">Frame before generating</desc><defs><marker id="visual-105-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-105-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-105-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-105-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Stakeholders + context</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Constraints + unknowns</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Success criteria</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Generate + verify</tspan></text></svg></div><ul class="visual-notes"><li>‘Build an AI app’ is vague; a framed problem gives output something to be evaluated against.</li></ul><figcaption class="visual-caption" aria-live="polite">A useful prompt defines the problem and the evidence needed to evaluate the result.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>What would you need to know before generating a requirements document?</p>
-<details><summary>One answer</summary><p>Stakeholders, intended use, mandatory constraints, measurable outcomes, and what evidence would count as success.</p></details>
+<p>Complete the Problem Frame worksheet below before using AI. What five elements must you establish <em>before</em> asking an AI assistant to draft a requirements document for a <strong>clinic urgent-alert triage router</strong>?</p>
+<details><summary>One answer</summary><p>(1) Stakeholders (ward nurses, physicians, IT/security, compliance); (2) operational context (noisy wards, shift handoffs, network blips); (3) mandatory constraints (HIPAA/privacy, maximum missed-critical tolerance, fallback pager); (4) measurable success/falsification criteria (delivery p99 ≤ 15 s, false-alarm cap per shift); and (5) explicit unknowns (baseline alert volume, legacy EHR message quirks) that must be measured rather than guessed.</p></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>An AI prompt says only “make monitor requirements.” Reframe it for homeowners, outage conditions, safety and privacy constraints, measurable success criteria, and unknowns. What would you check in any generated requirements document?</p>
@@ -119,6 +169,93 @@
 
   
 
+  
+  <section class="ai-lab" id="ai-microscope">
+  <h2>AI Response Microscope: Unframed clinic alert draft</h2>
+  <p>An AI assistant drafted this proposal from the vague prompt ‘Build a clinic alert app.’ Classify each claim by the evidence and framing provided.</p>
+  <blockquote class="ai-response">In our 14-day ward shadow log of 1,200 lab alerts, 94% arrived on nurse pagers within 12 seconds. Our cloud-only alert engine is completely intuitive and eliminates all missed critical labs. Hospitals can connect any EHR vendor without extra interface work.</blockquote>
+  
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/01-frame-before-generating/ai-microscope">
+    
+    
+    <fieldset class="claim-card">
+      <legend>1. In the 14-day ward shadow log of 1,200 alerts, 94% arrived within 12 seconds.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c1">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>2. Our cloud-only alert engine is completely intuitive.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c2">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>3. The engine eliminates all missed critical labs.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c3">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>4. Hospitals can connect any EHR vendor without extra interface work.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c4">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    <button class="btn btn-primary" type="submit">Check claims</button>
+  </form>
+</section>
   
 
   
@@ -138,32 +275,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> What should come first in an AI-assisted engineering task?</legend>
+  <legend><span class="qnum">1.</span> Why can asking an AI for a full design BEFORE framing constraints degrade engineering judgment?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>A long prompt</span>
+      <span>Anchoring and automation bias cause reviewers to polish the AI’s unstated assumptions instead of questioning whether the right problem was solved</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>A framed problem and success criteria</span>
+      <span>AI tools refuse short prompts</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>A code snippet</span>
+      <span>Framing constraints makes outputs slower to read</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>A confidence score</span>
+      <span>Stakeholders never have hard constraints</span>
     </label>
     
 
@@ -178,32 +315,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Which is a success criterion?</legend>
+  <legend><span class="qnum">2.</span> Which elements belong in a five-part Problem Frame BEFORE invoking AI? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="checkbox" name="q_q2" value="0"
         >
-      <span>The AI sounds confident</span>
+      <span>Stakeholders and operational context (including failure/outage conditions)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="checkbox" name="q_q2" value="1"
         >
-      <span>The alarm is visible within 2 seconds under defined conditions</span>
+      <span>Hard non-negotiable constraints (safety, privacy, regulatory)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="checkbox" name="q_q2" value="2"
         >
-      <span>The prompt is short</span>
+      <span>Measurable success and falsification criteria</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="checkbox" name="q_q2" value="3"
         >
-      <span>The model is popular</span>
+      <span>Explicit unknowns that must be verified rather than guessed</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which prompt is best framed for useful, auditable AI assistance?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Build a great clinic alert app</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>For ward nurses under noisy shifts and occasional Wi-Fi drops, propose two alert architectures obeying HIPAA and ≤15 s p99 delivery, and list three failure modes to test</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>Prove my favorite cloud architecture is flawless</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>Write 50 random requirements quickly</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> What happens to a hard constraint (like ‘works without Wi-Fi during blackouts’) if you omit it from your initial framing?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>The AI automatically enforces every unstated safety constraint</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>The model silently substitutes default assumptions (such as cloud-only alerts) that may violate safety</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Constraints cannot be tested anyway</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Wi-Fi never fails during blackouts</span>
     </label>
     
 
@@ -393,7 +610,7 @@
 
   <footer class="lesson-nav">
     
-    <a class="btn" href="../../module-11-engineering-management/03-configuration-quality-decisions/index.html">&larr; Configuration, data, quality, and decision records</a>
+    <a class="btn" href="../../module-12-capstone/02-modeling-vv-design-review/index.html">&larr; Capstone II: Modeling, V&amp;V, risk, and design review</a>
     
 
     <div class="lesson-actions">

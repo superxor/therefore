@@ -1,22 +1,28 @@
 Objective
 
-An argument is valid when its conclusion must follow if its premises are true. It is sound when it is valid and all its premises are actually true. For an inductive argument, strength concerns how probable the conclusion is given the premises; a cogent inductive argument is strong and has true premises.
+People routinely reject a valid argument because they dislike its conclusion, or accept an invalid argument simply because its conclusion happens to be true. Good analysis keeps logical connection separate from factual truth. For deductive arguments we evaluate validity and soundness; for inductive arguments we evaluate strength and cogency.
 
-Evaluate deductive arguments
+Evaluating deductive arguments: form versus truth
 
-Use two separate checks: Form: Could the premises all be true while the conclusion is false? If so, the argument is invalid. A counterexample to that form shows invalidity. Facts: Are the premises actually true? A valid argument with a false premise is unsound.
+An argument is valid when it is impossible for all of its premises to be true while its conclusion is false. It is sound when it is valid and every premise is actually true.
 
-Validity is about logical form, not whether the conclusion happens to be true. A valid argument can have a false premise and a false conclusion; validity only requires that the conclusion could not be false while all the premises are true.
+The single most important habit in logic is seeing that truth of the conclusion does not imply validity, and validity does not imply truth of the premises:
 
-Evaluate inductive arguments
+,  Form ,  Premises ,  Conclusion ,  Example ,  Verdict , , ---, ---, ---, ---, ---, ,  Valid ,  All true ,  Must be true ,  All lithium cells degrade over cycles; cell C is a lithium cell; so C degrades. ,  Valid & Sound , ,  Valid ,  At least one false ,  False ,  All birds can swim underwater; eagles are birds; so eagles swim underwater. ,  Valid, Unsound , ,  Valid ,  At least one false ,  True (by luck!) ,  All mammals have wings; whales are mammals; wait—better: All planets are made of rock; Mars is a planet; so Mars is made of rock. ,  Valid, Unsound , ,  Invalid ,  All true ,  True ,  If a build fails tests, it is blocked. This build was blocked. So it failed tests (it could have been blocked by a freeze!). ,  Invalid & Unsound ,
 
-Ask whether the premises make the conclusion reasonably probable: Is the evidence relevant to the claim? Is the sample representative and sufficiently large? Are there alternative explanations or missing conditions? Does the evidence support “probably” rather than merely “possibly”?
+Notice that only one combination is impossible for a valid argument: all true premises with a false conclusion. Showing a realistic scenario with true premises and a false conclusion is a counterexample that proves invalidity.
 
-A strong inductive argument with false premises is not cogent. Strength and truth are again separate checks.
+Evaluating inductive arguments: strength and cogency
 
-Your turn
+Inductive arguments do not aim for strict validity. Instead, we check two separate things: Strength: Assuming the premises were true, how probable would they make the conclusion? Check relevance, sample size, representativeness, and rival explanations. Cogency: Is the argument both strong and based on actually true (and uncherry-picked) premises?
 
-Why can a valid argument have a false conclusion? What additional question would you ask about an inductive argument with strong evidence?
+An inductive argument can be strong yet uncogent if its data were fabricated or mismeasured—a crucial check when reviewing AI-quoted benchmarks. It can also have true premises yet be weak if the sample is tiny or unrepresentative (such as claiming a whole transit network is reliable from two smooth Monday rides).
+
+The systems engineering parallel
+
+You will see this exact two-part split again in Module 10: verification asks whether the system conforms to its stated requirements (like validity), while validation asks whether those requirements actually reflect true stakeholder needs (like checking premise truth for soundness).
+
+Your turn Explain why a valid argument can have a false conclusion, and give your own short example. Suppose a vendor presents a strong inductive argument that its triage algorithm has 97% accuracy based on 10,000 hospital records—what factual check is still required before calling the argument cogent?
 
 Complex example
 

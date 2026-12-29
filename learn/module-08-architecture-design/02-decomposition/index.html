@@ -86,23 +86,57 @@
       
     </p>
     
-    <p class="lesson-summary">Break a system into coherent elements with clear responsibilities.</p>
+    <p class="lesson-summary">Partition behavior and structure for high cohesion, low coupling, and clear ownership.</p>
     
     
-    <p class="reading">Read: MIT OCW 16.842 — https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/</p>
+    <p class="reading">Read: MIT OCW 16.842: Functional &amp; Physical Architecture — https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Functional decomposition divides required behavior; physical decomposition assigns functions to elements. Good decomposition has clear interfaces and avoids unnecessary coupling.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>The monitor function “measure and alert” decomposes into sensing, control, storage, and display functions.</p>
-<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Measure and alert, decomposed</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-86-title visual-86-description"><title id="visual-86-title">Measure and alert, decomposed</title><desc id="visual-86-description">Measure and alert, decomposed</desc><defs><marker id="visual-86-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-86-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-86-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-86-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Sense</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Measure</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Control</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Alert + display</tspan></text></svg></div><ul class="visual-notes"><li>Check that each interface has a clear owner and exchange.</li></ul><figcaption class="visual-caption" aria-live="polite">Functional decomposition divides behavior; physical decomposition assigns it to elements.</figcaption></figure>
+<p>Complex systems exceed what any single person can hold in working memory. <strong>Decomposition</strong> breaks a system into smaller, understandable pieces—first by <strong>what it must do</strong> (<strong>functional decomposition</strong>) and then by <strong>what builds and hosts those functions</strong> (<strong>physical decomposition</strong>). Done well, decomposition lets teams work in parallel and localize faults; done poorly, it creates tangled dependencies that explode during integration.</p>
+<h2 id="separating-function-from-physical-form">Separating function from physical form</h2>
+<p>Keep the two hierarchies distinct before mapping them together:
+- <strong>Functional decomposition</strong> breaks top-level purpose into sub-functions without prematurely locking hardware or vendors. For the home energy monitor, <em>“Measure and alert”</em> decomposes into <em>Sense current/voltage → Condition signal → Detect fault/threshold → Store history → Present alarm</em>.
+- <strong>Physical decomposition</strong> breaks the tangible system into assemblies or software services (<em>Clamp sensor, MCU board, Li-ion pack, OLED module, Enclosure</em>).</p>
+<p>The mapping is <strong>not always one-to-one</strong>: one microcontroller (physical) can execute <em>Detect fault</em>, <em>Store history</em>, and <em>Drive display</em> (three functions), while one safety function (<em>Prevent over-discharge</em>) may span two physical elements (software cutoff in the MCU + independent hardware fuse in the battery pack).</p>
+<h2 id="the-golden-test-high-cohesion-low-coupling">The golden test: high cohesion, low coupling</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Quality</th>
+<th>Good decomposition</th>
+<th>Poor decomposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cohesion</strong> (strength <em>inside</em> an element)</td>
+<td>Every part inside a subsystem works toward one clear, well-bounded responsibility</td>
+<td>A “misc manager” module mixes billing, sensor parsing, and UI rendering</td>
+</tr>
+<tr>
+<td><strong>Coupling</strong> (dependencies <em>between</em> elements)</td>
+<td>Elements communicate through narrow, explicit, versioned interfaces</td>
+<td>Subsystems reach into each other’s internal state or share undocumented globals</td>
+</tr>
+</tbody>
+</table></div>
+<p>High cohesion + low coupling lets you upgrade a display or swap a routing algorithm without rewriting the rest of the system.</p>
+<h2 id="when-to-stop-decomposing">When to stop decomposing</h2>
+<p>Stop decomposing when an element is: (1) small enough for one team or supplier to own, (2) testable against clear allocated requirements, or (3) purchasable off-the-shelf (COTS). Over-decomposing turns a clean architecture into a maze of trivial interfaces.</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Measure and alert, decomposed</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-88-title visual-88-description"><title id="visual-88-title">Measure and alert, decomposed</title><desc id="visual-88-description">Measure and alert, decomposed</desc><defs><marker id="visual-88-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-88-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-88-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-88-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Sense</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Measure</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Control</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Alert + display</tspan></text></svg></div><ul class="visual-notes"><li>Check that each interface has a clear owner and exchange.</li></ul><figcaption class="visual-caption" aria-live="polite">Functional decomposition divides behavior; physical decomposition assigns it to elements.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>What makes a decomposition useful?</p>
-<details><summary>Solution</summary><p>Each element has a clear responsibility, and its inputs, outputs, and interactions are explicit.</p></details>
+<ol>
+<li>What makes one functional/physical decomposition genuinely better than another?</li>
+<li>Suppose a bike-share team puts dock telemetry parsing, rider credit-card billing, and van route optimization inside one tightly coupled monolith with shared database tables. Identify the cohesion/coupling flaw and propose a cleaner split.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Clear single responsibility per element (<strong>high cohesion</strong>), minimal explicit interfaces between elements (<strong>low coupling</strong>), clean requirement allocation, and independent testability.</li>
+<li>Putting three unrelated concerns (real-time hardware telemetry, PCI-regulated payments, and route math) in one shared-table monolith creates low cohesion and high coupling—a billing migration can break live dock ingest! Split into <strong>Telemetry Ingest</strong>, <strong>Billing Service</strong> (isolated PCI boundary), and <strong>Dispatch Optimizer</strong> communicating through versioned APIs.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Decompose “measure and alert” into sensing, decision, communication, and storage functions. Assign them to a sensor, controller, display, and memory element, then specify the important interfaces.</p>
@@ -138,32 +172,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Functional decomposition divides…</legend>
+  <legend><span class="qnum">1.</span> What is the preferred combination for clean subsystem boundaries?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Required behavior</span>
+      <span>Low cohesion and high coupling</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Only financial costs</span>
+      <span>High cohesion (clear focused responsibility inside) and low coupling (narrow explicit interfaces between)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only proof steps</span>
+      <span>Zero interfaces between any elements</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only stakeholders</span>
+      <span>One giant component holding every function</span>
     </label>
     
 
@@ -178,32 +212,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Good element interfaces make…</legend>
+  <legend><span class="qnum">2.</span> Must the mapping between functional decomposition and physical decomposition always be one-to-one?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Hidden dependencies</span>
+      <span>Yes—every function requires its own separate circuit board</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Inputs and outputs explicit</span>
+      <span>No—one physical MCU can host several functions, and one safety function can span multiple physical elements for redundancy</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>All coupling necessary</span>
+      <span>Functions are never mapped to physical elements</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Validation unnecessary</span>
+      <span>Physical decomposition always comes before understanding functions</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which signs indicate you have reached a sensible stopping point for decomposition? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>The element can be owned cleanly by one team or supplier</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>The element can be verified independently against clear allocated requirements</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>The element is an off-the-shelf (COTS) module with a known specification</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Every single line of code is its own separate subsystem</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Mixing real-time bike-dock telemetry parsing, PCI credit-card billing, and route optimization inside shared database tables exhibits:</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Low cohesion and high coupling</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>High cohesion and low coupling</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Ideal safety isolation</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Traceability closure</span>
     </label>
     
 

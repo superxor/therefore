@@ -86,21 +86,67 @@
       
     </p>
     
-    <p class="lesson-summary">Handle quantifier scope and order correctly.</p>
+    <p class="lesson-summary">Push negation cleanly across quantifiers and distinguish ∀x∃y from ∃y∀x.</p>
     
+    
+    <p class="reading">Read: forall x: Calgary (Ch. 26–27: Multiple Quantifiers &amp; Equivalences) — https://forallx.openlogicproject.org/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>¬∀x P(x) is ∃x ¬P(x); ¬∃x P(x) is ∀x ¬P(x).</p>
-<h2 id="worked-example">Worked example</h2>
-<p>“Not every battery alarms” means some battery does not alarm. It does not mean no battery alarms.</p>
+<p>Two quantifier skills separate careful thinkers from people who misread specifications and proofs: <strong>negating quantified statements</strong> (the De Morgan laws for quantifiers) and <strong>reading nested quantifier order</strong> (<code>∀x∃y</code> versus <code>∃y∀x</code>).</p>
+<h2 id="negating-quantifiers-step-by-step">Negating quantifiers step by step</h2>
+<p>Negation flips a quantifier to its dual and moves inward to the predicate:
+- <code>¬∀x P(x)</code> is equivalent to <code>∃x ¬P(x)</code> — “not everyone passed” means <strong>at least one</strong> person did not pass (not that <em>nobody</em> passed!).
+- <code>¬∃x P(x)</code> is equivalent to <code>∀x ¬P(x)</code> — “there is no faulty sensor” means <strong>every</strong> sensor is non-faulty.</p>
+<p>When negating a <strong>universal conditional</strong>—the most common requirement shape—apply both the quantifier flip and conditional negation (<code>¬(A → B) ≡ A ∧ ¬B</code>):
+- Original requirement: <code>∀b (LowCharge(b) → Alarm(b))</code> (“Every low battery triggers an alarm.”)
+- Negation (what a failing test looks like!): <code>¬∀b (LowCharge(b) → Alarm(b))</code> ≡ <code>∃b ¬(LowCharge(b) → Alarm(b))</code> ≡ <strong><code>∃b (LowCharge(b) ∧ ¬Alarm(b))</code></strong> (“There exists at least one low battery that does <em>not</em> trigger an alarm.”)</p>
+<p>That single transformation tells your test engineer the exact failure case to hunt for.</p>
+<h2 id="why-quantifier-order-changes-everything-xy-vs-yx">Why quantifier order changes everything: <code>∀x∃y</code> vs. <code>∃y∀x</code></h2>
+<p>Swapping two <em>identical</em> quantifiers (<code>∀x∀y</code> vs. <code>∀y∀x</code>, or <code>∃x∃y</code> vs. <code>∃y∃x</code>) preserves meaning. Swapping a <strong>mixed pair</strong> (<code>∀</code> and <code>∃</code>) changes meaning dramatically because the inner variable can <strong>depend</strong> on the outer variable:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Plain English (Users $x$, Passwords $y$)</th>
+<th>Dependency</th>
+<th>Strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>∀x ∃y Unlocks(y, x)</code></td>
+<td>Every user account has <em>some</em> password that unlocks it</td>
+<td><code>y</code> can differ for each <code>x</code> (normal security!)</td>
+<td>Weaker</td>
+</tr>
+<tr>
+<td><code>∃y ∀x Unlocks(y, x)</code></td>
+<td>There is <em>one master password</em> that unlocks every user account</td>
+<td>One single <code>y</code> must work for all <code>x</code> (backdoor!)</td>
+<td>Much stronger</td>
+</tr>
+</tbody>
+</table></div>
+<p>In general, <strong><code>∃y∀x R(x, y)</code> implies <code>∀x∃y R(x, y)</code></strong>, never the reverse (unless the domain has only one element).</p>
+<h2 id="worked-examples">Worked examples</h2>
+<ul>
+<li><strong>Battery alarms:</strong> “Not every battery alarms” (<code>¬∀b Alarm(b)</code>) means <code>∃b ¬Alarm(b)</code>—some battery does not alarm. It does <em>not</em> mean no battery alarms (<code>∀b ¬Alarm(b)</code>).</li>
+<li><strong>Bike-share coverage:</strong> Over Riders $r$ and Stations $s$, <code>∀r ∃s Near(r, s)</code> means every rider has some station near them (different stations for different riders). <code>∃s ∀r Near(r, s)</code> would absurdly claim one single station is near every rider in the city.</li>
+</ul>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Negation flips each quantifier</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Negation</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">¬∀x P(x)</th><td class="visual-level-info">∃x ¬P(x)</td><td class="visual-level-neutral">Some object lacks P</td></tr><tr><th scope="row">¬∃x P(x)</th><td class="visual-level-info">∀x ¬P(x)</td><td class="visual-level-neutral">No object has P</td></tr><tr><th scope="row">¬∀x∃y R(x,y)</th><td class="visual-level-good">∃x∀y ¬R(x,y)</td><td class="visual-level-neutral">Some x has no related y</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Order matters: the choice of y may depend on x.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Negate ∀x∃y R(x,y).</p>
-<details><summary>Solution</summary><p>∃x∀y ¬R(x,y): some x has no y related to it.</p></details>
+<ol>
+<li>Negate <code>∀x ∃y R(x, y)</code> step by step, pushing <code>¬</code> all the way inside.</li>
+<li>In a distributed system with Services $s$ and Backup Nodes $n$, explain the practical difference between <code>∀s ∃n BacksUp(n, s)</code> and <code>∃n ∀s BacksUp(n, s)</code>. Which one creates a single point of failure?</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li><code>¬∀x ∃y R(x, y)</code> ≡ <code>∃x ¬∃y R(x, y)</code> ≡ <code>∃x ∀y ¬R(x, y)</code>: there is at least one $x$ that is not related by $R$ to any $y$.</li>
+<li><code>∀s ∃n BacksUp(n, s)</code> says every service has at least one backup node (different services can use different nodes). <code>∃n ∀s BacksUp(n, s)</code> says one single backup node backs up <em>every</em> service—making that node a single point of failure if relied on alone.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Let R(x,y) mean “sensor x sends a message to display y,” with nonempty sensor and display domains. Negate ∀x∃y R(x,y), then compare the result with ∀x∀y ¬R(x,y) and explain the difference.</p>
@@ -199,32 +245,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> ¬∀x P(x) is equivalent to…</legend>
+  <legend><span class="qnum">1.</span> Which formula is logically equivalent to ¬∀b (LowCharge(b) → Alarm(b))?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>∀x ¬P(x)</span>
+      <span>∀b (LowCharge(b) → ¬Alarm(b))</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>∃x ¬P(x)</span>
+      <span>∃b (LowCharge(b) ∧ ¬Alarm(b))</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>∃x P(x)</span>
+      <span>∃b (¬LowCharge(b) → ¬Alarm(b))</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>∀x P(x)</span>
+      <span>∀b ¬LowCharge(b)</span>
     </label>
     
 
@@ -239,32 +285,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Quantifier order in ∀x∃y generally…</legend>
+  <legend><span class="qnum">2.</span> Over Users x and Passwords y, what is the difference between ∀x ∃y Unlocks(y, x) and ∃y ∀x Unlocks(y, x)?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Never matters</span>
+      <span>They mean the exact same thing</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Can matter</span>
+      <span>The first says every user has some password (potentially different per user); the second says one master password unlocks every user</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Is always irrelevant</span>
+      <span>The first says one master password unlocks every user</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Changes truth tables only</span>
+      <span>Both forbid passwords</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which formula is logically equivalent to ¬∀x ∃y R(x, y)?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>∀x ∀y ¬R(x, y)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>∃x ∀y ¬R(x, y)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>∃x ∃y ¬R(x, y)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>¬∃x ∀y R(x, y)</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Which quantifier-order statements are ALWAYS logically valid (over nonempty domains)? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="0"
+        >
+      <span>∃y ∀x R(x, y) implies ∀x ∃y R(x, y)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="1"
+        >
+      <span>∀x ∀y R(x, y) is equivalent to ∀y ∀x R(x, y)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="2"
+        >
+      <span>∀x ∃y R(x, y) implies ∃y ∀x R(x, y)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="3"
+        >
+      <span>¬∃x P(x) is equivalent to ∀x ¬P(x)</span>
     </label>
     
 

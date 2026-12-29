@@ -1,8 +1,26 @@
-Objective AI-enabled systems need evaluation beyond nominal examples. Consider incorrect outputs, adversarial inputs, privacy, security, failure modes, and when a human must review.
+Objective
 
-Worked example A requirements reviewer AI might hallucinate a requirement. Verification should include claim-level checks, traceability, adversarial cases, and human approval.
+Classical software verification assumes deterministic code: given the same input, the function returns the same output every time. AI-enabled systems break that assumption. Models are probabilistic, sensitive to tiny phrasing or sensor-noise changes, and prone to silent degradation when the real world shifts away from their training or benchmark distribution. Evaluating an AI-enabled system demands extending Module 10’s V&V toolkit.
 
-Your turn Complete the V&V matrix. Include at least one validation activity and one human-oversight control.
+Why classical V&V alone is not enough
+
+,  Challenge ,  Classical deterministic system ,  AI-enabled / ML system ,  Required V&V adaptation , , ---, ---, ---, ---, ,  Repeatability ,  Same input → identical output ,  Stochastic sampling / subtle prompt sensitivity ,  Statistical pass rates across repeated trials + confidence intervals , ,  Coverage ,  Boundary values & equivalence classes ,  High-dimensional unstructured text/image/sensor inputs ,  Stratified golden datasets + slice-level error analysis (not just one overall average!) , ,  Drift ,  Code stays constant until patched ,  Distribution shift: user language, seasons, or clinical patterns change over time ,  Continuous post-deployment telemetry, drift alerts, and scheduled re-validation , ,  Adversarial misuse ,  Malformed packets, SQL injection ,  Prompt injection, data poisoning, jailbreaks, PII extraction ,  Dedicated red-teaming and strict output guardrails/sandboxing ,
+
+Benchmark success ≠ operational validation
+
+A model scoring 95% on a public benchmark or curated lab dataset can fail badly in your actual workflow. Always check slice performance (how does it perform on rare high-severity cases, noisy mobile inputs, or non-native phrasing?) and run shadow-mode operational validation (Module 10.4) before letting AI actions affect live users or equipment.
+
+Meaningful human oversight versus rubber-stamping
+
+Teams often write “a human will review AI outputs” as a magic safety blanket. Because of automation bias, tired operators reviewing 200 AI recommendations an hour quickly degrade into rubber-stamps. Effective human-in-the-loop (HITL) design requires: Bounded scope & clear escalation triggers: Route routine low-risk checks automatically and reserve human attention for high-uncertainty or high-consequence decisions. Evidence-first UI: Show the underlying primary sources, uncertainty/confidence cues, and traceable requirement links—not just a confident summary sentence. Override telemetry: Measure how often humans override the AI (0% overrides over a month is a warning sign of rubber-stamping, not perfection!).
+
+Worked example
+
+Consider an AI requirements-reviewer that flags ambiguous requirements. Verification checks deterministic schema compliance and recall on a seeded dataset of known defects; adversarial tests inject contradictory clauses and prompt-injection text inside requirements; operational validation compares AI+engineer reviews against independent senior-engineer reviews; and human approval remains mandatory before any baseline change.
+
+Your turn
+
+Complete the AI system V&V matrix worksheet below. Include at least one quantitative offline verification check, one adversarial/security test, one operational validation pilot, and one concrete human-oversight control that resists rubber-stamping.
 
 Complex example
 

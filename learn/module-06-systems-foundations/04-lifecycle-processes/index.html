@@ -86,23 +86,62 @@
       
     </p>
     
-    <p class="lesson-summary">Follow a system from concept through retirement.</p>
+    <p class="lesson-summary">Follow a system from concept through disposal, choose lifecycle models, and tailor rigor to risk.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 3: NASA Program/Project Life Cycles) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A lifecycle includes concept, development, production, operation, sustainment, and disposal or transition. Systems engineering coordinates technical and management processes across it.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>A monitor concept becomes requirements and architecture, then implementation, integration, verification, validation, deployment, and eventual retirement.</p>
+<p>Engineering does not end when a prototype turns on in a lab. A <strong>system lifecycle</strong> spans every stage from initial need to final retirement: <strong>Concept → Development → Production → Utilization (Operation) → Sustainment → Retirement/Disposal</strong>. Systems engineering coordinates technical processes (requirements, architecture, integration, V&amp;V) and management processes (planning, risk, configuration) across all six stages.</p>
+<h2 id="decision-gates-keep-risk-visible">Decision gates keep risk visible</h2>
+<p>Major lifecycle transitions are protected by <strong>technical review gates</strong>—evidence checkpoints where stakeholders verify readiness before spending the next tranche of cost:
+- <strong>SRR (System Requirements Review):</strong> Are stakeholder needs and baseline requirements consistent, feasible, and verifiable?
+- <strong>PDR (Preliminary Design Review):</strong> Does the chosen architecture satisfy requirements with acceptable risk margins?
+- <strong>CDR (Critical Design Review):</strong> Is the detailed design complete and verified by analysis/models so build can start?
+- <strong>ORR (Operational Readiness Review):</strong> Are the verified system, trained operators, support docs, and rollback plan ready for live use?</p>
+<h2 id="lifecycle-models-v-model-versus-iterativeincremental">Lifecycle models: V-model versus iterative/incremental</h2>
+<p>No single workflow fits every system:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>How it flows</th>
+<th>Best suited for</th>
+<th>Main hazard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V-Model</strong></td>
+<td>Left side decomposes (ConOps → Reqs → Arch → Detailed Design); right side integrates and verifies at each matching level (Unit → Subsystem → System V&amp;V)</td>
+<td>Hardware-heavy, safety-critical, or regulatory systems with stable interfaces</td>
+<td>Late operational validation if users only see the product at the end</td>
+</tr>
+<tr>
+<td><strong>Iterative / Incremental</strong></td>
+<td>Delivers small verified slices in repeated cycles, validating with users early and refining requirements</td>
+<td>Software-rich, uncertain user needs, or evolving environments (like bike-share dispatch)</td>
+<td>Architectural drift or skipped traceability if discipline slips</td>
+</tr>
+</tbody>
+</table></div>
+<p>In practice, strong teams combine both: <strong>V-model traceability</strong> inside <strong>iterative increments</strong> with early user validation prototypes.</p>
+<h2 id="tailoring-keep-rigor-proportional-to-risk">Tailoring: keep rigor proportional to risk</h2>
+<p><strong>Tailoring</strong> adapts lifecycle artifacts, review formality, and evidence depth to project scale and hazard level—never blindly copying aerospace paperwork onto a small tool, nor skipping safety analysis on a life-critical device. A hobby home energy monitor might combine SRR and PDR into a 3-page design review; a hospital infusion pump requires independent safety audits, formal traceability, and regulated post-market surveillance through disposal.</p>
 <figure class="visual-figure visual-timeline" data-visual data-visual-kind="timeline"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A lifecycle is a coordinated journey</h3></div><ol class="visual-timeline" aria-label="A lifecycle is a coordinated journey"><li><span class="visual-step-number">1</span><span>Concept</span></li><li><span class="visual-step-number">2</span><span>Development</span></li><li><span class="visual-step-number">3</span><span>Production</span></li><li><span class="visual-step-number">4</span><span>Operation</span></li><li><span class="visual-step-number">5</span><span>Sustainment</span></li><li><span class="visual-step-number">6</span><span>Transition or disposal</span></li></ol><ul class="visual-notes"><li>Safety-critical and small products need different amounts of rigor.</li></ul><figcaption class="visual-caption" aria-live="polite">Processes can iterate; the diagram shows major stages, not a mandatory waterfall.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why tailor lifecycle processes?</p>
-<details><summary>Solution</summary><p>A small product and a safety-critical system need different amounts of documentation and review; tailoring keeps rigor proportional to risk.</p></details>
+<ol>
+<li>Why is tailoring lifecycle processes essential rather than applying one rigid template to every project?</li>
+<li>On the V-model, which left-side artifact directly pairs with <strong>system-level operational validation</strong> on the right side?</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Too much bureaucracy on a low-risk project wastes time and encourages box-ticking; too little rigor on a high-risk or safety-critical system invites catastrophic failure. Tailoring keeps effort proportional to consequence and complexity.</li>
+<li><strong>Stakeholder needs and the Concept of Operations (ConOps)</strong>—while detailed requirements pair with system verification, the ConOps and original stakeholder needs anchor operational validation.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Compare a low-risk hobby sensor with a safety-critical home monitor. Tailor the lifecycle from concept through disposal for each, identifying where additional review and evidence are warranted.</p>
@@ -138,32 +177,84 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Which belongs late in a lifecycle?</legend>
+  <legend><span class="qnum">1.</span> Order the major technical review gates across a system lifecycle from earliest to latest.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q1">
+      
+      <li data-index="0">
+        <span class="order-text">Critical Design Review (CDR)</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">System Requirements Review (SRR)</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">Operational Readiness Review (ORR)</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">Preliminary Design Review (PDR)</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q1" value="">
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> What does ‘tailoring’ lifecycle processes mean?</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q1" value="0"
+      <input type="radio" name="q_q2" value="0"
         >
-      <span>Stakeholder concept only</span>
+      <span>Skipping verification whenever schedules tighten</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q1" value="1"
+      <input type="radio" name="q_q2" value="1"
         >
-      <span>Operation and sustainment</span>
+      <span>Scaling review formality, documentation, and rigor proportionally to system risk, complexity, and consequence</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q1" value="2"
+      <input type="radio" name="q_q2" value="2"
         >
-      <span>Only truth tables</span>
+      <span>Using aerospace-grade paperwork on every tiny prototype</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q1" value="3"
+      <input type="radio" name="q_q2" value="3"
         >
-      <span>Only premise listing</span>
+      <span>Eliminating configuration management</span>
     </label>
     
 
@@ -178,32 +269,72 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Tailoring means…</legend>
+  <legend><span class="qnum">3.</span> On the V-Model, what is the main hazard if teams follow it rigidly without early prototypes?</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="radio" name="q_q3" value="0"
         >
-      <span>Ignoring all process</span>
+      <span>Operational validation happens too late, when fixing misaligned needs is most expensive</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="radio" name="q_q3" value="1"
         >
-      <span>Adapting process rigor to context and risk</span>
+      <span>Requirements cannot be traced to tests</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="radio" name="q_q3" value="2"
         >
-      <span>Removing requirements</span>
+      <span>Subsystems cannot be decomposed</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="radio" name="q_q3" value="3"
         >
-      <span>Skipping validation</span>
+      <span>Hardware cannot be tested</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Which lifecycle stages occur AFTER initial production/deployment? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="0"
+        >
+      <span>Utilization / Operation</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="1"
+        >
+      <span>Sustainment (maintenance, drift monitoring, patches)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="2"
+        >
+      <span>Retirement / Disposal (hardware recycling, data sanitization)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="3"
+        >
+      <span>Concept exploration</span>
     </label>
     
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reliability, safety, and human factors &middot; Therefore</title>
+  <title>Reliability, safety, security, and human factors &middot; Therefore</title>
   <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
   <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
   <link rel="stylesheet" href="../../../static/style.css">
@@ -77,7 +77,7 @@
   </nav>
 
   <header class="lesson-head">
-    <h1>Reliability, safety, and human factors</h1>
+    <h1>Reliability, safety, security, and human factors</h1>
     <p class="lesson-meta">
       Lesson 5 of 5 in this module
       
@@ -86,23 +86,69 @@
       
     </p>
     
-    <p class="lesson-summary">Design for dependable operation and usable interaction.</p>
+    <p class="lesson-summary">Design system-wide quality attributes—redundancy, fail-safe states, misuse resistance, and usable HMI.</p>
     
     
-    <p class="reading">Read: MIT OCW 16.842 — https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/</p>
+    <p class="reading">Read: MIT OCW 16.842: System Safety, Reliability &amp; Human Factors — https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Reliability concerns continued correct function; safety concerns avoidance of unacceptable harm; human factors concerns usable interaction under real conditions.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>A monitor needs fault detection, safe-state behavior, clear alarms, and usable controls—not just correct nominal calculations.</p>
+<p>You cannot “bolt on” reliability, safety, security, or usability after the architecture is built—they are <strong>emergent, cross-cutting quality attributes</strong> shaped by how elements are structured and isolated. A system that passes every nominal bench test can still fail catastrophically when a sensor drifts, an attacker probes an API, or a tired human misreads a screen.</p>
+<h2 id="four-pillars-of-dependable-architecture">Four pillars of dependable architecture</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Core question</th>
+<th>Key architectural patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>Does it keep working over time under expected conditions?</td>
+<td>Eliminating <strong>single points of failure (SPOFs)</strong>, parallel redundancy, watchdogs, graceful degradation</td>
+</tr>
+<tr>
+<td><strong>Safety</strong></td>
+<td>Does it prevent unacceptable harm even when parts <em>do</em> fail?</td>
+<td><strong>Hazard hierarchy</strong> (eliminate → guard → warn), <strong>fail-safe</strong> vs. <strong>fail-operational</strong> modes, independent hardware interlocks</td>
+</tr>
+<tr>
+<td><strong>Security &amp; privacy</strong></td>
+<td>Does it resist intentional misuse, tampering, or data leaks?</td>
+<td><strong>Misuse cases</strong> &amp; threat modeling, least privilege, authentication/encryption, data minimization (zero unnecessary PII)</td>
+</tr>
+<tr>
+<td><strong>Human factors (HMI)</strong></td>
+<td>Can real humans operate it safely under stress, noise, or fatigue?</td>
+<td>Poka-yoke (error-proofing), clear alarm prioritization (preventing alarm fatigue), legible contrast &amp; unambiguous feedback</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reliability-is-not-safety">Reliability is NOT safety</h2>
+<p>Beginners often equate reliability with safety, yet they can pull in opposite directions:
+- A <strong>fail-safe</strong> home energy monitor cuts power to a faulty battery relay immediately—slightly reducing availability (reliability) to prevent thermal runaway (safety).
+- A <strong>fail-operational</strong> flight controller or hospital ventilator <em>cannot</em> simply shut off; it needs independent redundant channels so one fault keeps safe operation alive.</p>
+<p>Similarly, adding parallel redundancy only eliminates a single point of failure if the backups do <strong>not</strong> share a <strong>common-cause failure</strong> (two redundant servers plugged into the same single power strip still fail together!).</p>
+<h2 id="thinking-in-misuse-cases-security-human-error">Thinking in misuse cases (security &amp; human error)</h2>
+<p>Alongside normal ConOps scenarios, write 2–3 <strong>misuse / abuse cases</strong>:
+- <em>Unintentional human error:</em> A tired nurse taps “Dismiss All” instead of “Snooze 5 min” because both buttons sit 4 mm apart in identical gray.
+- <em>Intentional misuse:</em> An attacker replays stale bike-dock packets to unlock bikes without paying, or scrapes rider location history from an unauthenticated van tablet API.</p>
+<p>Designing physical spacing, confirmation dialogs for destructive actions, signed tokens, and PII-free payloads addresses these risks at the architectural root.</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Nominal correctness is not enough</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Question</th><th scope="col">Evidence</th></tr></thead><tbody><tr><th scope="row">Reliability</th><td class="visual-level-info">Continues correct function</td><td class="visual-level-neutral">Fault detection and safe-state tests</td></tr><tr><th scope="row">Safety</th><td class="visual-level-bad">Avoids unacceptable harm</td><td class="visual-level-neutral">Fault, safe-state, and abnormal-condition tests</td></tr><tr><th scope="row">Human factors</th><td class="visual-level-good">Usable under real conditions</td><td class="visual-level-neutral">User tasks and operating context</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Quality attributes need evidence under realistic and abnormal conditions.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why consider abnormal conditions?</p>
-<details><summary>Solution</summary><p>Real systems encounter sensor faults, missing data, noise, and user errors that nominal tests may miss.</p></details>
+<ol>
+<li>Why can a highly reliable component still belong to an unsafe system, and what is a <strong>common-cause failure</strong>?</li>
+<li>Name one <strong>human-factors failure</strong> and one <strong>security misuse case</strong> for a home energy monitor that connects to a mobile app.</li>
+</ol>
+<details><summary>One answer</summary><ol>
+<li>A component can run reliably while executing an unsafe requirement or lacking a safe-state fallback when its inputs go out of range. A <strong>common-cause failure</strong> is one shared event (shared power supply, shared buggy firmware, same flood room) that knocks out both primary and backup elements simultaneously.</li>
+<li><strong>Human factors:</strong> Flashing a cryptic code like <code>ERR_042</code> during a blackout so the homeowner ignores a critical battery fault. <strong>Security misuse:</strong> Default factory Wi-Fi credentials allowing a neighbor to trigger false load-shedding cutoffs or infer when the house is unoccupied from usage graphs.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>A monitor passes nominal calculations but must also handle a stuck sensor, missing display data, and a user pressing the wrong control. Assign reliability, safety, and human-factors concerns and identify evidence for each.</p>
@@ -127,7 +173,7 @@
 
   
   <section class="quiz" id="quiz">
-    <h2>Reliability, safety, and human factors check</h2>
+    <h2>Reliability, safety, security, and human factors check</h2>
     
     
 
@@ -138,32 +184,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Safety engineering focuses on…</legend>
+  <legend><span class="qnum">1.</span> How do ‘fail-safe’ and ‘fail-operational’ designs differ?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Avoiding unacceptable harm</span>
+      <span>Fail-safe transitions to a safe de-energized/halted state on fault; fail-operational maintains safe function through independent redundancy</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Only visual appearance</span>
+      <span>Fail-safe never uses hardware interlocks</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only proof validity</span>
+      <span>Fail-operational ignores safety completely</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only cost</span>
+      <span>They are exact synonyms</span>
     </label>
     
 
@@ -178,32 +224,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Human factors considers…</legend>
+  <legend><span class="qnum">2.</span> Two redundant servers share the exact same power strip and the exact same buggy firmware version. What undermines their redundancy?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Real users and operating conditions</span>
+      <span>Common-cause failures that can disable both primary and backup simultaneously</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Only component cost</span>
+      <span>Excessive independence</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Only truth tables</span>
+      <span>Too much physical separation</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Only lifecycle disposal</span>
+      <span>Overly clear interface docs</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which practices strengthen security, privacy, and human factors at the architectural level? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Writing explicit misuse/abuse cases alongside normal ConOps scenarios</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Applying data minimization (excluding unnecessary rider/patient PII from edge payloads)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Designing error-proof HMI controls (clear alarm priority, separating destructive buttons)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Leaving factory default passwords enabled for convenience</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> In the classical safety hazard hierarchy, what is preferred FIRST whenever feasible?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Print a small warning sticker on the back</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Eliminate the hazard by inherent design before relying on guards or warnings</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Hope users read the 80-page manual</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Wait for field incident reports</span>
     </label>
     
 

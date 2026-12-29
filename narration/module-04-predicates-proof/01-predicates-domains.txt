@@ -1,20 +1,28 @@
 Objective
 
-A predicate such as LowCharge(x) becomes a proposition when x has a value in a specified domain. The domain tells us which objects the statement ranges over.
+Propositional logic cannot look inside a sentence to distinguish which sensor failed or which station connects to which depot. Predicate logic adds objects, predicates (properties and relations), variables, and an explicit domain of discourse—the exact set of objects our variables range over.
 
-Worked example
+Predicates, arity, and relations
 
-If the domain is the connected batteries, LowCharge(b) says whether that battery is below 10%. Once b is replaced by a particular battery, the predicate becomes a true-or-false proposition.
+A predicate is a template with blanks that becomes a true-or-false proposition once every blank is filled by a specific object (a constant) from the domain: 1-place (unary) predicate — property of one object: LowCharge(b) (“battery b is below 10%”), Active(s) (“station s is online”). 2-place (binary) predicate — relation between two objects: Sends(x, y) (“sensor x sends data to display y”), FasterThan(a, b). Order matters! Sends(s1, d2) does not mean Sends(d2, s1). 3-place predicate: Routes(c, x, y) (“controller c routes messages from x to y”).
 
-A predicate is not complete until its domain and variables are clear. Different domains can change which objects a statement ranges over and can change its truth value.
+Notice the difference between a free variable and a constant: LowCharge(x) by itself is an open template with no truth value until x is either replaced by a specific constant (LowCharge(bat_04)) or bound by a quantifier (∀x LowCharge(x) in the next lesson).
 
-Formalisation practice
+Why the domain changes truth value
 
-Write the domain first, then choose predicate names for the simple claims. For example: Domain: all batteries in the test set. LowCharge(b): battery b is below 10%. Alarm(b): battery b triggers an alarm.
+The same symbolic sentence can be true on one domain and false on another:
 
-Your turn
+,  Statement ,  Domain  D subscript 1 : Connected batteries in lab ,  Domain  D subscript 2 : All batteries in warehouse + field , , ---, ---, ---, ,  “Every battery has charge above 20%” ,  True (all 4 bench units were charged) ,  False (one warehouse spare sits at 5%) , ,  “Every positive integer  x  satisfies  x to the power of 2 is at least x ” ,  Domain  the integers^+ : True ,  Domain  the reals^+  (includes  0.5 ): False ( 0.5 to the power of 2 = 0.25 < 0.5 ) ,
 
-Why must the domain be specified?
+In systems engineering, an unstated domain is a classic source of verification disputes: when a requirement says “all requests are logged,” does the domain include malformed requests, health checks, and internal retries—or only authenticated user requests?
+
+Worked example & formalisation practice
+
+Always write the domain first, then define predicate names with explicit argument order: Domain: All batteries connected to the home energy monitor test set. LowCharge(b): battery b is below 10% charge. Alarm(b): battery b triggers a low-charge alarm. Monitors(c, b): controller c reads voltage from battery b.
+
+Once b is replaced by a concrete unit (bat_2), LowCharge(bat_2) becomes a testable proposition.
+
+Your turn Why must the domain be specified before evaluating a predicate statement? Write a domain and two predicates (one 1-place, one 2-place) for a city bike-share system where docks lock bikes and bikes can need maintenance.
 
 Complex example
 

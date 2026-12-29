@@ -1,8 +1,24 @@
-Objective A defensible decision records alternatives, evidence, trade-offs, residual risk, and who accepted the outcome.
+Objective
 
-Worked example Choosing the fastest AI-generated plan is not enough. Compare compliance, verification effort, risk, cost, and reversibility.
+Every tool in this course—argument reconstruction, formal logic, counterexamples, Bayesian updating, requirements, architecture, V&V, and AI auditing—converges on one final responsibility: making an engineering decision you can defend independently. AI can generate options, surface edge cases, and draft prose, but accountability cannot be delegated to a model.
 
-Your turn Complete the decision record, then write a short defense without AI assistance.
+Why “the AI suggested it” is never a valid rationale
+
+When an outage, privacy leak, or safety incident occurs, stakeholders, auditors, and affected users do not hold a language model responsible—they hold the engineering team and approver responsible. A defensible decision therefore rests on five auditable pillars: Framed objective & mandatory constraints: Which stakeholder needs and non-negotiable requirements governed the choice? Serious alternatives compared: What real options were evaluated (not straw men), and why were rejected alternatives set aside? Verified primary evidence: Which claims were independently proved, calculated, or tested—and what assumptions remain unverified? Residual risk & mitigation: What risks remain after controls, what triggers monitoring, and who explicitly accepts that residual risk? Accountable owner & sign-off: Which named person approved the baseline and owns review if conditions change?
+
+Reversibility and pre-mortem stress-testing
+
+Match the depth of your decision defense to reversibility: Two-way door (reversible, low blast radius): Choosing a staging log format or internal dashboard layout—decide quickly, validate empirically, roll back cheaply if wrong. One-way door (hard to reverse or high harm): Selecting a medical alert architecture, battery safety cutoff, or privacy data schema—slow down, demand independent verification, and run a pre-mortem.
+
+In a pre-mortem, gather the team before approving the decision and assume: “It is six months from now and this design caused a major incident. Write down the three most plausible reasons why.” Pre-mortems counter groupthink and confirmation bias by making skepticism socially safe—turning vague optimism into concrete counterexamples and risk-register items.
+
+Worked example
+
+Suppose an AI assistant proposes an aggressive 10-day delivery plan for the energy monitor by skipping cold-temperature testing and using an unverified third-party sensor library. Comparing compliance, verification effort, residual safety risk, lifecycle cost, and reversibility shows that saving 4 days upfront creates an irreversible field-recall hazard. The defensible choice records why the faster option was rejected, commits to full verification, and logs the accepted schedule trade-off.
+
+Your turn
+
+Complete the AI-assisted decision record worksheet below, then write a concise defense in the written exercise without AI assistance. Ask yourself the ultimate closing test of this entire course: if the AI output you consulted turned out to be wrong tomorrow, would your own reasoning and evidence still stand?
 
 Complex example
 

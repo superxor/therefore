@@ -1,8 +1,24 @@
-Objective A lifecycle includes concept, development, production, operation, sustainment, and disposal or transition. Systems engineering coordinates technical and management processes across it.
+Objective
 
-Worked example A monitor concept becomes requirements and architecture, then implementation, integration, verification, validation, deployment, and eventual retirement.
+Engineering does not end when a prototype turns on in a lab. A system lifecycle spans every stage from initial need to final retirement: Concept → Development → Production → Utilization (Operation) → Sustainment → Retirement/Disposal. Systems engineering coordinates technical processes (requirements, architecture, integration, V&V) and management processes (planning, risk, configuration) across all six stages.
 
-Your turn Why tailor lifecycle processes?
+Decision gates keep risk visible
+
+Major lifecycle transitions are protected by technical review gates—evidence checkpoints where stakeholders verify readiness before spending the next tranche of cost: SRR (System Requirements Review): Are stakeholder needs and baseline requirements consistent, feasible, and verifiable? PDR (Preliminary Design Review): Does the chosen architecture satisfy requirements with acceptable risk margins? CDR (Critical Design Review): Is the detailed design complete and verified by analysis/models so build can start? ORR (Operational Readiness Review): Are the verified system, trained operators, support docs, and rollback plan ready for live use?
+
+Lifecycle models: V-model versus iterative/incremental
+
+No single workflow fits every system:
+
+,  Model ,  How it flows ,  Best suited for ,  Main hazard , , ---, ---, ---, ---, ,  V-Model ,  Left side decomposes (ConOps → Reqs → Arch → Detailed Design); right side integrates and verifies at each matching level (Unit → Subsystem → System V&V) ,  Hardware-heavy, safety-critical, or regulatory systems with stable interfaces ,  Late operational validation if users only see the product at the end , ,  Iterative / Incremental ,  Delivers small verified slices in repeated cycles, validating with users early and refining requirements ,  Software-rich, uncertain user needs, or evolving environments (like bike-share dispatch) ,  Architectural drift or skipped traceability if discipline slips ,
+
+In practice, strong teams combine both: V-model traceability inside iterative increments with early user validation prototypes.
+
+Tailoring: keep rigor proportional to risk
+
+Tailoring adapts lifecycle artifacts, review formality, and evidence depth to project scale and hazard level—never blindly copying aerospace paperwork onto a small tool, nor skipping safety analysis on a life-critical device. A hobby home energy monitor might combine SRR and PDR into a 3-page design review; a hospital infusion pump requires independent safety audits, formal traceability, and regulated post-market surveillance through disposal.
+
+Your turn Why is tailoring lifecycle processes essential rather than applying one rigid template to every project? On the V-model, which left-side artifact directly pairs with system-level operational validation on the right side?
 
 Complex example
 

@@ -86,21 +86,90 @@
       
     </p>
     
-    <p class="lesson-summary">Systematically evaluate every combination of truth values.</p>
+    <p class="lesson-summary">Systematically evaluate compound formulas across every truth assignment.</p>
     
+    
+    <p class="reading">Read: forall x: Calgary (Ch. 10–11: Characteristic &amp; Complete Truth Tables) — https://forallx.openlogicproject.org/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>A truth table lists every possible assignment of truth values to the component propositions.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>For P ∧ Q, the rows TT, TF, FT, FF produce T, F, F, F.</p>
+<p>A <strong>truth table</strong> is a complete mechanical check of a propositional formula: it lists every possible combination of truth values for its atomic propositions and computes the formula’s truth value in each row. Because nothing is left to intuition, truth tables expose hidden edge cases in specifications, hardware gates, and conditional rules.</p>
+<h2 id="how-many-rows-the-math0-rule">How many rows? The $2^n$ rule</h2>
+<p>Each independent atomic proposition has 2 possible values (<code>T</code> or <code>F</code>). With $n$ independent propositions, there are <strong>$2^n$ rows</strong>:
+- 1 proposition (<code>P</code>): $2^1 = 2$ rows.
+- 2 propositions (<code>P, Q</code>): $2^2 = 4$ rows (<code>TT, TF, FT, FF</code>).
+- 3 propositions (<code>P, Q, R</code>): $2^3 = 8$ rows (<code>TTT</code> down to <code>FFF</code>).
+- 4 propositions: $2^4 = 16$ rows.</p>
+<p>A reliable binary-style pattern prevents missed rows: alternate the rightmost column every 1 row (<code>T, F, T, F…</code>), the next column every 2 rows (<code>T, T, F, F…</code>), the next every 4 rows (<code>T, T, T, T, F, F, F, F</code>), and so on.</p>
+<h2 id="step-by-step-worked-example">Step-by-step worked example</h2>
+<p>Let’s evaluate <code>¬(P ∧ Q) → (¬P ∨ Q)</code> by building <strong>intermediate sub-formula columns</strong> from innermost parentheses outward to the main connective (<code>→</code>):</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>P</code></th>
+<th><code>Q</code></th>
+<th><code>P ∧ Q</code></th>
+<th><code>¬(P ∧ Q)</code></th>
+<th><code>¬P</code></th>
+<th><code>¬P ∨ Q</code></th>
+<th><strong><code>¬(P ∧ Q) → (¬P ∨ Q)</code></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td><strong>T</strong></td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td><strong>F</strong></td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td><strong>T</strong></td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td><strong>T</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading the final column tells us everything about this specification: the formula is <strong>not</strong> always true—it fails on the exact single case <code>P = T, Q = F</code>. Notice how evaluating <code>P ∧ Q</code> first (rows <code>T, F, F, F</code>) and <code>¬P</code> separately eliminates mental arithmetic slips.</p>
+<h2 id="shortcut-falsification-for-large-formulas">Shortcut falsification for large formulas</h2>
+<p>When a system specification has 5 or 6 boolean flags ($2^6 = 64$ rows), writing the entire table by hand is tedious. To test whether a conditional <code>A → B</code> can fail, work <strong>backwards</strong>: try to assign <code>T</code> and <code>F</code> so the antecedent <code>A</code> is true while the consequent <code>B</code> is false. If you find one consistent assignment, you have a counterexample immediately; if every attempt hits a contradiction (<code>P = T</code> and <code>P = F</code> at once), the formula can never be false.</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Every assignment gets a row</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">P ∧ Q ∧ R</th></tr></thead><tbody><tr><th scope="row">TTT</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-good">T</td></tr><tr><th scope="row">TTF</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">TFT</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">TFF</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FTT</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FTF</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FFT</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FFF</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Three independent propositions have 2³ = 8 rows; each row is one assignment.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>How many rows are needed for three independent propositions?</p>
-<details><summary>Solution</summary><p>2³ = 8 rows.</p></details>
+<ol>
+<li>How many rows are needed for a complete truth table with three independent propositions (<code>P, Q, R</code>)?</li>
+<li>Without drawing all 4 rows, find the exact assignment of <code>(P, Q)</code> that makes <code>(P ∨ Q) → (P ∧ Q)</code> false (there are two!).</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>$2^3 = 8$ rows.</li>
+<li>The conditional is false when <code>P ∨ Q</code> is true and <code>P ∧ Q</code> is false—which happens whenever $P$ and $Q$ disagree: <code>(P = T, Q = F)</code> and <code>(P = F, Q = T)</code>.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>For independent propositions P, Q, and R, evaluate <code>(P → Q) ∧ (R ∨ ¬P)</code> over all eight assignments. Which assignments make the formula true?</p>
@@ -280,7 +349,7 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> How many rows does a truth table for four independent propositions need?</legend>
+  <legend><span class="qnum">1.</span> How many rows does a complete truth table need for 4 independent propositions?</legend>
 
   
     <label class="quiz-opt">
@@ -300,32 +369,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> A row with P true and Q false makes P → Q…</legend>
+  <legend><span class="qnum">2.</span> When evaluating a compound formula such as ¬(P ∧ Q) → (¬P ∨ Q), what order builds the table most reliably?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>True</span>
+      <span>Guess the final column first, then fill atomic letters</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>False</span>
+      <span>Evaluate innermost sub-formulas first and work outward to the main connective</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Undefined</span>
+      <span>Evaluate only the first two rows</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Equivalent to P</span>
+      <span>Skip negated sub-formulas</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which assignments of (P, Q) make (P ∨ Q) → (P ∧ Q) FALSE? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>P = T, Q = T</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>P = T, Q = F</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>P = F, Q = T</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>P = F, Q = F</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> How does shortcut falsification test whether a 6-variable conditional A → B can fail without writing all 64 rows?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Try to assign truth values making A true and B false; if consistent, you found a counterexample row</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Check only the all-true row</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Assume A → B is always true for 6 variables</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Replace every → with ∧</span>
     </label>
     
 

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capstone II: Modeling, V&amp;V, risk, and design review &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-12-capstone/02-modeling-vv-design-review", "moduleId": "module-12-capstone", "slug": "02-modeling-vv-design-review", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-13-ai-augmented", "slug": "01-frame-before-generating"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Integrated Systems Capstone
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Capstone II: Modeling, V&amp;V, risk, and design review</h1>
+    <p class="lesson-meta">
+      Lesson 2 of 2 in this module
+      
+      
+      <a class="badge badge-quiz" href="exercises/index.html">exercises</a>
+      <a class="badge badge-quiz" href="#worksheet">worksheet</a>
+    </p>
+    
+    <p class="lesson-summary">Complete the bike-share dispatch package with state/fault models, IADT verification, operational validation, and an adversarial design review.</p>
+    
+    
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 5: Product Realization &amp; Technical Management) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>A design package is only half finished once requirements and architecture exist. To earn approval to build and deploy <strong>MetroCycle Dispatch</strong>, you must model its behavior under failure, prove how every requirement will be verified, design an operational validation pilot, capture residual risks, and defend your design against adversarial questioning.</p>
+<h2 id="step-1-state-modeling-and-fault-analysis-fmea-fault-tree">Step 1: State modeling and fault analysis (FMEA + Fault Tree)</h2>
+<p>Model each rebalancing job as an explicit state machine: <code>Idle → Assigned → EnRoute → Loading → Completed</code> (plus <code>Aborted</code> and <code>StaleHold</code>). Checking every <strong>state × event</strong> cell reveals edge cases prose hides—for instance, what happens if a station fills up <em>while</em> a van is <code>EnRoute</code>? Without an explicit transition (<code>EnRoute + StationRecovered → Reassign</code>), drivers waste trips to full docks.</p>
+<p>Next, run a concise <strong>Failure Modes and Effects Analysis (FMEA)</strong> on critical interfaces:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Failure mode</th>
+<th>System effect</th>
+<th>Detection</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Station sensor</td>
+<td>Stuck count reports 10 bikes when dock is empty</td>
+<td>Dispatch skips empty station; commuter complaints</td>
+<td>Cross-check dock count against ride-start stream</td>
+<td>Flag <code>SensorSuspect</code> if 0 starts during peak for 20 min</td>
+</tr>
+<tr>
+<td>Cellular link</td>
+<td>10-minute outage at hub</td>
+<td>Tablet shows outdated route</td>
+<td>Heartbeat timeout &gt; 180 s</td>
+<td>Cache last valid route + display <code>Offline</code> banner</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>Sends two vans to same station</td>
+<td>Wasted capacity, missed nearby shortage</td>
+<td>Reservation lock in Fleet State Store</td>
+<td>Atomic job assignment with 15-min lease</td>
+</tr>
+</tbody>
+</table></div>
+<p>Connect this to logic via a mini <strong>Fault Tree</strong>: “Driver distracted in motion” occurs if (<code>SpeedSensorFailed</code> <strong>AND</strong> <code>ManualLockBypassed</code>) <strong>OR</strong> <code>UIUpdateIgnoredLock</code>. An <strong>AND</strong> gate means redundancy protects you; an <strong>OR</strong> gate marks a single-point failure demanding immediate redesign.</p>
+<h2 id="step-2-verification-matrix-iadt-and-operational-validation">Step 2: Verification matrix (IADT) and operational validation</h2>
+<p>Link every requirement to an appropriate <strong>verification method</strong> (Inspection, Analysis, Demonstration, Test) and an observable pass criterion:
+- <strong>R1 (10 s telemetry ingest, 99%):</strong> <strong>Test</strong> — inject 10,000 simulated station packets across realistic jitter and verify p99 ingest latency ≤ 10 s.
+- <strong>R2 (<code>NeedsRepair</code> excluded within 30 s):</strong> <strong>Test</strong> — flag 20 bikes across active stations and assert rentable stock decrements within 30 s (plus boundary check at 29 s / 31 s).
+- <strong>R3 (Zero rider PII on tablet):</strong> <strong>Inspection + Test</strong> — inspect API schema and run automated regex/schema scan on 5,000 captured tablet payloads.
+- <strong>R4 (Lock UI above 5 km/h):</strong> <strong>Demonstration + Test</strong> — bench-simulate GPS speed sweep 0→20→0 km/h and verify lock/unlock hysteresis.</p>
+<p>Verification alone proves you <em>built the system right</em>. <strong>Validation</strong> asks whether you <em>built the right system</em>: run a <strong>2-week shadow-mode pilot</strong> on 2 vans during real weekday rush hours, measuring both empty-station minutes and driver cognitive load, before rolling out to all 6 vans.</p>
+<h2 id="step-3-adversarial-design-review">Step 3: Adversarial design review</h2>
+<p>A strong design review does not celebrate slides—it hunts for <strong>counterexamples, broken traceability, and unstated assumptions</strong>. Ask four closing questions:
+1. Does every requirement trace backward to a stakeholder need and forward to a verification test (traceability closure)?
+2. Which single-point failures remain, and who signed off on the residual risk?
+3. What quantitative assumption (traffic speed, cellular uptime, false-flag rate) would flip our architecture choice if wrong by 2×?
+4. What is our rollback plan if the pilot increases empty-station time?</p>
+<figure class="visual-figure visual-timeline" data-visual data-visual-kind="timeline"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Capstone closure gates from FMEA to live fleet</h3></div><ol class="visual-timeline" aria-label="Capstone closure gates from FMEA to live fleet"><li><span class="visual-step-number">1</span><span>State &amp; FMEA audit: close unhandled transitions and single-point OR-gate failures</span></li><li><span class="visual-step-number">2</span><span>IADT Verification: pass R1–R4 tests, schema scans, and speed-lock demos in staging</span></li><li><span class="visual-step-number">3</span><span>Operational Validation: 2-week 2-van rush-hour pilot with driver usability sign-off</span></li><li><span class="visual-step-number">4</span><span>Adversarial CDR &amp; Transition: verify traceability closure, residual risk owner, and rollback</span></li></ol><ul class="visual-notes"><li>Passing staging verification never substitutes for live operational validation.</li></ul><figcaption class="visual-caption" aria-live="polite">Each gate demands concrete evidence before advancing to larger operational exposure.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Complete the V&amp;V and Risk worksheet below, then write your short design-review defense in the written exercise. Identify one validation risk that bench tests of R1–R4 would miss.</p>
+<details><summary>One answer</summary><p>Bench tests verify 10-second telemetry and 5 km/h UI locks, yet real drivers may ignore audio prompts in loud traffic or find parking restrictions prevent unloading at downtown docks—turning a technically verified system into an operationally ineffective one. Only a representative field pilot exposes those workflow barriers.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>During the Critical Design Review for MetroCycle Dispatch, a reviewer asks: “All four requirements R1–R4 passed automated tests in staging. Why can we not skip the 2-week pilot and deploy to all 120 stations Monday morning?” Construct a structured, evidence-based response connecting logical reasoning, sampling, and V&amp;V.</p>
+<details><summary>Complex solution</summary><ol>
+<li><strong>Separate verification from validation (soundness analogy):</strong> Passing staging tests for R1–R4 verifies compliance with written specs, just as validity checks logical form. It does not validate that the specs capture real downtown curb access, driver ergonomics, or rider demand shifts.</li>
+<li><strong>Identify the sampling &amp; environment gap:</strong> Staging traffic replays are non-representative of live cellular dead zones, weather spikes, and unmodeled driver workarounds. Generalizing from staging to 120 live stations commits an inductive overreach.</li>
+<li><strong>Assess asymmetric risk:</strong> A simultaneous 6-van rollout has high blast radius if a subtle race condition or bad forecasting weight strands commuters citywide, whereas a 2-van shadow/pilot deployment caps downside while generating high Value of Information.</li>
+<li><strong>Propose gated transition criteria:</strong> Run a 2-week 2-van pilot with pre-agreed exit criteria (empty-station minutes reduced by ≥ 20%, zero R3/R4 safety or privacy violations, driver usability sign-off) and a tested rollback switch before full cutover.</li>
+</ol>
+<p><strong>Takeaway:</strong> Verification in staging is necessary, never sufficient—gated operational validation bridges the gap between specification compliance and real-world fitness.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Capstone II check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-12-capstone/02-modeling-vv-design-review/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> In a fault tree, what is the critical difference between an AND gate and an OR gate feeding a hazardous top event?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>An OR gate requires all inputs to fail; an AND gate requires only one</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>An AND gate requires all input faults together (redundancy), whereas an OR gate means any single input fault triggers the hazard</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>They are identical once documented</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Fault trees only model software bugs</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Which activities count as operational validation (rather than solely verification) for MetroCycle Dispatch? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q2" value="0"
+        >
+      <span>Measuring whether a 2-van live rush-hour pilot actually cuts empty-station minutes</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q2" value="1"
+        >
+      <span>Observing whether real drivers safely understand audio prompts in traffic</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q2" value="2"
+        >
+      <span>Checking that API schema definitions exclude PII fields</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q2" value="3"
+        >
+      <span>Running a 10,000-packet synthetic ingest latency benchmark in staging</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Order the stages of a safe rollout from modeling to full fleet transition.</legend>
+
+  
+    <p class="quiz-order-hint">Drag items, or use &#9650; &#9660; to arrange them, then submit.</p>
+    <ul class="order-list" data-q="q3">
+      
+      <li data-index="0">
+        <span class="order-text">Full 6-van transition with ongoing drift and sensor monitoring</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="1">
+        <span class="order-text">State-machine &amp; FMEA review to close missing transitions and single-point failures</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="2">
+        <span class="order-text">2-week 2-van pilot against pre-agreed exit criteria and rollback check</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+      <li data-index="3">
+        <span class="order-text">IADT verification of R1–R4 in integrated staging</span>
+        <span class="order-btns">
+          <button type="button" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" class="down" aria-label="Move down">&#9660;</button>
+        </span>
+      </li>
+      
+    </ul>
+    <input type="hidden" name="q_q3" value="">
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> What does ‘traceability closure’ confirm at Critical Design Review?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Every requirement is shorter than 15 words</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Every need links to requirements, design elements, and verification evidence with no orphan or untested items</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>No risks remain in the risk register</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>All diagrams use SysML</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+  <section class="worksheet" id="worksheet">
+  <h2>Capstone V&amp;V, FMEA, and risk closure matrix</h2>
+  <p>Close the loop from requirements and failure modes to verification evidence, validation, and residual risk ownership.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-12-capstone/02-modeling-vv-design-review/worksheet">
+    
+
+    
+    <fieldset class="worksheet-table" data-table-id="capstone_vv">
+      <legend><strong>Verification &amp; validation closure</strong></legend>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Req / Failure Mode</th><th>Method (I/A/D/T or Validation)</th><th>Pass / Acceptance Criterion</th><th>Owner</th><th aria-label="Row actions"></th></tr></thead>
+          <tbody>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Verification &amp; validation closure row 1 column 1"
+                name="table_capstone_vv_0_0" value=""></td>
+              
+              <td><input type="text" aria-label="Verification &amp; validation closure row 1 column 2"
+                name="table_capstone_vv_0_1" value=""></td>
+              
+              <td><input type="text" aria-label="Verification &amp; validation closure row 1 column 3"
+                name="table_capstone_vv_0_2" value=""></td>
+              
+              <td><input type="text" aria-label="Verification &amp; validation closure row 1 column 4"
+                name="table_capstone_vv_0_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Verification &amp; validation closure row 2 column 1"
+                name="table_capstone_vv_1_0" value=""></td>
+              
+              <td><input type="text" aria-label="Verification &amp; validation closure row 2 column 2"
+                name="table_capstone_vv_1_1" value=""></td>
+              
+              <td><input type="text" aria-label="Verification &amp; validation closure row 2 column 3"
+                name="table_capstone_vv_1_2" value=""></td>
+              
+              <td><input type="text" aria-label="Verification &amp; validation closure row 2 column 4"
+                name="table_capstone_vv_1_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn add-row">+ Add row</button>
+      
+      <details class="write-model">
+        <summary>Show model table</summary>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Req / Failure Mode</th><th>Method (I/A/D/T or Validation)</th><th>Pass / Acceptance Criterion</th><th>Owner</th></tr></thead>
+          <tbody><tr><td>R1 Telemetry ingest</td><td>Test</td><td>p99 ingest latency ≤ 10 s over 10,000 jittered packets</td><td>Backend lead</td></tr><tr><td>R3 Zero rider PII</td><td>Inspection + Test</td><td>Schema review + 0 PII hits across 5,000 captured payloads</td><td>Security owner</td></tr><tr><td>Stuck dock sensor (FMEA)</td><td>Test + Analysis</td><td>SensorSuspect raised within 20 min of 0 ride starts during peak</td><td>Telemetry lead</td></tr><tr><td>Rush-hour usability</td><td>Operational Validation (2-wk pilot)</td><td>≥ 20% drop in empty-station minutes &amp; driver sign-off</td><td>Operations lead</td></tr></tbody>
+        </table></div>
+      </details>
+      
+    </fieldset>
+    
+    <button class="btn btn-primary" type="submit">Save worksheet</button>
+  </form>
+</section>
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-12-capstone/02-modeling-vv-design-review.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-12-capstone/02-modeling-vv-design-review/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../01-problem-requirements-architecture/index.html">&larr; Capstone I: Problem framing, requirements, and architecture</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-12-capstone/02-modeling-vv-design-review/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-12-capstone/02-modeling-vv-design-review/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

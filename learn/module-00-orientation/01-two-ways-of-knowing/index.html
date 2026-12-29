@@ -89,20 +89,54 @@
     <p class="lesson-summary">See why logical claims and system claims both need evidence.</p>
     
     
+    <p class="reading">Read: Fundamental Methods of Logic (Ch. 1) — https://open.umn.edu/opentextbooks/textbooks/fundamental-methods-of-logic</p>
+    
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Reasoning asks whether a conclusion follows. Systems engineering asks whether a designed artifact will serve a real need.</p>
-<h2 id="the-connection">The connection</h2>
-<p>A claim such as “the monitor shall alarm when battery charge is below 10%” combines a logical claim (what must be true) with a system claim (what the artifact must do). Both can be checked with evidence.</p>
+<p>Logical reasoning asks whether a conclusion genuinely follows from its premises. Systems engineering asks whether a designed artifact will satisfy real stakeholder needs under real operating conditions. Neither discipline is enough on its own: clear reasoning without operational reality builds the wrong thing cleanly, while energetic building without clear reasoning hides contradictions until integration or failure.</p>
+<h2 id="why-both-questions-matter">Why both questions matter</h2>
+<p>Every serious engineering artifact rests on two parallel kinds of claims:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Lens</th>
+<th>Core question</th>
+<th>What counts as evidence</th>
+<th>Failure mode when skipped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Logical claim</strong></td>
+<td>Does this conclusion follow from the stated premises and constraints?</td>
+<td>Premise reconstruction, truth tables, proof, or a counterexample</td>
+<td>Contradictory requirements, hidden assumptions, invalid inferences</td>
+</tr>
+<tr>
+<td><strong>System claim</strong></td>
+<td>Does the built artifact actually meet the stakeholder need in use?</td>
+<td>Models, inspections, tests, field observation, and validation</td>
+<td>A flawlessly built device that users misunderstand or ignore</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice the unifying idea of this course: <strong>a system requirement is also a logical claim, and every claim about a system needs evidence.</strong> When someone writes “the monitor shall alarm within 2 seconds whenever battery charge falls below 10%,” that sentence has a logical form (a universal conditional over operating states) and an empirical obligation (a test showing the hardware actually behaves that way).</p>
+<h2 id="two-contrasting-failure-vignettes">Two contrasting failure vignettes</h2>
+<ul>
+<li><strong>Valid reasoning, wrong system:</strong> A clinic designs an urgent-alert pager whose software satisfies every timing specification. Every rule is logically consistent and verified in the lab. In the ward, however, nurses already receive 40 alerts per hour and mute the pager within a week. The logic held; validation against the real operational environment failed.</li>
+<li><strong>Real user need, broken logic:</strong> A city bike-share team wants docks to stay both <em>unlocked for rapid emergency removal</em> and <em>physically locked whenever no active ride is billed</em>, with no override mode specified. Both desires sound reasonable in a meeting, yet together they form a logical contradiction. Formalising the requirements early exposes the conflict before metal is cut.</li>
+</ul>
 <h2 id="worked-example">Worked example</h2>
-<p>If a requirement says “for every operating mode,” one successful demonstration in one mode is not enough. A counterexample in another mode can falsify the universal claim.</p>
+<p>Suppose a specification claims: “For every operating mode, the controller alerts the operator if sensor input stalls.” Passing one sunny-day bench test in nominal mode does not prove that universal claim. In logic, a single mode where the controller freezes without alerting is a <strong>counterexample</strong> that falsifies the universal statement. In systems engineering, that same failure is an uncovered verification gap.</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Two questions, two kinds of evidence</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Question</th><th scope="col">What evidence answers it?</th></tr></thead><tbody><tr><th scope="row">Logical claim</th><td class="visual-level-info">Does the conclusion follow?</td><td class="visual-level-neutral">Premises, proof, or a counterexample</td></tr><tr><th scope="row">System need</th><td class="visual-level-good">Does it meet the need?</td><td class="visual-level-neutral">Tests, observation, and operational validation</td></tr></tbody></table></div><ul class="visual-notes"><li>A valid argument can still describe a system that users do not want.</li></ul><figcaption class="visual-caption" aria-live="polite">A requirement can be logically clear and still fail to serve the user.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Name one everyday decision and one physical system. What evidence would you want for each?</p>
-<details><summary>Example</summary><p>For a decision about an umbrella, evidence might be a weather forecast. For a bridge, evidence might include material tests, load analysis, inspection, and operational validation.</p></details>
+<p>Pick one everyday decision (such as choosing a route to the airport) and one engineered system (such as a bike-share dock or home smoke alarm). For each, write down:
+1. One <strong>logical assumption</strong> you are relying on.
+2. One piece of <strong>empirical evidence</strong> you would want before trusting it.</p>
+<details><summary>Example</summary><p>For choosing an airport route, a logical assumption might be “if the train runs on schedule, I arrive 90 minutes early”; empirical evidence would be live service status and historical delay data. For a smoke alarm, a logical assumption is “every bedroom is within earshot of an alarm”; empirical evidence includes decibel tests through closed doors, battery-fault tests, and verifying that sleeping occupants actually wake up.</p></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>A monitor requirement says that an alarm shall appear within 2 seconds <strong>in every operating mode</strong>. Mode A passes 100 test cycles, but mode B has not been tested. What logical and system claims are involved, and what evidence would you request?</p>
@@ -138,32 +172,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> What does logical validity primarily concern?</legend>
+  <legend><span class="qnum">1.</span> What is the central unifying idea linking logical reasoning and systems engineering in this course?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Whether premises guarantee the conclusion</span>
+      <span>Every requirement is also a logical claim, and every claim about a system needs evidence</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Whether a system is affordable</span>
+      <span>Formal logic replaces physical testing completely</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Whether a diagram is attractive</span>
+      <span>Systems engineering only applies to hardware, not software</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Whether a test was fast</span>
+      <span>Confident prose is sufficient proof when time is short</span>
     </label>
     
 
@@ -178,32 +212,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Which is a system-engineering question?</legend>
+  <legend><span class="qnum">2.</span> A clinic pager meets every written timing specification in the lab, but nurses mute it on the ward due to alert overload. What failed?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Is this argument valid?</span>
+      <span>Logical consistency of the timing formula</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Will the artifact meet real stakeholder needs?</span>
+      <span>Validation against the real operational need and environment</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Is this statement true in every interpretation?</span>
+      <span>Arithmetic in the stopwatch test</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Does this proof use contradiction?</span>
+      <span>Unit compilation of the firmware</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which of the following are valid forms of evidence for evaluating logical or system claims? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>A concrete counterexample falsifying a universal requirement</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Instrumented test logs across boundary conditions</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Operational field observation with representative users</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>How persuasively the vendor presented the slide deck</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> If a requirement states ‘for every operating mode, the alarm fires on sensor stall,’ what single finding falsifies it?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Passing ten consecutive runs in nominal mode</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>One operating mode in which sensor stall fails to trigger the alarm</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>A diagram showing three operating modes</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>A shorter requirement wording</span>
     </label>
     
 

@@ -1,8 +1,18 @@
-Objective A trade study defines alternatives and criteria, evaluates them consistently, and records assumptions and sensitivity.
+Objective
 
-Worked example Compare battery capacity, cost, mass, and safety for two controller designs. A high score in one criterion should not hide a failed mandatory requirement.
+When you must choose among alternatives before key uncertainties resolve, ad-hoc debate blends preferences, guesses, and constraints together. Decision analysis makes the structure explicit using four tools: mandatory screening, decision trees, dominance, and Value of Information (VOI) plus sensitivity analysis. (Later, Module 8.4 applies structured Pugh and weighted trade-study matrices to full engineering architecture selection.)
 
-Your turn What should happen if an alternative violates a mandatory requirement?
+Four tools for decisions under uncertainty Screen mandatory constraints first: Any option that violates a non-negotiable safety, legal, or interface requirement is eliminated or redesigned immediately—no amount of cost savings or weighted score can compensate for noncompliance. Check for dominance: Option A strictly dominates Option B if A is at least as good as B under every possible future state and strictly better in at least one. Drop dominated options before spending time debating weights. Map decision trees (decision nodes vs. chance nodes): Draw your controllable choices as squares and uncertain external events as circles with probabilities summing to 1. Fold the tree back from right to left to compare expected outcomes and worst-case branches. Compute Value of Information (VOI): Before committing to an irreversible choice, ask: how much is it worth to run a test or prototype that reveals the uncertain state first? If the test costs less than the expected improvement in your decision, test before committing; if the test would not change your choice regardless of result, skip it!
+
+Worked example: test now or ship now?
+
+A bike-share team must choose a cold-weather lock actuator before winter. There is a 30% chance winter icing will jam the cheaper Actuator A (cost USD 20,000; failure retrofit cost USD 100,000). Actuator B costs USD 45,000 and will not jam. Without testing: Expected cost of A = 20,000 + 0.30(100,000) = USD 50,000. Cost of B = USD 45,000. So B is preferred. With a reliable cold-chamber test (cost USD 5,000): If the test shows icing won’t jam A (70% chance), pick A (USD 20,000); if it shows jamming (30% chance), pick B (USD 45,000). Expected hardware cost drops to 0.70(20,000) + 0.30(45,000) = USD 27,500—saving USD 17,500 compared to buying B blindly! Since the test costs only USD 5,000 (< USD 17,500 VOI), running the test is clearly worth it.
+
+Sensitivity analysis: test your assumptions
+
+Never stop at one baseline calculation. Ask: how far would the icing probability (or criterion weight) have to shift before the winning choice flips? In the example above, A and B tie at  [equation] . Because  [equation]  is close to our  [equation]  estimate, the decision is sensitive—another strong signal to gather evidence rather than guess.
+
+Your turn What should happen if an alternative has the highest score (or lowest expected cost) yet violates a mandatory safety constraint? Suppose a test costs USD 2,000, but you have already decided you must buy Option B no matter what the test reports. What is the test’s Value of Information?
 
 Complex example
 

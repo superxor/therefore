@@ -82,27 +82,45 @@
       Lesson 2 of 4 in this module
       
       
-      
+      <a class="badge badge-quiz" href="exercises/index.html">exercises</a>
       
     </p>
     
-    <p class="lesson-summary">Identify whose needs the system must serve.</p>
+    <p class="lesson-summary">Identify all affected groups, map competing priorities, and bridge needs via a ConOps.</p>
     
     
-    <p class="reading">Read: MIT OCW 16.842 — https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/</p>
+    <p class="reading">Read: MIT OCW 16.842: Stakeholder Analysis &amp; Concept of Operations — https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Stakeholders include users, operators, owners, regulators, maintainers, and others affected by the system.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>A homeowner may value simple alerts; an electrician may value diagnostics; a regulator may require safety records.</p>
-<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Different stakeholders, different evidence</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Priority</th><th scope="col">Evidence to elicit</th></tr></thead><tbody><tr><th scope="row">Homeowner</th><td class="visual-level-info">Simple alerts</td><td class="visual-level-neutral">Observe outages and workflows</td></tr><tr><th scope="row">Electrician</th><td class="visual-level-info">Diagnostics</td><td class="visual-level-neutral">Inspect maintenance tasks</td></tr><tr><th scope="row">Regulator</th><td class="visual-level-good">Safety records</td><td class="visual-level-neutral">Review required records and controls</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Needs are inputs to requirements, not automatic design instructions.</figcaption></figure>
+<p>Systems rarely fail because nobody had an opinion—they fail because teams listened only to the loudest buyer and forgot the operator, maintainer, or regulator. A <strong>stakeholder</strong> is any person, role, or organization that uses, funds, operates, maintains, regulates, or is affected by the system across its lifecycle.</p>
+<h2 id="four-stakeholder-categories-to-check">Four stakeholder categories to check</h2>
+<p>To avoid blind spots, scan four distinct groups:
+- <strong>Primary users &amp; beneficiaries:</strong> People who directly derive value from the system (homeowners, commuters, clinicians).
+- <strong>Operators &amp; maintainers:</strong> People who install, monitor, calibrate, troubleshoot, and repair the system day to day (electricians, van drivers, on-call SREs).
+- <strong>Sponsors &amp; acquirers:</strong> Organizations funding development and owning lifecycle cost, schedule, and liability.
+- <strong>Regulators, auditors &amp; negative stakeholders:</strong> Safety bodies, privacy officers, neighbors, or adversaries who impose mandatory constraints or could misuse the system.</p>
+<p>A simple <strong>Stakeholder Value Map</strong> records each group’s core goal, what they consider unacceptable harm, and how they judge success.</p>
+<h2 id="resolving-conflicting-needs">Resolving conflicting needs</h2>
+<p>Stakeholder needs almost always collide:
+- <strong>Home energy monitor:</strong> A homeowner wants a quiet, simple one-light alert; an electrician wants detailed diagnostic voltage logs; a safety regulator demands immutable fault records and high-contrast alarms.
+- <strong>Clinic alert triage:</strong> Physicians want zero missed critical labs (pushing toward high sensitivity); bedside nurses want low alarm fatigue (pushing toward low false-positive rates).</p>
+<p>Good systems engineering does <strong>not</strong> pretend conflicts do not exist—it makes them explicit, separates <strong>mandatory constraints</strong> (safety, legal compliance) from negotiable preferences, and negotiates documented trade-offs (for example, a simple front screen for homeowners with a recessed diagnostic port for electricians).</p>
+<h2 id="bridging-needs-to-requirements-concept-of-operations-conops">Bridging needs to requirements: Concept of Operations (ConOps)</h2>
+<p>Before writing formal <code>shall</code> requirements in Module 7, teams capture a <strong>Concept of Operations (ConOps)</strong>—a concise, solution-neutral story of how stakeholders will actually use the system in <strong>nominal</strong>, <strong>peak</strong>, and <strong>off-nominal (failure/emergency)</strong> scenarios. A ConOps answers <em>who does what, when, in what environment, and what outcome delivers value</em>, exposing missing needs long before requirements freeze.</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>From diverse stakeholders to a Concept of Operations</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-80-title visual-80-description"><title id="visual-80-title">From diverse stakeholders to a Concept of Operations</title><desc id="visual-80-description">From diverse stakeholders to a Concept of Operations</desc><defs><marker id="visual-80-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-80-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-80-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-80-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Scan all 4 stakeholder</tspan><tspan x="105" dy="16">groups</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="49" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Map value &amp; conflict</tspan><tspan x="295" dy="16">trade-offs</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="49" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Write nominal &amp; fault</tspan><tspan x="485" dy="16">ConOps</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="49" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Derive verifiable</tspan><tspan x="675" dy="16">requirements</tspan></text></svg></div><ul class="visual-notes"><li>A ConOps anchors later operational validation.</li></ul><figcaption class="visual-caption" aria-live="polite">Surface conflicting priorities across users, operators, sponsors, and regulators before writing formal requirements.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why can stakeholder needs conflict?</p>
-<details><summary>Solution</summary><p>They may prioritize different costs, risks, features, or levels of access; the project must negotiate and document trade-offs.</p></details>
+<ol>
+<li>Why do stakeholder needs inevitably conflict on real projects, and how should a systems engineer respond?</li>
+<li>Write a 2-sentence ConOps scenario (one nominal, one off-nominal) for a <strong>hospital medication-cabinet alert system</strong> naming at least two stakeholders.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Different stakeholders bear different costs, risks, and workloads (e.g., sponsors feel upfront cost while maintainers feel repair pain). Engineers surface conflicts early, enforce mandatory safety/regulatory constraints first, and document negotiated trade-offs with rationale.</li>
+<li><strong>Nominal:</strong> During shift rounds, a nurse scans an ID badge, retrieves prescribed doses, and the cabinet logs inventory automatically for pharmacy staff. <strong>Off-nominal:</strong> If the network drops during an emergency, the cabinet allows badge-authenticated break-glass access, sounds a local audit chime, and queues signed logs for reconciliation once connectivity returns.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>A homeowner wants a simple alert, an electrician wants detailed diagnostics, and a regulator requires audit records. The project must reconcile these needs without collecting unnecessary personal information. Produce a coherent set of needs and identify the trade-off to document.</p>
@@ -127,7 +145,7 @@
 
   
   <section class="quiz" id="quiz">
-    <h2>Stakeholders, needs, and value check</h2>
+    <h2>Stakeholders, needs, and ConOps check</h2>
     
     
 
@@ -138,32 +156,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Which is a stakeholder?</legend>
+  <legend><span class="qnum">1.</span> What is the purpose of a Concept of Operations (ConOps) before writing formal requirements?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Only the manufacturer</span>
+      <span>To pick specific microcontroller part numbers immediately</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>A regulator affected by the system</span>
+      <span>To describe solution-neutrally how stakeholders will use the system across nominal, peak, and off-nominal scenarios</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only the test equipment</span>
+      <span>To replace all verification tests</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>A truth value</span>
+      <span>To hide conflicting stakeholder priorities</span>
     </label>
     
 
@@ -178,32 +196,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Stakeholder needs should be…</legend>
+  <legend><span class="qnum">2.</span> Which groups should be included in a thorough stakeholder scan for a clinic urgent-alert system? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="checkbox" name="q_q2" value="0"
         >
-      <span>Ignored if difficult</span>
+      <span>Bedside nurses and attending physicians (primary users)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="checkbox" name="q_q2" value="1"
         >
-      <span>Elicited and reconciled with constraints</span>
+      <span>Hospital IT &amp; biomedical maintenance staff (operators/maintainers)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="checkbox" name="q_q2" value="2"
         >
-      <span>Assumed identical</span>
+      <span>Privacy and safety compliance officers (regulators/auditors)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="checkbox" name="q_q2" value="3"
         >
-      <span>Replaced by architecture</span>
+      <span>Only the executive who signed the purchase order</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Physicians want maximum alert sensitivity (zero missed labs), while nurses want low false-alarm fatigue. How should a systems engineer handle this conflict?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Ignore nurses because physicians requested the project</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>Enforce mandatory safety/clinical thresholds first, make the trade-off explicit, and design tiered/validated alert rules agreed by both groups</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>Disable all alerts during night shifts</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>Leave the conflict unresolved until after launch</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Who is an example of a ‘negative stakeholder’ in systems engineering?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>A helpful beta tester</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>An adversary who tries to tamper with bike-dock unlock packets or scrape rider data</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>The project’s hardware supplier</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>A lead systems engineer</span>
     </label>
     
 

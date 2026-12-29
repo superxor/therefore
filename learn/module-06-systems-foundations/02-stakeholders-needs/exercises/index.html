@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercises &middot; Stakeholders, needs, and value &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../../static/style.css">
+  <link rel="stylesheet" href="../../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../../static/quiz.js"></script>
+  <script defer src="../../../../static/worksheets.js"></script>
+  <script defer src="../../../../static/visuals.js"></script>
+  <script defer src="../../../../static/tts.js"></script>
+  <script defer src="../../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-06-systems-foundations/02-stakeholders-needs/exercises", "moduleId": "module-06-systems-foundations", "slug": "02-stakeholders-needs", "kind": "exercises", "root": "../../../../", "next": {"moduleId": "module-06-systems-foundations", "slug": "03-emergence-feedback"}};</script>
+  <script defer src="../../../../static/data.js"></script>
+  <script defer src="../../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../../review/index.html">Review</a>
+      <a href="../../../../glossary/index.html">Glossary</a>
+      <a href="../../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Stakeholders, needs, and value</a>
+    <span class="sep">/</span>
+    Exercises
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Stakeholders and ConOps workout</h1>
+    <p class="lesson-meta">
+      1 exercise &middot;
+      hints are tiered &mdash; open them only as long as stuck &middot;
+      write-exercises save your text and grade against the rubric
+    </p>
+  </header>
+
+  <form method="post" action="index.html"
+        class="quiz-form" data-static-action="/learn/module-06-systems-foundations/02-stakeholders-needs/exercises">
+    
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> For a hospital clinic urgent-alert system, identify three distinct stakeholder groups, describe one genuine conflict between their needs, and write a brief Concept of Operations (ConOps) covering one nominal scenario and one off-nominal (network-outage) scenario.</legend>
+
+  
+    <p class="quiz-order-hint">Write your proof or answer here. Save it before
+      revealing the model; grade yourself against the rubric afterwards.</p>
+    <textarea class="write-area" name="q_e1" rows="8"
+      placeholder="Your proof…"></textarea>
+    
+    <div class="write-rubric">
+      <p class="rubric-title">Rubric — check what your writing achieved:</p>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_0" value="on"
+          >
+        <span>Identifies at least three distinct stakeholder groups (including non-primary roles)</span>
+      </label>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_1" value="on"
+          >
+        <span>Articulates a realistic trade-off or conflict between stakeholder priorities</span>
+      </label>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_2" value="on"
+          >
+        <span>Provides both a nominal and an off-nominal operational scenario</span>
+      </label>
+      
+    </div>
+    
+    
+    <details class="write-model">
+      <summary>Show model proof / solution</summary>
+      <div class="prose"><p>Stakeholders: (1) Bedside nurses (low false-alarm fatigue, glanceable hallway alerts), (2) Attending physicians (zero missed critical labs, audit trail), (3) Hospital IT/Privacy officers (HIPAA compliance, maintainable on-premise integration). Conflict: Maximizing sensitivity to avoid missed labs increases false alarms that exhaust nurses. ConOps — Nominal: When a critical potassium lab posts in EHR, the router verifies threshold rules and alerts the assigned nurse pager within 15 s with one-tap acknowledgment. Off-nominal: If ward Wi-Fi drops, an on-premise wired fallback triggers the nurses' station audible chime and logs an outage alert for IT.</p></div>
+    </details>
+    
+  
+
+  
+  <div class="hint-tier">
+    
+    <details>
+      <summary>Hint 1</summary>
+      <p>Include operators/maintainers or regulators alongside primary users.</p>
+    </details>
+    
+    <details>
+      <summary>Hint 2 (outline)</summary>
+      <p>Think about what fails when hospital Wi-Fi or EHR connectivity stalls.</p>
+    </details>
+    
+  </div>
+  
+
+  
+</fieldset>
+
+    <button class="btn btn-primary" type="submit">Check answers &amp; save work</button>
+  </form>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

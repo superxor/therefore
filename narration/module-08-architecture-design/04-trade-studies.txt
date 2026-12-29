@@ -1,8 +1,18 @@
-Objective A trade study compares alternatives against requirements and decision criteria, records assumptions, and examines sensitivity.
+Objective
 
-Worked example Compare wired and wireless displays using safety, cost, reliability, and installation effort. Mandatory requirements come before weighted preferences.
+In Module 5.3 you learned how to structure uncertain choices with decision trees and Value of Information. Here we apply engineering trade studies to select among competing system architectures when multiple technical criteria (safety, cost, power, mass, maintainability) pull in opposite directions. A good trade study makes the selection auditable—and catches hidden bias before millions are spent.
 
-Your turn Why examine sensitivity?
+Five-step engineering trade-study workflow Generate genuinely distinct alternatives (3+): Avoid “straw-man” trade studies where one beloved design is compared against two obviously terrible options. Include a baseline / status-quo option when one exists. Apply mandatory pass/fail screening FIRST: Eliminate (or flag for redesign) any alternative that violates a hard requirement (safety, legal privacy, environmental operating range). Never let a cheap price average out a failed safety constraint. Define independent, requirement-linked criteria & anchored rubrics: Assign weights summing to 100% before scoring options, and anchor every score (1 = barely acceptable, 3 = meets target, 5 = exceeds target with margin) to real numbers so scores are not arbitrary feelings. Score and inspect (Pugh or weighted matrix): Compare weighted totals alongside a Pugh concept matrix (+, 0, - relative to a baseline) to see which criteria drive the gap—sometimes combining the best traits of two options creates a superior hybrid! Run a sensitivity check: Perturb the top two weights by ±15% and swap pessimistic vs. optimistic estimates. If the winner flips easily, the decision is fragile—gather better data (prototype or test) rather than trusting a 0.2-point victory.
+
+Worked example: Energy monitor display link (Wired vs. Wi-Fi vs. Sub-GHz RF)
+
+Mandatory screen: must alert during home AC & router outage. Wi-Fi-only fails screening unless paired with local fallback. Remaining compliant options:
+
+,  Criterion ,  Weight ,  Option A: Wired RS-485 (Score / Weighted) ,  Option B: Sub-GHz RF + Battery (Score / Weighted) , , ---, ---, ---, ---, ,  Outage reliability ,  40% ,  5 (wired, no RF drop) → 2.00 ,  4 (tested 99.5% link) → 1.60 , ,  Installation effort ,  25% ,  2 (drill wall conduit) → 0.50 ,  5 (mount in 10 min) → 1.25 , ,  Unit BOM cost ,  20% ,  4 (USD 6) → 0.80 ,  3 (USD 14) → 0.60 , ,  Maintainability ,  15% ,  4 (no display battery) → 0.60 ,  3 (swap cell every 2 yr) → 0.45 , ,  Total ,  100% ,  3.90 ,  3.90 (Tie!) ,
+
+Notice what the matrix reveals: it is a dead heat! Shifting Installation effort up by just 5% makes Option B win for retrofit homes, while shifting Reliability up favors Option A for new construction. The table clarifies the real architectural question instead of hiding it.
+
+Your turn Why must criterion weights and scoring anchors be defined before scoring the candidate designs? What does it tell you if flipping one uncertain weight by 10% reverses the winning design?
 
 Complex example
 

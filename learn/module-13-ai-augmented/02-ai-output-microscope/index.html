@@ -86,23 +86,67 @@
       
     </p>
     
-    <p class="lesson-summary">Separate claims, evidence, assumptions, and unsupported certainty.</p>
+    <p class="lesson-summary">Decompose fluent AI prose into individual claims and spot the five recurring LLM failure patterns.</p>
     
     
-    <p class="reading">Read: NIST AI Risk Management Framework — https://www.nist.gov/itl/ai-risk-management-framework</p>
+    <p class="reading">Read: NIST AI Risk Management Framework (MEASURE Function) — https://www.nist.gov/itl/ai-risk-management-framework</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>AI responses often combine true, false, and ambiguous claims in one fluent answer. Evaluate each material claim separately.</p>
+<p>Human readers subconsciously use <strong>fluency, tone, and length</strong> as shortcuts for accuracy. Large language models break that shortcut completely: they weave verified facts, vague hand-waving, and outright fabrications into a single smooth paragraph. Auditing AI output requires <strong>claim-level decomposition</strong>—splitting a response into atomic propositions (Module 1.1) and checking the evidence for each one separately.</p>
+<h2 id="five-recurring-ai-failure-signatures">Five recurring AI failure signatures</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Failure pattern</th>
+<th>What it looks like in AI prose</th>
+<th>How your logic &amp; SE toolkit catches it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Quantifier creep</strong></td>
+<td>Jumping from “98/100 bench cycles passed” to “the controller will <strong>always</strong> keep battery safe”</td>
+<td>Module 2.2 &amp; 4.2: inductive sample ≠ universal guarantee (<code>∀</code>)</td>
+</tr>
+<tr>
+<td><strong>2. Ambiguity &amp; weasel words</strong></td>
+<td>“The battery lasts all day” or “ensures optimal performance”</td>
+<td>Module 1.4 &amp; 7.2: missing load, temperature, duration, and pass/fail metric</td>
+</tr>
+<tr>
+<td><strong>3. Fabricated citations / provenance</strong></td>
+<td>Quoting plausible-sounding ISO clauses, papers, or benchmarks that do not exist or say the opposite</td>
+<td>Primary-source verification: open the actual standard/doc; never trust quoted section numbers</td>
+</tr>
+<tr>
+<td><strong>4. Hidden assumption smuggling</strong></td>
+<td>“Install any sensor and the system will be safe”</td>
+<td>Module 1.4 &amp; 8.3: ignores interface compatibility, units, timing, and failure modes</td>
+</tr>
+<tr>
+<td><strong>5. Sycophancy</strong></td>
+<td>Agreeing warmly with your flawed premise (“Great point! Skipping validation saves time…”)</td>
+<td>Ask for counterarguments and counterexamples <em>without</em> telegraphing your preferred answer</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-three-bucket-claim-triage">The three-bucket claim triage</h2>
+<p>When inspecting any AI-generated technical paragraph, underline every material claim and classify it into one of three buckets:
+1. <strong>Supported:</strong> The claim cites concrete, verifiable conditions, sample size, or valid derivation <em>and</em> stays within what that evidence actually establishes.
+2. <strong>Ambiguous:</strong> The claim uses vague qualifiers (“fast,” “all day,” “minimal”) so it cannot be verified or falsified until operationalized.
+3. <strong>Unsupported:</strong> The claim overgeneralizes (“always,” “guaranteed,” “any sensor”), asserts unverified facts/citations, or skips required mechanisms.</p>
 <h2 id="worked-example">Worked example</h2>
-<p>A test result with sample size and conditions is different from “always,” “safe,” or “works for everyone.” Specific evidence can support a limited claim without supporting a universal one.</p>
+<p>Compare two sentences from the same AI output:
+- <em>“In our 100-cycle test at 500 lux, the display alarm appeared within 2 seconds in 98 cycles.”</em> → <strong>Supported</strong> (assuming the underlying test log is confirmed: bounded scope, explicit conditions, observable count).
+- <em>“Therefore the controller will always keep the battery above 10%.”</em> → <strong>Unsupported</strong> (universal claim with zero mechanism or evidence—and unrelated to display timing!).</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Separate claims and their support</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Evidence</th><th scope="col">Assessment</th></tr></thead><tbody><tr><th scope="row">100-cycle result</th><td class="visual-level-good">Completed 100 defined cycles</td><td class="visual-level-good">Supported for that limited claim</td></tr><tr><th scope="row">‘Always safe’</th><td class="visual-level-bad">No universal evidence</td><td class="visual-level-bad">Unsupported universal claim</td></tr><tr><th scope="row">‘Battery lasts all day’</th><td class="visual-level-bad">No duration evidence</td><td class="visual-level-bad">Unsupported duration claim</td></tr></tbody></table></div><ul class="visual-notes"><li>Plausibility is not verification.</li></ul><figcaption class="visual-caption" aria-live="polite">Specific evidence can support a limited claim without supporting a universal one.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Use the microscope below. Ask what evidence would be needed for each claim.</p>
-<details><summary>Key distinction</summary><p>A claim can be plausible and still unsupported. Plausibility is not verification.</p></details>
+<p>Run the <strong>AI Response Microscope</strong> below. For every claim you mark <em>Ambiguous</em> or <em>Unsupported</em>, state in your AI use journal what exact primary evidence or rewrite would be required before letting that claim enter a design document.</p>
+<details><summary>Key distinction</summary><p>A claim can sound completely plausible and still be unsupported. Plausibility and fluent prose are never substitutes for verification, provenance checks, or primary evidence.</p></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>An AI response says: “In 50 outage simulations at 25°C, 49 alarms were audible within 2 seconds. The system is safe for every household. Battery capacity is probably adequate. No privacy issues exist because data stays local.” Evaluate each material claim.</p>
@@ -225,32 +269,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> What does ‘always’ usually require?</legend>
+  <legend><span class="qnum">1.</span> An AI report jumps from ‘98 of 100 bench cycles passed’ to ‘the controller will always keep the battery safe.’ Which failure signature is this?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>A confident tone</span>
+      <span>Quantifier creep (turning a bounded inductive sample into an unsupported universal guarantee)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Evidence covering every relevant case or a proof</span>
+      <span>Valid deductive proof</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>A longer answer</span>
+      <span>Balanced feedback</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>More examples without conditions</span>
+      <span>Primary-source verification</span>
     </label>
     
 
@@ -265,32 +309,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Why decompose an AI response into claims?</legend>
+  <legend><span class="qnum">2.</span> Why must fluent AI paragraphs be decomposed into individual atomic claims before review?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>To make it longer</span>
+      <span>To make documents longer</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>To evaluate support for each claim separately</span>
+      <span>Because AI routinely blends bounded supported facts, vague wording, and fabricated/unsupported claims in the same smooth paragraph</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>To avoid reading it</span>
+      <span>To avoid checking primary sources</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>To replace tests</span>
+      <span>To replace physical tests</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which AI failure patterns require explicit counter-habits during technical review? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Fabricated or misquoted standard/paper citations (verify primary sources directly)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Sycophancy (ask for counterexamples without telegraphing your preferred conclusion)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Ambiguous weasel words like ‘lasts all day’ (demand conditions and thresholds)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Hidden assumption smuggling like ‘install any sensor safely’ (check ICD compatibility)</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> In claim-level triage, how should ‘The battery lasts all day’ be classified?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Supported</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Ambiguous (missing load profile, ambient temperature, starting charge, and numeric duration)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>A mathematical tautology</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Verified by inspection</span>
     </label>
     
 

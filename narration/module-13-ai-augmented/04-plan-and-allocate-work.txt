@@ -1,8 +1,26 @@
-Objective A plan is a network of tasks, dependencies, and constraints. AI can propose tasks, but you should examine whether the sequence is feasible and where delay propagates.
+Objective
 
-Worked example Requirements can precede both architecture and verification planning. Integration cannot finish until both are complete.
+AI can generate a clean-looking project schedule in seconds—complete with milestones and optimistic day counts—yet miss hard technical dependencies or underestimate verification bottlenecks. Reasoning about a plan requires two disciplined tools: Critical Path Method (CPM) math for schedule structure, and an explicit human-versus-AI task allocation rubric for quality and accountability.
 
-Your turn Change durations in the planning lab. Watch the project duration and critical path move.
+Critical Path Method (CPM) mechanics
+
+A technical plan is a directed acyclic graph (DAG) of tasks and finish-to-start dependencies: Forward pass (Earliest Start ES & Earliest Finish EF): A task cannot start until all of its predecessors finish: ES(task) = max(EF of predecessors) (or 0 if none), and EF(task) = ES(task) + duration. The project duration is the maximum EF across all tasks. Backward pass (Latest Finish LF & Latest Start LS): Working back from project finish, LF(task) = min(LS of successors), and LS(task) = LF(task) - duration. Slack (Float) = LS - ES: How many days a task can slip without delaying final completion. Critical path: The longest dependency chain—every task with slack = 0.
+
+Why this matters: Spending extra budget to speed up a non-critical task with 3 days of slack shortens the project by 0 days! Only shortening a critical-path task can move the finish date (and even then, watch whether a parallel path becomes newly critical!).
+
+Worked example
+
+In the energy monitor project, Requirements precedes both Architecture (4 days) and V&V Plan (2 days), and Integration waits for both. Because Architecture takes longer than V&V Plan, V&V Plan has 2 days of slack, while Architecture sits on the critical path—any 1-day slip in architecture pushes final delivery out by 1 day.
+
+Allocating work between humans and AI
+
+Never divide tasks by “whatever AI can type fastest.” Allocate using three engineering criteria:
+
+,  Task profile ,  Verification cost ,  Blast radius if wrong ,  Recommended allocation , , ---, ---, ---, ---, ,  Drafting boilerplate, brainstorming edge cases, summarizing docs ,  Low (easy to check against source) ,  Low (reviewed before use) ,  AI drafts → Human verifies & edits , ,  Writing unit test cases or parsing scripts ,  Low (executable & testable!) ,  Moderate (caught by CI/tests) ,  AI assists → Automated tests + human review , ,  Setting safety requirements, accepting residual risk, approving baselines ,  High (normative/judgmental) ,  High / irreversible ,  Human-owned (AI may only critique or list counter-options) ,
+
+Your turn
+
+Experiment with the Planning lab below: first increase a non-critical task (V&V Plan) by 1 day and observe whether total project duration moves; then increase a critical task (Architecture) by 1 day and watch the schedule and critical path respond.
 
 Complex example
 

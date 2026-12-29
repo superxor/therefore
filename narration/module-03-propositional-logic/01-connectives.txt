@@ -1,8 +1,22 @@
-Objective ¬P negates P; P ∧ Q is true only when both are true; P ∨ Q is true when at least one is true.
+Objective
 
-Worked example “The alarm is on and the battery is low” is P ∧ Q. Inclusive “or” includes the both-true case; exclusive “or” is true only when exactly one component is true.
+Propositional logic replaces ambiguous everyday sentences with atomic propositions (letters like  P, Q, R  that are either true T or false F) combined by truth-functional connectives—operators whose output depends only on the truth values of their parts.
 
-Your turn When is ¬(P ∧ Q) true?
+The three basic connectives
+
+,  Symbol ,  Name ,  Meaning ,  True when… ,  English clues , , ---, ---, ---, ---, ---, ,  ¬P ,  Negation ,  Not  P  ,   P  is false ,  not, it is not the case that, fails to , ,  P ∧ Q ,  Conjunction ,   P  and  Q  ,  Both  P  and  Q  are true ,  and, but, although, while, both…and , ,  P ∨ Q ,  Disjunction (inclusive) ,   P  or  Q  ,  At least one of  P, Q  is true ,  or, at least one of, unless ,
+
+Two English habits trip up beginners immediately: “But” and “although” are conjunctions (∧). “The sensor responded, but the reading was stale” asserts that both claims are true (R ∧ S); logic captures truth conditions, not emotional contrast. Inclusive vs. exclusive “or.” Standard logic uses inclusive or (P ∨ Q), which is true when both  P  and  Q  are true. Exclusive or (P ⊕ Q, written (P ∨ Q) ∧ ¬(P ∧ Q)) is true only when exactly one component is true. In requirements, always clarify whether “alarm via buzzer or SMS” allows both!
+
+Scope, parentheses, and De Morgan’s laws
+
+Parentheses work just like in algebra—they specify the main connective and scope of negation: ¬P ∧ Q means (¬P) ∧ Q ( P  is false, and  Q  is true). ¬(P ∧ Q) negates the whole conjunction (it is false that both hold).
+
+De Morgan’s laws tell you how to push negation cleanly across ∧ and ∨ (and prevent one of the commonest bugs in both logic and code): ¬(P ∧ Q) is logically equivalent to ¬P ∨ ¬Q (“not both” = “at least one is false”). ¬(P ∨ Q) is logically equivalent to ¬P ∧ ¬Q (“neither  P  nor  Q ” = “ P  is false and  Q  is false”). Double negation: ¬¬P is equivalent to P.
+
+Worked examples Energy monitor: Let P = “the alarm is on” and Q = “the battery is low.” Then “the alarm is on and the battery is low” is P ∧ Q. “Neither the alarm is on nor the battery is low” is ¬(P ∨ Q), or equivalently ¬P ∧ ¬Q. CI/CD deploy gate: Suppose a release is blocked when ¬(TestsPass ∧ ApprovalSigned). By De Morgan’s law, that block triggers whenever ¬TestsPass ∨ ¬ApprovalSigned—if either tests fail or approval is missing. Writing ¬TestsPass ∧ ¬ApprovalSigned by mistake would let unapproved code ship as long as tests passed!
+
+Your turn Using De Morgan’s law, when is ¬(P ∧ Q) true? Translate “The bike dock is neither powered nor connected to the network” using P (powered) and N (connected) in two logically equivalent forms.
 
 Complex example
 

@@ -1,8 +1,24 @@
-Objective Emergent properties arise from interactions. Feedback occurs when outputs influence inputs, creating reinforcement or correction.
+Objective
 
-Worked example Individually good sensors can still produce a poor overall result if their alarms conflict or arrive too late.
+Remember the fallacy of composition from Module 2.4: assuming that because every component works well in isolation, the whole system will work well together. Systems thinking confronts two phenomena that component-level engineering misses: emergence and feedback loops.
 
-Your turn How could a battery controller create negative feedback?
+Desired versus undesired emergence
+
+An emergent property belongs to the interacting whole rather than any single part: Desired emergence: Safety, usability, city-wide bike availability, or accurate energy monitoring—none of these lives inside a lone resistor, database table, or API endpoint. Undesired emergence: Alarm storms, traffic gridlock, software deadlocks, or cascading blackouts—where individually compliant parts interact to produce a system-level failure.
+
+For example, three individually accurate sensors on a home energy monitor can still produce an unusable system if their alarms fire at conflicting thresholds or arrive out of order, confusing the homeowner during an outage.
+
+Reinforcing versus balancing feedback loops
+
+Feedback occurs when a system’s output circles back to influence its own future input:
+
+,  Loop type ,  Symbol ,  Behavior ,  Constructive example ,  Dangerous failure example , , ---, ---, ---, ---, ---, ,  Balancing (negative) feedback ,  B ,  Resists change and pulls toward a target setpoint ,  Thermostat turns heater off as room warms; low battery sheds non-essential load ,  Too-aggressive dampening makes an alarm sluggish , ,  Reinforcing (positive) feedback ,  R ,  Amplifies change in the same direction (exponential growth or collapse) ,  Better bike availability attracts more riders and funding ,  Retry storm: slow server causes clients to retry rapidly, adding load that slows the server further until total collapse ,
+
+The hidden destabilizer: time delays
+
+Even a well-designed balancing loop turns unstable when there is a significant time delay between action and observation. If a bike-share dispatcher reacts to 30-minute-old station counts by sending two vans to an “empty” station that riders have already refilled, the vans arrive to find full docks—causing overshoot and oscillation across the network. Whenever you spot a feedback loop, immediately ask: how long is the sensing-to-action delay, and what bounds the loop?
+
+Your turn Explain how a battery controller uses balancing (negative) feedback to protect cells during an outage. Describe a reinforcing (positive) feedback failure that could happen in a clinic alert system or a CI/CD deployment pipeline, and name one circuit-breaker that stops it.
 
 Complex example
 

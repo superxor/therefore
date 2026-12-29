@@ -1,22 +1,22 @@
 Objective
 
-“All,” “any,” “only,” “and,” and “or” can change meaning. Formalisation means translating a claim into symbols while preserving its domain, connectives, negation, and scope.
+Natural language hides scope and conditions inside words like “unless,” “only when,” “all,” “any,” “and,” and “or.” Formalisation translates a prose claim or engineering requirement into logical symbols while preserving its domain, connectives, negation, and scope—so ambiguity gets caught on paper instead of in production.
 
-A practical formalisation checklist Understand the claim: What exactly is being asserted or required? Choose the domain: Which objects does the statement range over? Identify atomic claims: Name simple propositions or predicates before combining them. Map connectives: Use ¬, ∧, ∨, →, and ↔ only after checking what each word means. Check scope and meaning: Test the result against examples and, where useful, a truth table.
+A practical five-step formalisation checklist Read the operational intent: What exact state or action is being required or forbidden? Fix the domain and context: Are we talking about one operating cycle, one device, or a collection of objects? Name positive atomic claims: Choose clear, positive propositions (Low, Alarm, Override) rather than baking not into a letter, so negations stay explicit. Map connectives carefully: Check whether “or” is inclusive or exclusive, whether “only if” reverses the arrow, and how “unless” works. Test scope against edge cases: Plug in concrete T/F scenarios (or a truth table) to confirm your formula forbids what should be forbidden and allows what should be allowed.
 
-For propositions, let P mean “the battery is low” and Q mean “the alarm is on.” Then “The battery is low and the alarm is off” becomes P ∧ ¬Q. “If the battery is low, then the alarm is on” becomes P → Q; the arrow does not assert that the battery is low.
+Tricky English requirement patterns
 
-Quantified requirements
+,  English phrasing ,  Propositional form ,  Common mistake to avoid , , ---, ---, ---, ,  “Alarm sounds if battery is low” ,  L → A ,  Writing A → L (forbids manual test alarms) , ,  “Bike unlocks only when payment is valid” ,  U → V ,  Writing V → U (wrong direction!) , ,  “Deploy is blocked unless tests pass” ,  ¬T → B (equiv. T ∨ B) ,  Confusing unless with if and only if , ,  “Do not both open valve A and close valve B” ,  ¬(A ∧ B) ,  Writing ¬A ∧ ¬B (too strict!) , ,  “If outage and backup low, shed load or alert” ,  (O ∧ L) → (S ∨ A) ,  Omitting parentheses around O ∧ L or S ∨ A ,
 
-“Every event is logged and no personal identifiers are logged” needs a domain and a quantifier. With Event(e), Log(e), and PersonalIdentifier(e) as predicates, a possible rendering is:
+Worked examples across domains Energy monitor: Let P = “the battery is low” and Q = “the alarm is on.” “The battery is low and the alarm is off” is P ∧ ¬Q. “If the battery is low, then the alarm is on” is P → Q—notice the arrow does not assert that the battery is currently low; it constrains what must happen whenever it is. CI/CD release gate: “A production release proceeds only if automated tests pass and either a senior reviewer approves or an emergency incident flag is active.” With R (release), T (tests pass), A (reviewer approves), E (emergency flag): R → (T ∧ (A ∨ E)). Dropping the outer parentheses around A ∨ E would accidentally let an emergency flag bypass automated tests!
 
-∀e(Event(e) → (Log(e) ∧ ¬PersonalIdentifier(e)))
+Where propositional logic reaches its boundary
 
-The conditional is important: it applies the requirement to each event in the domain without claiming that every object is an event.
+Propositional logic treats whole sentences as indivisible letters. When a requirement ranges over a whole collection of objects—such as “Every event is logged and no personal identifiers are logged”—we need a domain, predicates, and quantifiers (∀ for every, ∃ for some). Module 4 develops predicate logic in full; keep this boundary in mind whenever a specification says every, any, no, or at least one.
 
 Your turn
 
-Formalise “No battery below 10% shall be used” for a domain of batteries. Let Low(b) mean “b is below 10%” and Use(b) mean “b is used.”
+Translate this clinic-alert rule into propositional logic, naming each positive atomic proposition first: “The pager sounds unless quiet mode is enabled, and if a code-blue is active then the pager sounds even in quiet mode.”
 
 Complex example
 

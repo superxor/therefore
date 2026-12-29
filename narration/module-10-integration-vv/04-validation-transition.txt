@@ -1,8 +1,22 @@
-Objective Validation uses operational or representative evidence. Transition moves the system into use; sustainment covers operation, maintenance, and change; disposal handles retirement.
+Objective
 
-Worked example Validate alarms with representative users during realistic outages. Transition includes training and deployment; sustainment includes maintenance and updates.
+Passing factory verification tests is only the halfway mark of a system’s life. Most of a system’s total lifecycle cost—and most real-world harm—occurs during operational validation, transition into service, ongoing sustainment, and eventual retirement. Systems engineering plans all four before launch day.
 
-Your turn Why validate in representative conditions?
+Operational validation: testing in representative reality
+
+Remember Module 2.2 (Sampling): a clean laboratory bench is a non-representative sample of the field. Operational validation evaluates the complete system with representative users, real workflows, and realistic environmental stressors: Shadow mode / parallel run: Run a new clinic alert router or bike-share optimizer silently alongside the legacy system to compare outputs on live traffic with zero user risk. Bounded pilot (canary rollout): Deploy to 5–15% of users or 2 of 6 vans with explicit go/no-go exit criteria and an instant rollback switch before full cutover.
+
+Transition readiness (ORR)
+
+Moving a verified system into operations (transition) requires more than shipping hardware or pushing code. An Operational Readiness Review (ORR) checks: Operator training, runbooks, and troubleshooting guides completed. Monitoring dashboards, alert thresholds, and on-call escalation live. Spare parts, installation procedures, and verified rollback/recovery tested. Regulatory approvals and user-support handoff signed off.
+
+Sustainment, operational drift, and retirement
+
+Systems do not stay frozen once deployed—the world shifts underneath them (operational drift): batteries age, firmware libraries accumulate security vulnerabilities, traffic patterns change, and hospital workflows evolve. Sustainment tracks field telemetry (false-alarm rates, failure rates, support tickets), applies controlled patches through change management, and re-runs regression V&V after every update.
+
+Finally, plan retirement and disposal upfront: how will lithium battery packs be recycled safely, how will customer or patient data be sanitized or archived per retention law, and how will dependent external systems migrate cleanly before shutdown?
+
+Your turn Why can laboratory validation fail to predict operational performance? Before cutting over a city’s entire 120-station bike-share fleet to a new dispatch backend, name two transition-readiness items and one sustainment metric you would require.
 
 Complex example
 

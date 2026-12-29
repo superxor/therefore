@@ -86,23 +86,63 @@
       
     </p>
     
-    <p class="lesson-summary">Coordinate reviews, ownership, interfaces, and technical progress.</p>
+    <p class="lesson-summary">Coordinate multidisciplinary work with WBS, Technical Performance Measures, and review gates.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 6.1–6.2: Technical Planning &amp; Control) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Technical planning defines activities, responsibilities, reviews, and measures. Coordination keeps requirements, interfaces, and design decisions aligned.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>A review checklist assigns each open interface to an owner and links it to affected requirements and tests.</p>
-<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Coordinate the technical work</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 705 270" role="img" aria-labelledby="visual-98-title visual-98-description"><title id="visual-98-title">Coordinate the technical work</title><desc id="visual-98-description">Coordinate the technical work</desc><defs><marker id="visual-98-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-98-arrow)"></line><line x1="435.0" y1="49.0" x2="480.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-98-arrow)"></line><line x1="480.34" y1="74.18" x2="199.66" y2="148.82" class="visual-arrow" marker-end="url(#visual-98-arrow)"></line><line x1="105.0" y1="88.0" x2="105.0" y2="135.0" class="visual-arrow" marker-end="url(#visual-98-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Requirements</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Interface owner</tspan></text><rect x="490" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="575" y="49" class="visual-node-label" text-anchor="middle"><tspan x="575" dy="0">Review</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Tests</tspan></text></svg></div><ul class="visual-notes"><li>Planning defines activities, responsibilities, reviews, and measures.</li></ul><figcaption class="visual-caption" aria-live="polite">Requirements, interface ownership, reviews, and tests form a connected plan.</figcaption></figure>
+<p>Brilliant individual designs still fail when hardware, firmware, cloud, and operations teams work off different schedules, outdated assumptions, or unowned interfaces. <strong>Technical planning and coordination</strong> turn a technical architecture into an executable plan—defining <strong>what work exists</strong>, <strong>who owns each boundary</strong>, <strong>how technical progress is measured</strong>, and <strong>what evidence gates each milestone</strong>.</p>
+<h2 id="four-core-tools-of-technical-planning">Four core tools of technical planning</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it answers</th>
+<th>Concrete example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Work Breakdown Structure (WBS)</strong></td>
+<td>What are all deliverable-oriented work packages?</td>
+<td><code>1.0 Energy Monitor → 1.1 Sensing, 1.2 Controller, 1.3 Display, 1.4 Integration &amp; V&amp;V, 1.5 Docs</code></td>
+</tr>
+<tr>
+<td><strong>Dependency &amp; Critical-Path Schedule</strong></td>
+<td>Which tasks block others, and where does a 1-day slip delay launch?</td>
+<td>Requirements freeze precedes both Architecture and V&amp;V Planning; Integration waits for both (practised interactively in Module 13.4!)</td>
+</tr>
+<tr>
+<td><strong>Technical Performance Measures (TPMs)</strong></td>
+<td>Are we staying inside our technical budgets as design matures?</td>
+<td>Tracking <strong>alarm latency</strong> (budget 2.0 s, current estimate 1.65 s, margin 0.35 s) and <strong>battery mass</strong> every review</td>
+</tr>
+<tr>
+<td><strong>Technical Review Gates</strong></td>
+<td>Do we have objective evidence to move to the next phase?</td>
+<td>SRR / PDR / CDR checklists with explicit entry criteria, open-action owners, and exit sign-off</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="why-tpms-beat-percent-complete">Why TPMs beat “percent complete”</h2>
+<p>Asking a team “how complete is the controller?” produces optimistic guesses (“90% done!” for six straight weeks). <strong>Technical Performance Measures (TPMs)</strong> track hard physical/quantitative margins over time—power draw, p99 latency, false-alarm rate, unit BOM cost, memory headroom. Watching latency margin shrink from 400 ms to 50 ms at PDR triggers immediate engineering action months before integration fails.</p>
+<h2 id="interface-ownership-prevents-silent-breakage">Interface ownership prevents silent breakage</h2>
+<p>Every open interface (such as <code>sensor–controller</code> or <code>controller–display</code>) needs <strong>one accountable owner</strong> and a scheduled joint review whenever a threshold, unit, or schema changes. Without clear ownership, two teams optimize locally and discover an incompatible boundary only on integration day.</p>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Coordinate the technical work</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 705 270" role="img" aria-labelledby="visual-100-title visual-100-description"><title id="visual-100-title">Coordinate the technical work</title><desc id="visual-100-description">Coordinate the technical work</desc><defs><marker id="visual-100-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-100-arrow)"></line><line x1="435.0" y1="49.0" x2="480.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-100-arrow)"></line><line x1="480.34" y1="74.18" x2="199.66" y2="148.82" class="visual-arrow" marker-end="url(#visual-100-arrow)"></line><line x1="105.0" y1="88.0" x2="105.0" y2="135.0" class="visual-arrow" marker-end="url(#visual-100-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Requirements</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Interface owner</tspan></text><rect x="490" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="575" y="49" class="visual-node-label" text-anchor="middle"><tspan x="575" dy="0">Review</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Tests</tspan></text></svg></div><ul class="visual-notes"><li>Planning defines activities, responsibilities, reviews, and measures.</li></ul><figcaption class="visual-caption" aria-live="polite">Requirements, interface ownership, reviews, and tests form a connected plan.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why assign interface ownership?</p>
-<details><summary>Solution</summary><p>Clear ownership prevents changes from being made without coordination or verification.</p></details>
+<ol>
+<li>Why does assigning a single named owner to every open interface prevent integration surprises?</li>
+<li>For a <strong>clinic urgent-alert triage system</strong>, propose two quantitative <strong>Technical Performance Measures (TPMs)</strong> you would track from PDR through ORR.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Clear ownership guarantees that any proposed change to timing, schema, or hardware pinout routes through one accountable coordinator who notifies both sides, checks linked requirements, and triggers regression tests before baselining.</li>
+<li>Example TPMs: (1) <strong>End-to-end urgent alert delivery p99 latency</strong> (budget ≤ 15 s, tracking allocated margin across EHR ingest, router, and pager). (2) <strong>False-alarm rate per nurse-shift</strong> (target ≤ 2/shift to prevent alarm fatigue).</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Two interfaces remain open: sensor–controller and controller–display. Assign owners, reviews, and verification activities so a threshold change cannot bypass coordination.</p>
@@ -138,32 +178,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Technical planning defines…</legend>
+  <legend><span class="qnum">1.</span> Why are Technical Performance Measures (TPMs) more trustworthy than asking teams for ‘percent complete’?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Activities, responsibilities, and reviews</span>
+      <span>TPMs track hard quantitative margins (latency, mass, power, false-alarm rate) over time so eroding headroom surfaces early</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Only truth values</span>
+      <span>TPMs never use numbers</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only fallacies</span>
+      <span>Percent complete is always 100%</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only premises</span>
+      <span>TPMs replace technical reviews</span>
     </label>
     
 
@@ -178,32 +218,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Interface ownership clarifies…</legend>
+  <legend><span class="qnum">2.</span> What is the primary purpose of a Work Breakdown Structure (WBS)?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Who controls and coordinates changes</span>
+      <span>Organizing all deliverable-oriented work packages so scope, ownership, cost, and schedules align</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Only visual design</span>
+      <span>Listing stakeholder personalities</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Only proof steps</span>
+      <span>Replacing interface control documents</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Only disposal</span>
+      <span>Generating random task durations</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> What responsibilities come with owning an open subsystem interface? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Coordinating joint reviews before any threshold, unit, or schema change is baselined</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Linking the interface to affected requirements and regression tests</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Tracking open interface actions to closure before integration</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Allowing either side to change formats silently whenever convenient</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Which two measures are concrete TPMs for a clinic urgent-alert triage system?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Team morale and slide count</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>End-to-end p99 alert delivery latency (budget ≤ 15 s) and false-alarm rate per nurse-shift</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Logo color and font size</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Number of meetings held</span>
     </label>
     
 

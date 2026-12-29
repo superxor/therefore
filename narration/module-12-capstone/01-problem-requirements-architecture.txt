@@ -1,0 +1,31 @@
+Objective
+
+Up to this point, you practised reasoning and systems engineering one tool at a time—mostly on a home energy monitor. A real system requires combining every tool in a fresh domain. In this two-part capstone, you will engineer a City Bike-Share Dispatch & Rebalancing System from stakeholder needs through architecture, modeling, verification, validation, and an adversarial design review.
+
+The capstone scenario: MetroCycle Dispatch
+
+A mid-sized city operates 120 bike-share stations and 6 electric rebalancing vans. Commuters complain that residential stations run empty by 08:15 while downtown docks fill completely by 08:30, forcing riders to circle for open docks. Operations managers want van drivers to receive clear rebalancing routes, city regulators require strict driver-safety and privacy compliance (no raw rider identities exposed to van tablets), and maintenance staff need broken bikes flagged before dispatchers count them as available.
+
+Step 1: Boundary, stakeholders, and ConOps
+
+Start by drawing the system boundary before inventing software: System of Interest (MetroCycle Dispatch): Station occupancy telemetry ingestion, forecasting/rebalancing engine, van-tablet dispatch interface, and maintenance-flag sync. External environment: Physical bike docks, cellular carriers, municipal traffic conditions, commuters, van drivers, and city privacy auditors. Concept of Operations (ConOps): During morning peak (06:30–09:30), station sensors publish dock counts every 60 seconds; when a tier-1 station drops below 3 usable bikes or 3 open docks (or is predicted to within 20 minutes), the engine assigns the closest van with capacity and routes it without distracting the driver while in motion.
+
+Step 2: Verifiable requirements and logical formalisation
+
+Translate stakeholder needs into unambiguous, atomic EARS-format requirements, then stress-test them with predicate logic from Modules 3–4:
+
+,  ID ,  Requirement (EARS syntax) ,  Formal invariant check , , ---, ---, ---, ,  R1 ,  While a station is online, the telemetry service shall ingest dock-status updates within 10 s of transmission for at least 99% of messages. ,  Performance + measurable threshold , ,  R2 ,  When a bike is flagged NeedsRepair, the availability counter shall exclude that bike from rentable stock within 30 s. ,  ∀b (NeedsRepair(b) → ¬Countable(b)) , ,  R3 ,  The van-tablet payload shall contain zero rider personal identifiers. ,  ∀p (Payload(p) → ¬HasPII(p)) , ,  R4 ,  While van speed exceeds 5 km/h, the tablet shall lock interactive route editing and emit audio-only prompts. ,  ∀v (Moving(v) → (LockedUI(v) ∧ AudioOnly(v))) ,
+
+Notice how formalising R2 and R4 immediately reveals boundary questions: what if a station goes offline (¬Online(s))? What if GPS speed is temporarily lost (SpeedUnknown(v))? Logic forces you to specify fail-safe defaults before coding.
+
+Step 3: Decomposition, interfaces, and trade screening
+
+Decompose MetroCycle Dispatch into four high-cohesion subsystems—Telemetry Ingest, Fleet State Store, Dispatch Optimizer, and Van Tablet Client—with an explicit Interface Control Document (units, JSON schema, timestamps in UTC, staleness timeout = 180 s). When comparing two routing architectures (centralized cloud solver vs. local tablet heuristic), apply mandatory screening first: any option that exposes rider IDs (violating R3) or requires manual typing while driving (violating R4) is disqualified before comparing latency or cloud cost.
+
+Your turn
+
+Using the worksheet below, write one new verifiable requirement for MetroCycle Dispatch handling stale station telemetry (when a station stops reporting for more than 3 minutes), allocate it to a subsystem, and state its logical form.
+
+Complex example
+
+A city councilor asks to add a requirement: “R5: Every rebalancing van shall deliver bikes to every empty tier-1 station within 15 minutes during rush hour, while keeping total fleet size at 6 vans.” Audit R5 for logical consistency, feasibility, and hidden assumptions, then propose a defensible repair.

@@ -1,4 +1,4 @@
-Objective A proof is a justified chain from assumptions to a conclusion. Direct proof, contrapositive, contradiction, and induction are useful for different claim shapes; each strategy has a required structure.
+Objective A proof is a justified chain from assumptions to a conclusion. Direct proof, contrapositive, contradiction, and induction are useful for different claim shapes; each strategy has a required structure. In systems work, these same patterns underpin safety invariants—showing that a state machine can never reach an unsafe state across arbitrarily many steps.
 
 Choosing a proof strategy Conditional P → Q: use direct proof or contrapositive. Ask whether you can derive Q from P, or derive ¬P from ¬Q. Statement Q: use contradiction. Ask what known truth contradicts assuming ¬Q. Statement for every positive integer n: use induction. Check both the base case and the step from k to k + 1.
 
@@ -25,6 +25,8 @@ Mathematical induction Use induction for a claim P(n) about every positive integ
 Worked example — an even expression. Prove that n² + n is even for every positive integer n.
 
 For the base case n = 1, n² + n = 1 + 1 = 2, which is even. For the inductive step, assume k² + k is even. Then (k + 1)² + (k + 1) = k² + k + 2(k + 1). The first term is even by the inductive hypothesis and the second term is even because it is a multiple of 2, so their sum is even. Thus the claim holds for k + 1, completing the induction.
+
+Systems engineering bridge (loop & state invariants): Proving that a bike-share dock ledger never goes negative uses the exact same induction skeleton—verify the initial state is ≥ 0 (base case), then show that every valid transition preserves ≥ 0 (inductive step).
 
 Visual proof recipes The four panels below summarize the structure and one worked example for each strategy. Use them to check that your proof has the required beginning, middle, and conclusion.
 

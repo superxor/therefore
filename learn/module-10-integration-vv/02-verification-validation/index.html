@@ -82,27 +82,85 @@
       Lesson 2 of 4 in this module
       
       
-      
+      <a class="badge badge-quiz" href="exercises/index.html">exercises</a>
       
     </p>
     
-    <p class="lesson-summary">Distinguish compliance with requirements from fitness for real use.</p>
+    <p class="lesson-summary">Separate compliance with specifications from real-world fitness—and link V&amp;V directly to logic.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 5.3–5.4: Verification &amp; Validation) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Verification asks whether the product meets specified requirements. Validation asks whether the realized system meets stakeholder needs in its intended context.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>A timed test can verify a 2-second alarm requirement. Observing whether homeowners understand and act on the alarm in a realistic outage validates the need.</p>
+<p>Two words that sound similar represent the single most important quality distinction in systems engineering:
+- <strong>Verification (“Did we build the system right?”):</strong> Gathering objective evidence that the realized product satisfies its <strong>specified requirements</strong>.
+- <strong>Validation (“Did we build the right system?”):</strong> Gathering objective evidence that the realized system satisfies <strong>stakeholder needs in its intended operational environment</strong>.</p>
+<h2 id="the-direct-bridge-to-logical-reasoning-module-13">The direct bridge to Logical Reasoning (Module 1.3)</h2>
+<p>You already mastered this exact split in Module 1! Look at the structural parallel:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Logical Reasoning</th>
+<th>Systems Engineering</th>
+<th>Question asked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Validity</strong></td>
+<td><strong>Verification</strong></td>
+<td>Does the output follow faithfully from the stated premises / requirements?</td>
+</tr>
+<tr>
+<td><strong>Soundness</strong></td>
+<td><strong>Verification + Validation</strong></td>
+<td>Are the premises / requirements <em>themselves</em> true to reality and stakeholder needs?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Just as a valid argument with a false premise produces an unsound conclusion, a <strong>100% verified system built from flawed or incomplete requirements fails validation</strong>.</p>
+<h2 id="the-four-vv-outcome-quadrants">The four V&amp;V outcome quadrants</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Validation PASS</strong> (meets real user need)</th>
+<th><strong>Validation FAIL</strong> (fails in real use)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verification PASS</strong> (meets written spec)</td>
+<td><strong>Target outcome:</strong> compliant, useful, auditable</td>
+<td><strong>Spec gap:</strong> requirements missed real workflow, lighting, noise, or user behavior</td>
+</tr>
+<tr>
+<td><strong>Verification FAIL</strong> (misses written spec)</td>
+<td><strong>Dangerous fluke / gold-plating:</strong> works informally today, but unverified edge cases or outdated specs create hidden liability</td>
+<td><strong>Complete failure:</strong> neither compliant nor usable</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="worked-examples-early-validation">Worked examples &amp; early validation</h2>
+<ul>
+<li><strong>Energy monitor:</strong> Measuring with a stopwatch and lux meter that the alarm appears in <code>1.4 s</code> at <code>500 lux</code> is <strong>verification</strong> of R12. Observing whether sleepy homeowners actually hear, understand, and act on the alarm during a simulated nighttime outage is <strong>validation</strong>.</li>
+<li><strong>Clinic alert triage:</strong> Confirming the router processes 500 alerts/min under 200 ms is <strong>verification</strong>. Shadowing ward nurses for two weeks to confirm critical lab turnaround time actually drops without spiking alarm fatigue is <strong>validation</strong>.</li>
+</ul>
+<p>Do <strong>not</strong> wait until the final week to validate! Run <strong>early validation</strong> with low-cost mockups, ConOps walkthroughs, and prototype trials during concept and architecture phases while requirement changes are still cheap.</p>
 <figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Two complementary questions</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Question</th><th scope="col">Evidence type</th></tr></thead><tbody><tr><th scope="row">Timing test</th><td class="visual-level-info">Does the alarm meet the 2 s requirement?</td><td class="visual-level-good">Measures requirement compliance</td></tr><tr><th scope="row">Realistic outage</th><td class="visual-level-good">Do users understand and act?</td><td class="visual-level-good">Assesses fitness for intended use</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">A system can meet every specified requirement and still fail to meet the real need.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Can a system verify every requirement yet still fail validation?</p>
-<details><summary>Solution</summary><p>Yes. The requirements themselves may be incomplete, ambiguous, or misaligned with real needs.</p></details>
+<ol>
+<li>Can a system pass 100% of its verification tests and still fail operational validation? Explain how, and state the logical parallel from Module 1.</li>
+<li>Classify each activity as <strong>Verification</strong> or <strong>Validation</strong>: (a) Running an automated check that every API payload excludes rider PII (R3). (b) Measuring during a 2-week rush-hour pilot whether commuters actually find more bikes at downtown stations.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li><strong>Yes.</strong> If the written requirements were incomplete, ambiguous, or misaligned with real user environments, the product can comply strictly with every spec while failing users—exact parallel to a <strong>valid but unsound</strong> argument built on false or missing premises.</li>
+<li>(a) <strong>Verification</strong> (checking compliance with requirement R3). (b) <strong>Validation</strong> (measuring fitness for the real commuter need in live operation).</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>A monitor passes a timed test showing that the specified alarm appears within 2 seconds. During representative outages, users do not understand the alarm and do not act. Decide whether the system is verified, validated, both, or neither, and identify the next action.</p>
@@ -201,32 +259,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Verification asks…</legend>
+  <legend><span class="qnum">1.</span> Which question defines VALIDATION rather than verification?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Are specified requirements met?</span>
+      <span>Does the alarm appear within 2.0 s under the written 500 lux bench test?</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Do users love the system?</span>
+      <span>Does the realized system meet real stakeholder needs in its intended operational environment?</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Is the argument valid?</span>
+      <span>Does every requirement ID appear in the verification matrix?</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Is the diagram pretty?</span>
+      <span>Does the JSON payload match the schema?</span>
     </label>
     
 
@@ -241,32 +299,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Validation asks…</legend>
+  <legend><span class="qnum">2.</span> A system passes 100% of its verification tests yet fails validation in field use. What is the exact logical parallel from Module 1?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Does the system meet real needs in context?</span>
+      <span>A valid but unsound argument (faithful to stated premises, but the premises missed reality)</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Are all truth tables complete?</span>
+      <span>A tautology</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Are all premises listed?</span>
+      <span>A sound deductive proof</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Is the boundary smallest?</span>
+      <span>A contradiction</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which activities are examples of VERIFICATION? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Running a timed bench test confirming alarm display within 2 s (R12)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Inspecting API schemas to confirm zero rider PII fields (R3)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Calculating worst-case thermal margin against the 60°C requirement</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Observing whether sleepy homeowners actually notice and act on alerts during a winter blackout</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Why should teams run early validation with low-cost mockups or ConOps walkthroughs during architecture rather than waiting until final build?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Fixing a misaligned need on paper costs a fraction of redesigning finished hardware and deployed software</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Early validation eliminates the need for final system verification</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Mockups are more accurate than final hardware</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Because regulators forbid late testing</span>
     </label>
     
 

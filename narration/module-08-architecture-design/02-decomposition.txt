@@ -1,8 +1,24 @@
-Objective Functional decomposition divides required behavior; physical decomposition assigns functions to elements. Good decomposition has clear interfaces and avoids unnecessary coupling.
+Objective
 
-Worked example The monitor function “measure and alert” decomposes into sensing, control, storage, and display functions.
+Complex systems exceed what any single person can hold in working memory. Decomposition breaks a system into smaller, understandable pieces—first by what it must do (functional decomposition) and then by what builds and hosts those functions (physical decomposition). Done well, decomposition lets teams work in parallel and localize faults; done poorly, it creates tangled dependencies that explode during integration.
 
-Your turn What makes a decomposition useful?
+Separating function from physical form
+
+Keep the two hierarchies distinct before mapping them together: Functional decomposition breaks top-level purpose into sub-functions without prematurely locking hardware or vendors. For the home energy monitor, “Measure and alert” decomposes into Sense current/voltage → Condition signal → Detect fault/threshold → Store history → Present alarm. Physical decomposition breaks the tangible system into assemblies or software services (Clamp sensor, MCU board, Li-ion pack, OLED module, Enclosure).
+
+The mapping is not always one-to-one: one microcontroller (physical) can execute Detect fault, Store history, and Drive display (three functions), while one safety function (Prevent over-discharge) may span two physical elements (software cutoff in the MCU + independent hardware fuse in the battery pack).
+
+The golden test: high cohesion, low coupling
+
+,  Quality ,  Good decomposition ,  Poor decomposition , , ---, ---, ---, ,  Cohesion (strength inside an element) ,  Every part inside a subsystem works toward one clear, well-bounded responsibility ,  A “misc manager” module mixes billing, sensor parsing, and UI rendering , ,  Coupling (dependencies between elements) ,  Elements communicate through narrow, explicit, versioned interfaces ,  Subsystems reach into each other’s internal state or share undocumented globals ,
+
+High cohesion + low coupling lets you upgrade a display or swap a routing algorithm without rewriting the rest of the system.
+
+When to stop decomposing
+
+Stop decomposing when an element is: (1) small enough for one team or supplier to own, (2) testable against clear allocated requirements, or (3) purchasable off-the-shelf (COTS). Over-decomposing turns a clean architecture into a maze of trivial interfaces.
+
+Your turn What makes one functional/physical decomposition genuinely better than another? Suppose a bike-share team puts dock telemetry parsing, rider credit-card billing, and van route optimization inside one tightly coupled monolith with shared database tables. Identify the cohesion/coupling flaw and propose a cleaner split.
 
 Complex example
 

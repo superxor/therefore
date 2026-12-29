@@ -1,8 +1,20 @@
-Objective Integration combines elements into progressively larger assemblies while checking interfaces and regressions.
+Objective
 
-Worked example Integrate sensor with controller, then display, then complete monitor; test each new interface before adding the next.
+System integration is the disciplined process of assembling verified individual elements into progressively larger assemblies until the complete system operates together. Its enemy is “big-bang integration”—plugging every subsystem together on the final week and praying it works. When ten untested interfaces connect at once, a single failure produces tangled symptoms that take weeks to localize.
 
-Your turn Why not integrate every element at once?
+Comparing integration strategies
+
+,  Strategy ,  Assembly order ,  Supporting test gear needed ,  Best suited for , , ---, ---, ---, ---, ,  Bottom-up ,  Lowest hardware/utility elements first, adding higher controllers upward ,  Test drivers (simulate higher callers) ,  Hardware-first systems where sensor/actuator fidelity is risky , ,  Top-down ,  Top control logic/UI first, plugging real subsystems underneath ,  Test stubs (simulate lower services returning canned data) ,  Software-heavy workflows needing early stakeholder feedback , ,  Incremental / Sandwich ,  Critical high-risk interfaces integrated early in thin vertical slices, adding subsystems one at a time ,  Light stubs + real hardware-in-the-loop (HIL) ,  Most real cyber-physical systems (monitor, bike-share, clinic triage) , ,  Big-bang (anti-pattern) ,  Everything wired at once ,  None upfront—massive debugging cost later ,  Almost never recommended ,
+
+Entry criteria, interface checks, and regression testing
+
+Before integrating Subsystem B onto working assembly A, check three rules: Entry readiness: Subsystem B has passed its own unit verification and matches the current baselined ICD (Module 8.3). Isolate the new boundary: Run dedicated interface tests (nominal payloads, boundary values, malformed packets, timeouts) on the newly joined A ↔ B link before adding Subsystem C. Run regression tests: Re-run previously passing tests on A after adding B. Adding a display driver can accidentally steal CPU interrupts or power rail headroom from a sensor link that worked fine yesterday!
+
+Worked example
+
+For the home energy monitor: Connect Voltage Sensor + Controller on a bench power supply; verify 100 ms sampling and stuck-sensor fault handling. Add Battery Pack + Cutoff Relay; verify threshold cutoff and confirm sensor accuracy did not drift under battery load (regression!). Add Display over UART; verify 2 s alarm latency, malformed-JSON resilience, and full-system regression across all modes.
+
+Your turn Why is big-bang integration riskier than staged incremental integration? What is the difference between a test stub and a test driver, and why must you still re-test once real subsystems replace them?
 
 Complex example
 

@@ -1,8 +1,24 @@
-Objective A useful AI interaction starts with a framed problem, not a request for an answer. Define stakeholders, context, constraints, success criteria, and unknowns.
+Objective
 
-Worked example “Build an AI app” is vague. “For homeowners, design a monitor that alerts within 2 seconds during outages, subject to safety and privacy constraints” gives AI something useful to evaluate.
+Generative AI can produce a plausible 2,000-word requirements spec, architecture, or code patch in ten seconds. That speed creates a subtle trap rooted in anchoring and automation bias (Module 2.4): once a polished AI draft lands on your screen, human reviewers tend to tweak its wording instead of questioning whether it solved the right problem. Framing before generating puts independent reasoning back in the driver’s seat.
 
-Your turn What would you need to know before generating a requirements document?
+Why vague prompts silently smuggle assumptions
+
+When you type “Design an AI home energy monitor” or “Write requirements for a clinic alert app,” the model does not pause to ask what you omitted—it fills every gap with average internet boilerplate. It may assume cloud-only Wi-Fi (breaking outage safety), skip privacy constraints (leaking patient PII), or invent vague “fast and reliable” statements that cannot be verified. Every omitted constraint becomes a hidden premise you did not choose.
+
+The five-part Problem Frame
+
+Before opening an AI tool—and before accepting any draft—write down five compact elements in your own words:
+
+,  Frame element ,  Question to answer first ,  Example (Home Energy Monitor) ,  Example (Bike-Share Dispatch) , , ---, ---, ---, ---, ,  1. Stakeholders & users ,  Who benefits, operates, maintains, or regulates? ,  Homeowners, electricians, safety body ,  Commuters, van drivers, city privacy officer , ,  2. Operational context ,  Where and under what stresses does it run? ,  Nighttime AC/Wi-Fi outage, 500 lux day, 0°C–40°C ,  Rush-hour congestion, cellular dead zones , ,  3. Hard constraints ,  What mandatory rules cannot be traded away? ,  Local alarm works without Wi-Fi; battery cutoff   5 km/h , ,  4. Success & falsification criteria ,  What measurable evidence proves pass or fail? ,  Alarm ≤ 2 s at ≥ 4.5:1 contrast; ≥ 99/100 cycles ,  ≥ 20% drop in empty tier-1 station minutes , ,  5. Explicit unknowns ,  What facts must still be checked rather than guessed? ,  Typical garage noise level; true battery aging curve ,  Downtown curb unloading restrictions ,
+
+Notice how this mirrors Modules 6–7 (ConOps + EARS requirements): you are giving the AI a bounded problem to help explore—not delegating the definition of value or safety.
+
+Worked contrast Unframed request: “Build a home energy monitor app.” → Output invents cloud dashboards, skips local outage alerts, and offers zero acceptance criteria. Framed request: “For homeowners during AC and router outages, propose two architecture alternatives for a monitor that emits a local alarm within 2 s below 10% charge under 500 lux, obeys UL clearance and zero-cloud-PII constraints, and lists the top three failure modes we must test.” Now you can inspect the output against explicit criteria—and reject anything that violates them.
+
+Your turn
+
+Complete the Problem Frame worksheet below before using AI. What five elements must you establish before asking an AI assistant to draft a requirements document for a clinic urgent-alert triage router?
 
 Complex example
 

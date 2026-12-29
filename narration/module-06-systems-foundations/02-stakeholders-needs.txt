@@ -1,8 +1,24 @@
-Objective Stakeholders include users, operators, owners, regulators, maintainers, and others affected by the system.
+Objective
 
-Worked example A homeowner may value simple alerts; an electrician may value diagnostics; a regulator may require safety records.
+Systems rarely fail because nobody had an opinion—they fail because teams listened only to the loudest buyer and forgot the operator, maintainer, or regulator. A stakeholder is any person, role, or organization that uses, funds, operates, maintains, regulates, or is affected by the system across its lifecycle.
 
-Your turn Why can stakeholder needs conflict?
+Four stakeholder categories to check
+
+To avoid blind spots, scan four distinct groups: Primary users & beneficiaries: People who directly derive value from the system (homeowners, commuters, clinicians). Operators & maintainers: People who install, monitor, calibrate, troubleshoot, and repair the system day to day (electricians, van drivers, on-call SREs). Sponsors & acquirers: Organizations funding development and owning lifecycle cost, schedule, and liability. Regulators, auditors & negative stakeholders: Safety bodies, privacy officers, neighbors, or adversaries who impose mandatory constraints or could misuse the system.
+
+A simple Stakeholder Value Map records each group’s core goal, what they consider unacceptable harm, and how they judge success.
+
+Resolving conflicting needs
+
+Stakeholder needs almost always collide: Home energy monitor: A homeowner wants a quiet, simple one-light alert; an electrician wants detailed diagnostic voltage logs; a safety regulator demands immutable fault records and high-contrast alarms. Clinic alert triage: Physicians want zero missed critical labs (pushing toward high sensitivity); bedside nurses want low alarm fatigue (pushing toward low false-positive rates).
+
+Good systems engineering does not pretend conflicts do not exist—it makes them explicit, separates mandatory constraints (safety, legal compliance) from negotiable preferences, and negotiates documented trade-offs (for example, a simple front screen for homeowners with a recessed diagnostic port for electricians).
+
+Bridging needs to requirements: Concept of Operations (ConOps)
+
+Before writing formal shall requirements in Module 7, teams capture a Concept of Operations (ConOps)—a concise, solution-neutral story of how stakeholders will actually use the system in nominal, peak, and off-nominal (failure/emergency) scenarios. A ConOps answers who does what, when, in what environment, and what outcome delivers value, exposing missing needs long before requirements freeze.
+
+Your turn Why do stakeholder needs inevitably conflict on real projects, and how should a systems engineer respond? Write a 2-sentence ConOps scenario (one nominal, one off-nominal) for a hospital medication-cabinet alert system naming at least two stakeholders.
 
 Complex example
 

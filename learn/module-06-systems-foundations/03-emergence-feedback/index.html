@@ -86,23 +86,63 @@
       
     </p>
     
-    <p class="lesson-summary">Explain why whole-system behavior is not just a sum of parts.</p>
+    <p class="lesson-summary">Analyze how interactions create emergent behavior, feedback loops, and delay-driven instability.</p>
     
     
-    <p class="reading">Read: Systems Engineering Body of Knowledge — https://sebokwiki.org/</p>
+    <p class="reading">Read: SEBoK: Systems Thinking &amp; Emergence — https://sebokwiki.org/wiki/Systems_Thinking</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Emergent properties arise from interactions. Feedback occurs when outputs influence inputs, creating reinforcement or correction.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Individually good sensors can still produce a poor overall result if their alarms conflict or arrive too late.</p>
-<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Negative feedback corrects the deviation</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-79-title visual-79-description"><title id="visual-79-title">Negative feedback corrects the deviation</title><desc id="visual-79-description">Negative feedback corrects the deviation</desc><defs><marker id="visual-79-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-79-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-79-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-79-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Low charge</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Reduce load / charge</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Higher charge</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="49" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Low-charge condition</tspan><tspan x="675" dy="16">decreases</tspan></text></svg></div><ul class="visual-notes"><li>The final state opposes the initial condition; it does not create more low charge.</li></ul><figcaption class="visual-caption" aria-live="polite">The response raises charge, so the low-charge condition decreases—the opposite of the initial deviation.</figcaption></figure>
+<p>Remember the <strong>fallacy of composition</strong> from Module 2.4: assuming that because every component works well in isolation, the whole system will work well together. Systems thinking confronts two phenomena that component-level engineering misses: <strong>emergence</strong> and <strong>feedback loops</strong>.</p>
+<h2 id="desired-versus-undesired-emergence">Desired versus undesired emergence</h2>
+<p>An <strong>emergent property</strong> belongs to the interacting whole rather than any single part:
+- <strong>Desired emergence:</strong> Safety, usability, city-wide bike availability, or accurate energy monitoring—none of these lives inside a lone resistor, database table, or API endpoint.
+- <strong>Undesired emergence:</strong> Alarm storms, traffic gridlock, software deadlocks, or cascading blackouts—where individually compliant parts interact to produce a system-level failure.</p>
+<p>For example, three individually accurate sensors on a home energy monitor can still produce an unusable system if their alarms fire at conflicting thresholds or arrive out of order, confusing the homeowner during an outage.</p>
+<h2 id="reinforcing-versus-balancing-feedback-loops">Reinforcing versus balancing feedback loops</h2>
+<p><strong>Feedback</strong> occurs when a system’s output circles back to influence its own future input:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Loop type</th>
+<th>Symbol</th>
+<th>Behavior</th>
+<th>Constructive example</th>
+<th>Dangerous failure example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Balancing (negative) feedback</strong></td>
+<td><code>B</code></td>
+<td>Resists change and pulls toward a target setpoint</td>
+<td>Thermostat turns heater off as room warms; low battery sheds non-essential load</td>
+<td>Too-aggressive dampening makes an alarm sluggish</td>
+</tr>
+<tr>
+<td><strong>Reinforcing (positive) feedback</strong></td>
+<td><code>R</code></td>
+<td>Amplifies change in the same direction (exponential growth or collapse)</td>
+<td>Better bike availability attracts more riders and funding</td>
+<td><strong>Retry storm:</strong> slow server causes clients to retry rapidly, adding load that slows the server further until total collapse</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-hidden-destabilizer-time-delays">The hidden destabilizer: time delays</h2>
+<p>Even a well-designed <strong>balancing</strong> loop turns unstable when there is a significant <strong>time delay</strong> between action and observation. If a bike-share dispatcher reacts to 30-minute-old station counts by sending two vans to an “empty” station that riders have already refilled, the vans arrive to find full docks—causing overshoot and oscillation across the network. Whenever you spot a feedback loop, immediately ask: <em>how long is the sensing-to-action delay, and what bounds the loop?</em></p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Negative feedback corrects the deviation</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-81-title visual-81-description"><title id="visual-81-title">Negative feedback corrects the deviation</title><desc id="visual-81-description">Negative feedback corrects the deviation</desc><defs><marker id="visual-81-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-81-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-81-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-81-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Low charge</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Reduce load / charge</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Higher charge</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="49" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Low-charge condition</tspan><tspan x="675" dy="16">decreases</tspan></text></svg></div><ul class="visual-notes"><li>The final state opposes the initial condition; it does not create more low charge.</li></ul><figcaption class="visual-caption" aria-live="polite">The response raises charge, so the low-charge condition decreases—the opposite of the initial deviation.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>How could a battery controller create negative feedback?</p>
-<details><summary>One answer</summary><p>Low charge reduces load or triggers charging; increased charge then reduces the low-charge condition.</p></details>
+<ol>
+<li>Explain how a battery controller uses <strong>balancing (negative) feedback</strong> to protect cells during an outage.</li>
+<li>Describe a <strong>reinforcing (positive) feedback</strong> failure that could happen in a clinic alert system or a CI/CD deployment pipeline, and name one circuit-breaker that stops it.</li>
+</ol>
+<details><summary>One answer</summary><ol>
+<li>Low battery charge triggers load shedding or backup charging; as charge recovers, the low-charge condition subsides and normal operation resumes—pulling state back toward a safe band.</li>
+<li>In a clinic alert system, noisy false alarms cause nurses to ignore or silence alerts; missed events prompt administrators to add <em>more</em> alerts, worsening alarm fatigue in a vicious cycle. Circuit-breaker: audit false-positive rates monthly and require retiring or tuning noisy rules before adding new ones.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Two individually accurate sensors can produce conflicting alarms if one is delayed. A battery controller also uses charge to reduce load and trigger charging. Analyse how these interactions can create poor whole-system behaviour and how feedback can correct or amplify it.</p>
@@ -138,32 +178,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> An emergent property arises from…</legend>
+  <legend><span class="qnum">1.</span> Why is system safety considered an emergent property?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>One isolated component only</span>
+      <span>It arises from interactions among components, interfaces, software, and humans—not from any single part in isolation</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Interactions within the whole</span>
+      <span>It is determined solely by the most expensive chip</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>A single truth table</span>
+      <span>It only appears after retirement</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>A premise</span>
+      <span>It cannot be analyzed or tested</span>
     </label>
     
 
@@ -178,32 +218,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Negative feedback tends to…</legend>
+  <legend><span class="qnum">2.</span> A slow server causes clients to retry rapidly, adding load that makes the server even slower until it collapses. What kind of feedback loop is this?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Amplify every change</span>
+      <span>Balancing (negative) feedback</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Counteract a change</span>
+      <span>Reinforcing (positive) feedback</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Eliminate all risk</span>
+      <span>Open-loop stability</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Prove a requirement</span>
+      <span>Valid deduction</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> How can a time delay destabilize a balancing (negative) feedback loop in bike-share rebalancing?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Dispatchers act on 30-minute-old empty-station counts and send vans to stations riders already refilled, causing overshoot and oscillation</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>Time delays always make systems smoother</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>Negative feedback loops never oscillate</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>Delays only affect analog circuits</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Which examples show balancing (negative) feedback? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="0"
+        >
+      <span>Low battery charge sheds non-essential load so voltage stabilizes</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="1"
+        >
+      <span>A thermostat shuts off heat once room temperature reaches setpoint</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="2"
+        >
+      <span>Noisy false alarms cause nurses to ignore alerts, prompting managers to add even more alarms</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="3"
+        >
+      <span>A rate limiter throttles incoming requests when queue latency crosses 200 ms</span>
     </label>
     
 

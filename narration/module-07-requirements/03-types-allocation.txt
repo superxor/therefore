@@ -1,8 +1,24 @@
-Objective Functional requirements specify behavior; performance requirements specify measurable quality; interface requirements define exchanges; constraints limit solutions.
+Objective
 
-Worked example “The controller shall sample voltage” is functional. “Sample every 100 ms ± 5 ms” adds performance. Allocation assigns it to the controller.
+Not all requirements play the same architectural role. Classifying requirements clarifies what kind of design decision they govern, while allocation assigns each system-level obligation (and numerical budget) down to specific subsystems so every team knows exactly what it owns and must verify.
 
-Your turn Why allocate requirements?
+Four primary requirement types
+
+,  Type ,  What it specifies ,  Example (Energy Monitor) ,  Example (Bike-Share Dispatch) , , ---, ---, ---, ---, ,  Functional ,  What behavior or transformation the system performs ,  “The controller shall sample battery voltage.” ,  “The optimizer shall assign rebalancing jobs to available vans.” , ,  Performance ,  How well (latency, accuracy, throughput, range) ,  “Sample every 100 ms ± 5 ms with ± 0.5% accuracy.” ,  “Compute updated route assignments within 15 s for 120 stations.” , ,  Interface ,  What crosses a boundary (format, units, protocol, timing) ,  “Send UTF-8 JSON {message, level} over UART at 115200 baud.” ,  “Expose REST endpoint returning UTC ISO-8601 timestamps.” , ,  Constraint ,  Non-negotiable limit on design freedom (cost, mass, law, standards) ,  “Enclosure mass ≤ 350 g; comply with UL safety clearance.” ,  “Store zero rider PII on van tablets (city privacy ordinance).” ,
+
+(Many teams also list Quality / “-ility” requirements—reliability, safety, maintainability, security—which cut across multiple subsystems and are explored in Module 8.5.)
+
+Budget allocation: splitting a system number across parts
+
+System-level performance requirements rarely belong to one component alone. Suppose the system requirement is: “Alarm appears on display within 2.0 s of battery crossing 10%.” Allocation partitions that 2,000 ms budget across the chain plus a reserve margin: Voltage sensor sampling & filter: 400 ms Controller fault logic & debounce: 600 ms Controller → Display serial transfer: 300 ms Display render & backlight wake: 400 ms Engineering margin (reserve): 300 ms (held by the systems engineer to absorb unexpected late growth!)
+
+Total = 1,700 ms allocated + 300 ms margin = 2,000 ms. The exact same budgeting logic applies to mass, power, memory, and cost.
+
+Derived requirements
+
+Once you make an architecture choice, that choice creates derived requirements that no stakeholder asked for directly. Choosing a rechargeable lithium battery (instead of wall power) immediately derives thermal cutoff, charging-circuit protection, and shipping-safety requirements. Every derived requirement must trace back to the architectural decision that created it so reviewers know why it exists.
+
+Your turn Why must system-level requirements be explicitly allocated to subsystems—and why hold back a margin? Classify each statement as Functional, Performance, Interface, or Constraint: (a) “Total unit bill-of-materials cost shall not exceed USD 45.” (b) “The triage router shall accept HL7 v2.5 lab messages over TLS 1.3.”
 
 Complex example
 

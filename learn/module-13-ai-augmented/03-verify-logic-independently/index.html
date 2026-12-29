@@ -86,7 +86,7 @@
       
     </p>
     
-    <p class="lesson-summary">Use counterexamples, proofs, and tests instead of trusting fluency.</p>
+    <p class="lesson-summary">Audit fluent AI proofs for subtle gaps and calibrate your confidence against actual accuracy.</p>
     
     
     <p class="reading">Read: SEBoK: Verification and Validation of AI-Enabled Systems — https://sebokwiki.org/wiki/Verification_and_Validation_of_Systems_in_Which_AI_is_a_Key_Element</p>
@@ -95,14 +95,34 @@
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>AI can generate a proof, plan, or argument that sounds rigorous but is not. Independent verification uses logical form, counterexamples, and appropriate evidence.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>A detailed proof with an unjustified step is not verified. Ask what each step assumes and whether a counterexample exists.</p>
-<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Verify the reasoning, not the tone</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 705 270" role="img" aria-labelledby="visual-103-title visual-103-description"><title id="visual-103-title">Verify the reasoning, not the tone</title><desc id="visual-103-description">Verify the reasoning, not the tone</desc><defs><marker id="visual-103-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-103-arrow)"></line><line x1="435.0" y1="49.0" x2="480.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-103-arrow)"></line><line x1="480.34" y1="74.18" x2="199.66" y2="148.82" class="visual-arrow" marker-end="url(#visual-103-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">AI claim</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Independent check</tspan></text><rect x="490" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="575" y="49" class="visual-node-label" text-anchor="middle"><tspan x="575" dy="0">Counterexample or proof</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Decision</tspan></text></svg></div><ul class="visual-notes"><li>Ask what each step assumes and whether a counterexample exists.</li></ul><figcaption class="visual-caption" aria-live="polite">Independently check the AI claim, then use a counterexample or proof to support the decision.</figcaption></figure>
+<p>AI systems are remarkably good at mimicking the <em>surface style</em> of rigorous reasoning—numbered steps, LaTeX equations, formal words like “clearly” and “therefore”—while smuggling an invalid leap right in the middle. <strong>Independent verification</strong> checks logical form, probes for counterexamples, and runs direct tests <em>before</em> trusting a result. Just as importantly, it trains <strong>epistemic calibration</strong>: keeping your confidence aligned with your actual reliability.</p>
+<h2 id="worked-teardown-spotting-a-fluent-but-broken-ai-proof">Worked teardown: spotting a fluent-but-broken AI proof</h2>
+<p>Suppose you ask an AI to verify a safety claim about a bike-share dispatch rule:</p>
+<blockquote>
+<p><strong>Claim:</strong> “If every active dock passes heartbeat checks, then no station has stale data. Our dashboard shows zero stations with stale data today; therefore every active dock passed heartbeat checks, and the network is fault-free.”</p>
+</blockquote>
+<p>Audit it line by line with Modules 1–4:
+1. <strong>Extract the logical form:</strong> Premise 1 is <code>P → Q</code> (<em>AllHeartbeatsOK → NoStaleData</em>). Premise 2 is <code>Q</code> (<em>NoStaleData</em>). Conclusion 1 is <code>P</code> (<em>AllHeartbeatsOK</em>).
+2. <strong>Check validity:</strong> <code>P → Q, Q ⊢ P</code> is <strong>affirming the consequent</strong> (Module 2.4 / 3.4)!
+3. <strong>Construct a counterexample:</strong> Suppose the staleness-detection job itself crashed at 07:00—so the dashboard shows “zero stale stations” (<code>Q = T</code>) even though 12 docks went silent (<code>P = F</code>)!
+4. <strong>Spot quantifier creep:</strong> The bonus conclusion “the network is fault-free” does not follow from heartbeats alone (a dock could send valid heartbeats while reporting stuck bike counts).</p>
+<p>Notice how quickly independent formalisation demolishes a paragraph that sounded completely sensible on first read.</p>
+<h2 id="three-habits-for-independent-verification">Three habits for independent verification</h2>
+<ul>
+<li><strong>Compute or test independently:</strong> For numbers (Bayes posteriors, expected value, latency sums, truth tables), recalculate by hand or with a short script rather than checking the AI’s arithmetic visually.</li>
+<li><strong>Hunt counterexamples deliberately:</strong> Test boundary values (<code>0</code>, empty sets, offline modes, negations) against every universal statement the AI makes.</li>
+<li><strong>Verify citations and API behavior against ground truth:</strong> Run the code, read the actual datasheet, or check the actual standard text.</li>
+</ul>
+<h2 id="what-epistemic-calibration-means">What epistemic calibration means</h2>
+<p><strong>Calibration</strong> measures whether your stated confidence matches your real accuracy over time:
+- <strong>Well-calibrated:</strong> When you say “high confidence,” you are right almost every time; when unsure, you mark “low confidence” and go check.
+- <strong>Overconfident (dangerous with AI!):</strong> Marking “high confidence” on fluent answers that turn out wrong—a classic signature of automation bias.
+- <strong>Underconfident:</strong> Distrusting answers you actually proved rigorously.</p>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Verify the reasoning, not the tone</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 705 270" role="img" aria-labelledby="visual-107-title visual-107-description"><title id="visual-107-title">Verify the reasoning, not the tone</title><desc id="visual-107-description">Verify the reasoning, not the tone</desc><defs><marker id="visual-107-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-107-arrow)"></line><line x1="435.0" y1="49.0" x2="480.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-107-arrow)"></line><line x1="480.34" y1="74.18" x2="199.66" y2="148.82" class="visual-arrow" marker-end="url(#visual-107-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">AI claim</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Independent check</tspan></text><rect x="490" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="575" y="49" class="visual-node-label" text-anchor="middle"><tspan x="575" dy="0">Counterexample or proof</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Decision</tspan></text></svg></div><ul class="visual-notes"><li>Ask what each step assumes and whether a counterexample exists.</li></ul><figcaption class="visual-caption" aria-live="polite">Independently check the AI claim, then use a counterexample or proof to support the decision.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>In the calibration lab, answer first and choose your confidence. Then examine whether your confidence matched the result.</p>
-<details><summary>Calibration goal</summary><p>Good calibration means confidence reflects actual reliability, not how fluent an answer feels.</p></details>
+<p>Complete the <strong>Calibration lab</strong> below: answer each statement independently <em>first</em>, choose your honest confidence level, and inspect where your confidence matched or outran reality.</p>
+<details><summary>Calibration goal</summary><p>Good calibration means your confidence reflects verified evidence—proofs, counterexamples, or primary data—rather than how polished or detailed an explanation feels.</p></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>An AI generates: “All tested modes passed; therefore every mode will always pass.” It also generates a proof that an even integer has an even square, but one step is unjustified. Verify both outputs independently.</p>
@@ -124,7 +144,7 @@
   
   <section class="ai-lab" id="calibration-lab">
   <h2>Calibration lab</h2>
-  <p>Answer each statement, then choose your confidence. The feedback shows both correctness and calibration.</p>
+  <p>Answer each statement independently, then choose your confidence. The feedback shows both correctness and calibration.</p>
   
   <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/03-verify-logic-independently/calibration">
     
@@ -215,6 +235,93 @@
       
     </fieldset>
     
+    
+    <fieldset class="claim-card">
+      <legend>4. From ‘If P then Q’ and ‘Q is true,’ we can validly deduce P.</legend>
+      <div class="calibration-controls">
+        <label>
+          Answer
+          <select name="answer_cal4">
+            <option value="">Choose…</option>
+            <option value="true" >True</option>
+            <option value="false" >False</option>
+          </select>
+        </label>
+        <label>
+          Confidence
+          <select name="confidence_cal4">
+            <option value="">Choose…</option>
+            
+            <option value="low" >Low</option>
+            
+            <option value="medium" >Medium</option>
+            
+            <option value="high" >High</option>
+            
+          </select>
+        </label>
+      </div>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>5. ¬∀x (P(x) → Q(x)) is logically equivalent to ∃x (P(x) ∧ ¬Q(x)).</legend>
+      <div class="calibration-controls">
+        <label>
+          Answer
+          <select name="answer_cal5">
+            <option value="">Choose…</option>
+            <option value="true" >True</option>
+            <option value="false" >False</option>
+          </select>
+        </label>
+        <label>
+          Confidence
+          <select name="confidence_cal5">
+            <option value="">Choose…</option>
+            
+            <option value="low" >Low</option>
+            
+            <option value="medium" >Medium</option>
+            
+            <option value="high" >High</option>
+            
+          </select>
+        </label>
+      </div>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>6. Passing all staging verification tests proves a system will pass operational validation.</legend>
+      <div class="calibration-controls">
+        <label>
+          Answer
+          <select name="answer_cal6">
+            <option value="">Choose…</option>
+            <option value="true" >True</option>
+            <option value="false" >False</option>
+          </select>
+        </label>
+        <label>
+          Confidence
+          <select name="confidence_cal6">
+            <option value="">Choose…</option>
+            
+            <option value="low" >Low</option>
+            
+            <option value="medium" >Medium</option>
+            
+            <option value="high" >High</option>
+            
+          </select>
+        </label>
+      </div>
+      
+    </fieldset>
+    
     <button class="btn btn-primary" type="submit">Check answers &amp; calibration</button>
   </form>
 </section>
@@ -235,32 +342,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> What can disprove a universal claim?</legend>
+  <legend><span class="qnum">1.</span> An AI writes: ‘If all docks pass heartbeats, no station shows stale data. Zero stations show stale data today; therefore all docks passed heartbeats.’ What makes this reasoning invalid?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>A confident explanation</span>
+      <span>It affirms the consequent (P → Q, Q ⊢ P); e.g., the staleness detector itself could have crashed</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>One appropriate counterexample</span>
+      <span>It uses too few words</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>A longer proof</span>
+      <span>Heartbeats cannot be logged</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>More fluent examples</span>
+      <span>It is actually deductively valid</span>
     </label>
     
 
@@ -275,32 +382,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> A detailed AI-generated proof is verified when…</legend>
+  <legend><span class="qnum">2.</span> What does it mean to be well-calibrated in epistemic judgment?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>It is long</span>
+      <span>Always selecting ‘high confidence’ so you look decisive</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Its steps are checked and justified</span>
+      <span>Your stated confidence aligns with your actual verified accuracy—high only when backed by proof/evidence, low when uncertain</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>It uses technical words</span>
+      <span>Never expressing confidence in a proved theorem</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>It agrees with you</span>
+      <span>Matching your confidence to how fluent an AI explanation sounds</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which practices constitute genuine independent verification of an AI-generated calculation or proof? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Recomputing Bayes, expected-value, or schedule math independently by hand or script</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Testing universal claims against boundary and off-nominal counterexamples</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Checking every proof transition for unstated premises or illicit converses</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Re-reading the AI’s prose faster to see if it still sounds smooth</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Repeatedly marking ‘high confidence’ on fluent AI answers that turn out false is a classic symptom of:</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Overconfidence driven by automation bias</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Strict dominance</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Well-calibrated skepticism</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Modus tollens</span>
     </label>
     
 

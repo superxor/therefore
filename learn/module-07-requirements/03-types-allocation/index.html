@@ -86,23 +86,75 @@
       
     </p>
     
-    <p class="lesson-summary">Classify requirements and assign them to system elements.</p>
+    <p class="lesson-summary">Classify requirements, allocate quantitative budgets across subsystems, and track derived requirements.</p>
     
     
-    <p class="reading">Read: Systems Engineering Body of Knowledge — https://sebokwiki.org/</p>
+    <p class="reading">Read: SEBoK: System Requirements &amp; Allocation — https://sebokwiki.org/wiki/System_Requirements</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Functional requirements specify behavior; performance requirements specify measurable quality; interface requirements define exchanges; constraints limit solutions.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>“The controller shall sample voltage” is functional. “Sample every 100 ms ± 5 ms” adds performance. Allocation assigns it to the controller.</p>
-<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Requirement type and allocation</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 705 270" role="img" aria-labelledby="visual-83-title visual-83-description"><title id="visual-83-title">Requirement type and allocation</title><desc id="visual-83-description">Requirement type and allocation</desc><defs><marker id="visual-83-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-83-arrow)"></line><line x1="480.0" y1="49.0" x2="435.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-83-arrow)"></line><line x1="480.34" y1="74.18" x2="199.66" y2="148.82" class="visual-arrow" marker-end="url(#visual-83-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Sample voltage</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Controller</tspan></text><rect x="490" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="575" y="49" class="visual-node-label" text-anchor="middle"><tspan x="575" dy="0">100 ms ± 5 ms</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Performance</tspan></text></svg></div><ul class="visual-notes"><li>Allocation makes responsibility and verification traceable.</li></ul><figcaption class="visual-caption" aria-live="polite">The functional behavior and measurable timing requirement can be allocated to the same element.</figcaption></figure>
+<p>Not all requirements play the same architectural role. Classifying requirements clarifies <em>what</em> kind of design decision they govern, while <strong>allocation</strong> assigns each system-level obligation (and numerical budget) down to specific subsystems so every team knows exactly what it owns and must verify.</p>
+<h2 id="four-primary-requirement-types">Four primary requirement types</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it specifies</th>
+<th>Example (Energy Monitor)</th>
+<th>Example (Bike-Share Dispatch)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Functional</strong></td>
+<td><em>What</em> behavior or transformation the system performs</td>
+<td>“The controller shall sample battery voltage.”</td>
+<td>“The optimizer shall assign rebalancing jobs to available vans.”</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td><em>How well</em> (latency, accuracy, throughput, range)</td>
+<td>“Sample every 100 ms ± 5 ms with ± 0.5% accuracy.”</td>
+<td>“Compute updated route assignments within 15 s for 120 stations.”</td>
+</tr>
+<tr>
+<td><strong>Interface</strong></td>
+<td><em>What crosses a boundary</em> (format, units, protocol, timing)</td>
+<td>“Send UTF-8 JSON <code>{message, level}</code> over UART at 115200 baud.”</td>
+<td>“Expose REST endpoint returning UTC ISO-8601 timestamps.”</td>
+</tr>
+<tr>
+<td><strong>Constraint</strong></td>
+<td><em>Non-negotiable limit</em> on design freedom (cost, mass, law, standards)</td>
+<td>“Enclosure mass ≤ 350 g; comply with UL safety clearance.”</td>
+<td>“Store zero rider PII on van tablets (city privacy ordinance).”</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Many teams also list <strong>Quality / “-ility” requirements</strong>—reliability, safety, maintainability, security—which cut across multiple subsystems and are explored in Module 8.5.)</p>
+<h2 id="budget-allocation-splitting-a-system-number-across-parts">Budget allocation: splitting a system number across parts</h2>
+<p>System-level performance requirements rarely belong to one component alone. Suppose the system requirement is: <strong>“Alarm appears on display within 2.0 s of battery crossing 10%.”</strong> Allocation partitions that 2,000 ms budget across the chain <strong>plus a reserve margin</strong>:
+- Voltage sensor sampling &amp; filter: <strong>400 ms</strong>
+- Controller fault logic &amp; debounce: <strong>600 ms</strong>
+- Controller → Display serial transfer: <strong>300 ms</strong>
+- Display render &amp; backlight wake: <strong>400 ms</strong>
+- <strong>Engineering margin (reserve):</strong> <strong>300 ms</strong> (held by the systems engineer to absorb unexpected late growth!)</p>
+<p>Total = 1,700 ms allocated + 300 ms margin = 2,000 ms. The exact same budgeting logic applies to mass, power, memory, and cost.</p>
+<h2 id="derived-requirements">Derived requirements</h2>
+<p>Once you make an architecture choice, that choice creates <strong>derived requirements</strong> that no stakeholder asked for directly. Choosing a rechargeable lithium battery (instead of wall power) immediately derives thermal cutoff, charging-circuit protection, and shipping-safety requirements. Every derived requirement must trace back to the architectural decision that created it so reviewers know why it exists.</p>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Requirement type and allocation</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 705 270" role="img" aria-labelledby="visual-85-title visual-85-description"><title id="visual-85-title">Requirement type and allocation</title><desc id="visual-85-description">Requirement type and allocation</desc><defs><marker id="visual-85-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-85-arrow)"></line><line x1="480.0" y1="49.0" x2="435.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-85-arrow)"></line><line x1="480.34" y1="74.18" x2="199.66" y2="148.82" class="visual-arrow" marker-end="url(#visual-85-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Sample voltage</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Controller</tspan></text><rect x="490" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="575" y="49" class="visual-node-label" text-anchor="middle"><tspan x="575" dy="0">100 ms ± 5 ms</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Performance</tspan></text></svg></div><ul class="visual-notes"><li>Allocation makes responsibility and verification traceable.</li></ul><figcaption class="visual-caption" aria-live="polite">The functional behavior and measurable timing requirement can be allocated to the same element.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why allocate requirements?</p>
-<details><summary>Solution</summary><p>Allocation makes responsibility clear and lets lower-level designs and tests inherit the requirement.</p></details>
+<ol>
+<li>Why must system-level requirements be explicitly allocated to subsystems—and why hold back a margin?</li>
+<li>Classify each statement as Functional, Performance, Interface, or Constraint: (a) “Total unit bill-of-materials cost shall not exceed USD 45.” (b) “The triage router shall accept HL7 v2.5 lab messages over TLS 1.3.”</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Allocation assigns unambiguous ownership for design and verification to each subsystem team. Holding back a reserve margin absorbs real-world surprises without breaking the top-level requirement or forcing expensive late redesigns.</li>
+<li>(a) <strong>Constraint</strong> (cost limit on design space). (b) <strong>Interface</strong> requirement (external protocol and message standard crossing the boundary).</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Classify and allocate these requirements: “sample voltage,” “sample every 100 ms ± 5 ms,” “controller sends readings to the display using UTF-8 encoding,” and “no new wiring may be installed.” Identify the verification evidence for each.</p>
@@ -138,32 +190,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> ‘Sample every 100 ms ± 5 ms’ is primarily…</legend>
+  <legend><span class="qnum">1.</span> ‘Total unit bill-of-materials cost shall not exceed USD 45’ is an example of which requirement type?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>A performance requirement</span>
+      <span>Functional requirement</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>A stakeholder opinion</span>
+      <span>Constraint</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>A proof</span>
+      <span>Interface protocol</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>A fallacy</span>
+      <span>Behavioral state transition</span>
     </label>
     
 
@@ -178,32 +230,92 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Requirement allocation assigns…</legend>
+  <legend><span class="qnum">2.</span> A 2,000 ms alarm latency budget allocates 400 ms to Sensor, 600 ms to Controller, 300 ms to Serial Link, and 400 ms to Display. How many milliseconds remain as engineering reserve margin?</legend>
+
+  
+    <label class="quiz-opt">
+      <span class="quiz-num-label">Your answer:</span>
+      <input class="quiz-num" type="number" step="any" name="q_q2"
+        value="">
+    </label>
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> What is a ‘derived requirement’?</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="radio" name="q_q3" value="0"
         >
-      <span>A requirement to a system element</span>
+      <span>A requirement copied from a competitor</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="radio" name="q_q3" value="1"
         >
-      <span>A conclusion to a premise</span>
+      <span>A lower-level requirement created by an architectural choice (such as thermal cutoff derived from choosing a Li-ion battery)</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="radio" name="q_q3" value="2"
         >
-      <span>A risk to a test</span>
+      <span>An optional nice-to-have feature</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="radio" name="q_q3" value="3"
         >
-      <span>A boundary to a proof</span>
+      <span>A requirement that needs no verification</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Why do systems engineers explicitly allocate requirements and hold back a performance margin? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="0"
+        >
+      <span>To assign unambiguous design and verification ownership to each subsystem</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="1"
+        >
+      <span>To absorb unexpected late growth without breaking top-level system requirements</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="2"
+        >
+      <span>To ensure subsystem teams can verify their piece independently before integration</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q4" value="3"
+        >
+      <span>To eliminate the need for interface definitions</span>
     </label>
     
 

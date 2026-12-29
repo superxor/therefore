@@ -1,8 +1,12 @@
-Objective A state machine shows states, events, and transitions. A sequence diagram shows how elements exchange messages over time.
+Objective
 
-Worked example Battery states: Normal → Low → Critical → Shutdown. Each arrow needs a triggering event and, where needed, a guard: for example, low charge triggers the Low state and an alarm message to the display. Shutdown is a terminal state unless further events are explicitly defined.
+Static structure diagrams cannot tell you whether a system deadlocks when two events arrive out of order or ignores a low-battery interrupt during firmware update. Two behavioral models expose dynamic bugs early: state machines (how one entity moves between modes) and sequence diagrams (how multiple entities exchange messages over time).
 
-Your turn Why model invalid transitions?
+State machines: states, events, guards, and actions
+
+Every transition arrow in a state machine follows the syntax event [guard] / action: State: A stable mode with distinct behavior (e.g., Normal, Low, Critical, Shutdown). Event: An incoming trigger (charge_reading, charger_connected, timeout). Guard [...]: A boolean condition (Module 3!) that must be true for the transition to fire ([charge   Controller --(alarm_JSON)--> Display --(ack)--> Controller Always draw the alt / timeout path alongside the happy path: what does Controller do if Display fails to return ack within 300 ms? (Retry once, then fire the local hardware buzzer!)
+
+Your turn Why is it essential to model invalid or unexpected transitions (like manual_reset during Critical) before writing code? In a bike-share dock state machine (Available, LockedInUse, NeedsRepair, Offline), name one missing guard condition that prevents a safety or billing bug.
 
 Complex example
 

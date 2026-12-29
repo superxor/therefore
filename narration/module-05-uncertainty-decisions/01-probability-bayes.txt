@@ -1,8 +1,26 @@
-Objective P(A, B) is the probability of A given B. Bayes' rule is P(A, B) = P(B, A) × P(A) / P(B), provided P(B) > 0. Here P(A) is the prior and P(B, A) is the likelihood of the evidence under A.
+Objective
 
-Worked example If a rare fault has prior probability 1%, and a test detects it 99% of the time but also flags 5% of healthy cases, most positive flags can still be false alarms. Per 100,000 devices, there are about 990 true positives and 4,950 false positives, so only about 16.7% of positive flags are true faults.
+Deductive logic handles certainties (T or F), but real engineering and operational decisions happen under uncertainty. Probability quantifies belief or long-run frequency on a scale from  0  (impossible) to  1  (certain), and Bayes’ rule tells us how to revise a probability when new evidence arrives.
 
-Your turn Why do base rates matter?
+Foundations before the formula
+
+Keep three everyday rules straight before updating beliefs: Complements:  P( eg A) = 1 - P(A) . Conditional probability:  P(A, B)  is the probability of  A  given that  B  has occurred. Crucially,  P(A, B) is not equal to P(B, A) ! Confusing them is the base-rate (prosecutor’s) fallacy—the probability of a positive alarm given a real fault ( [equation] ) is not the probability of a real fault given a positive alarm. Total probability: An alarm  B  can happen either because  A  is true (true positive) or because  A  is false (false positive):  P(B) = P(B, A)P(A) + P(B,  eg A)P( eg A) .
+
+Combining these yields Bayes’ rule: P(A, B) = P(B, A) × P(A) / P(B), provided P(B) > 0. Here P(A) is the prior (base rate), P(B, A) is the likelihood (sensitivity), and P(A, B) is the posterior probability after seeing evidence  B .
+
+Natural-frequency method (worked example)
+
+Instead of plugging decimals blindly, convert probabilities into counts out of 100,000 cases:
+
+Suppose a rare battery fault has prior probability 1%. A diagnostic test catches 99% of real faults (true-positive rate) but also falsely flags 5% of healthy devices (false-positive rate). Out of 100,000 devices: Faulty devices:  [equation] . The test flags  [equation]  (true positives). Healthy devices:  [equation] . The test falsely flags  [equation]  (false positives). Total positive flags:  990 + 4 , 950 = 5 , 940 . Posterior probability:  [equation] .
+
+Even with a 99%-sensitive test, over five out of six alarms are false positives because healthy devices outnumber faulty ones 99 to 1!
+
+Sequential updating (second independent check)
+
+How do engineers handle low posterior probability? Run a second, independent check—using the previous posterior ( [equation] ) as the new prior! If a second independent diagnostic with the same 99% sensitivity and 5% false-positive rate also flags the device, the posterior jumps from  [equation]  to roughly  [equation] . (Independence matters: merely repeating the exact same stuck sensor twice adds almost no new information.)
+
+Your turn Why do base rates matter so much when screening for rare faults or rare diseases? A clinic sepsis screen has 90% sensitivity and 10% false-positive rate on a ward where 5% of patients actually have sepsis. Out of 1,000 patients, how many true positives and false positives occur?
 
 Complex example
 

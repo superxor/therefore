@@ -1,8 +1,26 @@
-Objective A truth table lists every possible assignment of truth values to the component propositions.
+Objective
 
-Worked example For P ∧ Q, the rows TT, TF, FT, FF produce T, F, F, F.
+A truth table is a complete mechanical check of a propositional formula: it lists every possible combination of truth values for its atomic propositions and computes the formula’s truth value in each row. Because nothing is left to intuition, truth tables expose hidden edge cases in specifications, hardware gates, and conditional rules.
 
-Your turn How many rows are needed for three independent propositions?
+How many rows? The  2 to the power of n  rule
+
+Each independent atomic proposition has 2 possible values (T or F). With  n  independent propositions, there are  2 to the power of n  rows: 1 proposition (P):  2 to the power of 1 = 2  rows. 2 propositions (P, Q):  2 to the power of 2 = 4  rows (TT, TF, FT, FF). 3 propositions (P, Q, R):  2 to the power of 3 = 8  rows (TTT down to FFF). 4 propositions:  2 to the power of 4 = 16  rows.
+
+A reliable binary-style pattern prevents missed rows: alternate the rightmost column every 1 row (T, F, T, F…), the next column every 2 rows (T, T, F, F…), the next every 4 rows (T, T, T, T, F, F, F, F), and so on.
+
+Step-by-step worked example
+
+Let’s evaluate ¬(P ∧ Q) → (¬P ∨ Q) by building intermediate sub-formula columns from innermost parentheses outward to the main connective (→):
+
+,  P ,  Q ,  P ∧ Q ,  ¬(P ∧ Q) ,  ¬P ,  ¬P ∨ Q ,  ¬(P ∧ Q) → (¬P ∨ Q) , , ---, ---, ---, ---, ---, ---, ---, ,  T ,  T ,  T ,  F ,  F ,  T ,  T , ,  T ,  F ,  F ,  T ,  F ,  F ,  F , ,  F ,  T ,  F ,  T ,  T ,  T ,  T , ,  F ,  F ,  F ,  T ,  T ,  T ,  T ,
+
+Reading the final column tells us everything about this specification: the formula is not always true—it fails on the exact single case P = T, Q = F. Notice how evaluating P ∧ Q first (rows T, F, F, F) and ¬P separately eliminates mental arithmetic slips.
+
+Shortcut falsification for large formulas
+
+When a system specification has 5 or 6 boolean flags ( 2 to the power of 6 = 64  rows), writing the entire table by hand is tedious. To test whether a conditional A → B can fail, work backwards: try to assign T and F so the antecedent A is true while the consequent B is false. If you find one consistent assignment, you have a counterexample immediately; if every attempt hits a contradiction (P = T and P = F at once), the formula can never be false.
+
+Your turn How many rows are needed for a complete truth table with three independent propositions (P, Q, R)? Without drawing all 4 rows, find the exact assignment of (P, Q) that makes (P ∨ Q) → (P ∧ Q) false (there are two!).
 
 Complex example
 

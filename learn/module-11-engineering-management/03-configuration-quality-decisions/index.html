@@ -40,7 +40,7 @@
       }
     });
   </script>
-  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-11-engineering-management/03-configuration-quality-decisions", "moduleId": "module-11-engineering-management", "slug": "03-configuration-quality-decisions", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-13-ai-augmented", "slug": "01-frame-before-generating"}};</script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-11-engineering-management/03-configuration-quality-decisions", "moduleId": "module-11-engineering-management", "slug": "03-configuration-quality-decisions", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-12-capstone", "slug": "01-problem-requirements-architecture"}};</script>
   <script defer src="../../../static/data.js"></script>
   <script defer src="../../../static/static-app.js"></script>
 </head>
@@ -86,23 +86,43 @@
       <a class="badge badge-quiz" href="#worksheet">worksheet</a>
     </p>
     
-    <p class="lesson-summary">Control baselines and preserve technical rationale.</p>
+    <p class="lesson-summary">Control baselines, separate QA from QC, safeguard data integrity, and preserve auditable rationale.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 6.5–6.6: Configuration &amp; Technical Data Management) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Configuration management controls identifiable baselines and changes. Data and quality management preserve trustworthy artifacts. Decision records explain why alternatives were chosen.</p>
+<p>When a deployed system fails in the field—or when a regulator audits your design two years later—three questions decide whether you can diagnose and defend your work: <em>Which exact version of requirements, hardware, and code shipped? Are the test logs trustworthy? Why did we choose this design over alternatives?</em> Four linked management practices answer those questions: <strong>configuration management</strong>, <strong>data management</strong>, <strong>quality assurance/control</strong>, and <strong>decision records</strong>.</p>
+<h2 id="configuration-management-cm-four-pillars">Configuration Management (CM): four pillars</h2>
+<p>A <strong>baseline</strong> is an approved, uniquely versioned snapshot of artifacts (e.g., <code>Requirements v1.2</code>, <code>PCB Rev B</code>, <code>Firmware v2.0.4</code>) that serves as the formal starting point for further change. CM rests on four pillars:
+1. <strong>Identification:</strong> Unique IDs and semantic versions on every requirement, schematic, model, firmware build, and test procedure.
+2. <strong>Change control:</strong> No silent edits to a baselined artifact—changes pass impact analysis, approval, and version increment.
+3. <strong>Status accounting:</strong> Knowing at any moment which baseline is deployed on which serial number or environment.
+4. <strong>Configuration audits:</strong> Verifying that the physical/built artifact actually matches its drawings and test records (<strong>PCA/FCA</strong>).</p>
+<h2 id="quality-assurance-qa-versus-quality-control-qc">Quality Assurance (QA) versus Quality Control (QC)</h2>
+<ul>
+<li><strong>Quality Control (QC)</strong> inspects and tests the <strong>product</strong> to catch defects (running unit tests, checking soldered boards, verifying R1–R12).</li>
+<li><strong>Quality Assurance (QA)</strong> audits and improves the <strong>process</strong> to prevent defects from being created in the first place (peer code reviews, calibrated test equipment, mandatory interface checklists).</li>
+</ul>
+<p>Both matter: QC catches bugs before shipping; QA stops the same class of bug from recurring next release.</p>
+<h2 id="data-integrity-and-decision-records">Data integrity and decision records</h2>
+<p><strong>Technical data management</strong> protects provenance, access control, backup, and retention of requirements, test logs, and calibration records so evidence cannot be silently overwritten or lost. <strong>Decision records</strong> (like the ADRs from Module 8.1) preserve the context, options compared, <strong>rejected alternatives</strong>, evidence, residual risks, and accountable approver.</p>
 <h2 id="worked-example">Worked example</h2>
-<p>Baseline requirements R1–R12 at review; record the approved changes and rationale for choosing the controller architecture.</p>
+<p>At PDR for the home energy monitor, the team freezes baseline <code>B1</code> (<code>R1–R12 v1.0</code>, <code>ICD-1 v1.0</code>, <code>Controller Arch v1.0</code>), archives raw bench-test CSVs with SHA-256 hashes, and records <code>DR-04</code>: choosing wired RS-485 over Wi-Fi-only for outage safety, explicitly documenting why Wi-Fi-only was rejected so next year’s cost-cutting sprint does not unknowingly reintroduce the blackout bug.</p>
 <figure class="visual-figure visual-timeline" data-visual data-visual-kind="timeline"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Control the baseline and the rationale</h3></div><ol class="visual-timeline" aria-label="Control the baseline and the rationale"><li><span class="visual-step-number">1</span><span>Baseline R1–R12</span></li><li><span class="visual-step-number">2</span><span>Proposed change + impact</span></li><li><span class="visual-step-number">3</span><span>Decision record + approval</span></li><li><span class="visual-step-number">4</span><span>Approved baseline</span></li><li><span class="visual-step-number">5</span><span>Verification evidence</span></li></ol><ul class="visual-notes"><li>Record rejected alternatives and the evidence that would reopen the decision.</li></ul><figcaption class="visual-caption" aria-live="polite">Configuration control identifies artifacts and changes; decision records explain why choices were made.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why record a rejected alternative?</p>
-<details><summary>Solution</summary><p>It preserves rationale and prevents the same trade-off from being repeated without new evidence.</p></details>
+<ol>
+<li>Why should an engineering decision record explicitly document <strong>rejected alternatives</strong> rather than only the chosen design?</li>
+<li>Give one concrete example of <strong>Quality Assurance (QA)</strong> versus <strong>Quality Control (QC)</strong> on a software CI/CD release pipeline.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Documenting rejected alternatives and the evidence against them preserves institutional memory, preventing future teams from wasting effort re-evaluating dead ends or reintroducing rejected safety flaws unless genuinely new evidence appears.</li>
+<li><strong>QC (product check):</strong> Automated test suite rejecting a release build whose p95 latency exceeds 200 ms. <strong>QA (process check):</strong> Enforcing mandatory peer review, pinned reproducible build dependencies, and pre-release interface checklists so defective builds are less likely to be written in the first place.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Requirements R1–R12 are baselined. A proposed threshold change affects D4 and T9, and a wireless architecture was previously rejected. Describe the configuration, quality, and decision-record actions.</p>
@@ -127,7 +147,7 @@
 
   
   <section class="quiz" id="quiz">
-    <h2>Configuration, data, quality, and decision records check</h2>
+    <h2>Configuration, quality, data, and decision records check</h2>
     
     
 
@@ -138,32 +158,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Configuration management controls…</legend>
+  <legend><span class="qnum">1.</span> How does Quality Assurance (QA) differ from Quality Control (QC)?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Baselines and changes</span>
+      <span>QA audits and improves engineering processes to prevent defects; QC inspects and tests the product to detect defects</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Only truth tables</span>
+      <span>QC is for hardware and QA is only for marketing</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Only fallacies</span>
+      <span>QA replaces testing completely</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Only premises</span>
+      <span>They are identical terms</span>
     </label>
     
 
@@ -178,32 +198,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> A decision record preserves…</legend>
+  <legend><span class="qnum">2.</span> Why should an engineering decision record explicitly document REJECTED alternatives?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="0"
         >
-      <span>Rationale and alternatives</span>
+      <span>To make the document longer</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="1"
         >
-      <span>Only final appearance</span>
+      <span>To preserve rationale so future teams do not reintroduce rejected safety flaws or repeat settled debates without new evidence</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="2"
         >
-      <span>Only test scores</span>
+      <span>To blame teammates</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q2" value="3"
         >
-      <span>Only stakeholder names</span>
+      <span>Because baselines cannot contain rejected ideas</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which four pillars define Configuration Management (CM)? (Select all that apply.)</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="0"
+        >
+      <span>Configuration identification (unique IDs &amp; versions)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="1"
+        >
+      <span>Baseline &amp; change control (impact analysis + approval)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="2"
+        >
+      <span>Status accounting (knowing which baseline is deployed where)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="checkbox" name="q_q3" value="3"
+        >
+      <span>Configuration audits (verifying built artifacts match drawings and test records)</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Archiving raw bench-test CSV logs with immutable timestamps and SHA-256 hashes primarily supports:</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Technical data integrity and provenance</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Informal fallacies</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Big-bang integration</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Solution bias</span>
     </label>
     
 

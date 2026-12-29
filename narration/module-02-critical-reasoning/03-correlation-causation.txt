@@ -1,16 +1,22 @@
 Objective
 
-Two variables can correlate because one causes the other, because a third variable affects both, or by chance. Correlation is evidence to investigate, not proof of causation.
+When two variables move together (correlation), humans instinctively jump to “the first causes the second.” Yet association alone is compatible with at least four distinct causal structures. Correlation is a valuable lead to investigate, never standalone proof of causation.
+
+Four ways  A  and  B  can correlate
+
+,  Structure ,  Pattern ,  Example ,  Why naive intervention fails , , ---, ---, ---, ---, ,  Direct cause ,   A to B  ,  Higher CPU clock speed increases power draw ,  Changing  A  genuinely changes  B  , ,  Reverse causation ,   B to A  ,  Bike stations with more maintenance vans have more broken bikes—because broken bikes attract vans ,  Removing vans does not fix broken bikes , ,  Common cause (confounder) ,   C to A  and  C to B  ,  Screen brightness correlates with battery drain partly because older display models are both brighter-set and less efficient ,  Adjusting  A  alone misses  C ’s effect , ,  Coincidence / selection (collider) ,  Noise or filtering ,  Checking 50 metrics after a release yields one spurious correlation by chance ,  Pattern disappears out-of-sample ,
+
+Notice a subtle fifth trap called collider (selection) bias: if you only inspect incidents that triggered an escalation, two independent causes (say, network lag and bad user input) can appear negatively correlated inside the escalated set simply because having one made escalation likely without needing the other.
 
 Worked example
 
-Higher screen brightness may correlate with battery drain, but display model could influence both: some displays are brighter and less power-efficient. A confounder can create or distort an association without the proposed causal relationship.
+Suppose field logs show that home energy monitors with higher average screen brightness suffer faster battery drain. Before blaming brightness alone, ask what confounder could drive both: display hardware revision  C  might ship with higher default luminance and a less efficient backlight driver, or households in bright rooms might also run hotter ambient temperatures that degrade batteries.
 
-What evidence helps? Change one proposed cause while holding other relevant conditions constant. Use a controlled experiment or a well-designed comparison. Look for a plausible mechanism and consistent results across conditions. Consider reverse causation and confounders before making a causal claim.
+What evidence actually supports a causal claim? Controlled intervention (randomization): Randomly assign units to change only the proposed cause  A  while holding other conditions equal. Randomization breaks the link between unknown confounders  C  and treatment  A . Stratification or controlled comparison: When randomization is impossible (e.g. safety incidents), compare outcomes within each level of known confounders (within each display model, at matched ambient temperature). Dose–response and temporal order: Verify that the cause precedes the effect and that varying its magnitude shifts the outcome predictably. Plausible mechanism: Check whether physics, software logic, or human workflow explains how  A  produces  B , and replicate across settings.
 
 Your turn
 
-What evidence would help distinguish causation?
+A hospital notices that patients assigned to the new AI triage queue have higher readmission rates than patients in the standard queue, and concludes the AI queue is harming care. Suggest one confounder and one reverse-causation or selection explanation, then describe what evidence would test the causal claim.
 
 Complex example
 

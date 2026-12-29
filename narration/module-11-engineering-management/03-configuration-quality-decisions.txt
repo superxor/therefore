@@ -1,8 +1,24 @@
-Objective Configuration management controls identifiable baselines and changes. Data and quality management preserve trustworthy artifacts. Decision records explain why alternatives were chosen.
+Objective
 
-Worked example Baseline requirements R1–R12 at review; record the approved changes and rationale for choosing the controller architecture.
+When a deployed system fails in the field—or when a regulator audits your design two years later—three questions decide whether you can diagnose and defend your work: Which exact version of requirements, hardware, and code shipped? Are the test logs trustworthy? Why did we choose this design over alternatives? Four linked management practices answer those questions: configuration management, data management, quality assurance/control, and decision records.
 
-Your turn Why record a rejected alternative?
+Configuration Management (CM): four pillars
+
+A baseline is an approved, uniquely versioned snapshot of artifacts (e.g., Requirements v1.2, PCB Rev B, Firmware v2.0.4) that serves as the formal starting point for further change. CM rests on four pillars: Identification: Unique IDs and semantic versions on every requirement, schematic, model, firmware build, and test procedure. Change control: No silent edits to a baselined artifact—changes pass impact analysis, approval, and version increment. Status accounting: Knowing at any moment which baseline is deployed on which serial number or environment. Configuration audits: Verifying that the physical/built artifact actually matches its drawings and test records (PCA/FCA).
+
+Quality Assurance (QA) versus Quality Control (QC) Quality Control (QC) inspects and tests the product to catch defects (running unit tests, checking soldered boards, verifying R1–R12). Quality Assurance (QA) audits and improves the process to prevent defects from being created in the first place (peer code reviews, calibrated test equipment, mandatory interface checklists).
+
+Both matter: QC catches bugs before shipping; QA stops the same class of bug from recurring next release.
+
+Data integrity and decision records
+
+Technical data management protects provenance, access control, backup, and retention of requirements, test logs, and calibration records so evidence cannot be silently overwritten or lost. Decision records (like the ADRs from Module 8.1) preserve the context, options compared, rejected alternatives, evidence, residual risks, and accountable approver.
+
+Worked example
+
+At PDR for the home energy monitor, the team freezes baseline B1 (R1–R12 v1.0, ICD-1 v1.0, Controller Arch v1.0), archives raw bench-test CSVs with SHA-256 hashes, and records DR-04: choosing wired RS-485 over Wi-Fi-only for outage safety, explicitly documenting why Wi-Fi-only was rejected so next year’s cost-cutting sprint does not unknowingly reintroduce the blackout bug.
+
+Your turn Why should an engineering decision record explicitly document rejected alternatives rather than only the chosen design? Give one concrete example of Quality Assurance (QA) versus Quality Control (QC) on a software CI/CD release pipeline.
 
 Complex example
 

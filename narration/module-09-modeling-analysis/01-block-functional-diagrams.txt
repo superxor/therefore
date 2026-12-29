@@ -1,8 +1,22 @@
-Objective Block diagrams show elements and relationships. Functional-flow diagrams show inputs being transformed into outputs.
+Objective
 
-Worked example Voltage and current sensors → measurement function → controller → alarm decision → display.
+“All models are wrong, but some are useful.” A good engineering diagram strips away clutter so stakeholders can reason about structure or behavior before building hardware or code. Two workhorse notations—block diagrams and functional-flow block diagrams (FFBDs)—answer fundamentally different questions and must not be blurred together.
 
-Your turn What important information can a block diagram omit?
+Block diagrams versus functional-flow diagrams
+
+,  Diagram ,  Shows ,  Nodes represent ,  Arrows represent ,  Best used for , , ---, ---, ---, ---, ---, ,  Structural Block Diagram ,  What exists and how parts connect ,  Subsystems or physical components (Sensor, Controller, Display) ,  Interfaces carrying energy, material, or data/signals ,  Ownership, physical boundaries, interface discovery , ,  Functional-Flow Block Diagram (FFBD) ,  What happens and in what sequence ,  Functions / transformations (Measure → Filter → Evaluate → Alert) ,  Execution sequence, branching (AND parallel, OR alternative), and feedback loops ,  Timing chains, missing error paths, control logic ,
+
+Always label your arrows with flow type and units (e.g., DC 5 V power vs. voltage sample [mV] @ 10 Hz vs. alert JSON). Unlabeled arrows hide whether two blocks share power, data, or physical force.
+
+Worked examples Energy monitor (functional flow): Read Voltage & Current → Filter Noise → (AND branch: Log History in parallel with Check < 10% Threshold) → (OR gate: if fault → Emit Alarm & Shed Load; else → Update Nominal Display) → loop back to Read. CI/CD release pipeline (functional flow): Commit Push → Build Artifact → (AND: Unit Tests + Security Scan) → (OR: if all pass → Deploy Staging → Approval Gate → Production; else → Notify Owner & Halt).
+
+Notice how the AND/OR gates in an FFBD mirror propositional connectives from Module 3!
+
+What every block diagram omits (the abstraction check)
+
+Because diagrams simplify reality, train yourself to ask four audit questions whenever you inspect one: Timing & concurrency: How fast do messages arrive, and what happens if two arrive simultaneously? Units & data types: Are units, encodings, and valid ranges specified in an ICD? Failure & off-nominal paths: What happens when an arrow drops to zero, freezes, or sends garbage? Physical coupling: Do two “separate” boxes secretly share one battery rail, thermal enclosure, or cloud region?
+
+Your turn Name three critical engineering facts that a clean top-level block diagram commonly omits. In a clinic triage flow (Receive Lab Result → Check Critical Range → Notify Nurse), where would you add an OR branch and a retry loop to cover an unacknowledged alert?
 
 Complex example
 

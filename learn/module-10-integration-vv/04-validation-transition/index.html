@@ -86,23 +86,40 @@
       
     </p>
     
-    <p class="lesson-summary">Confirm operational fitness and plan deployment and lifecycle support.</p>
+    <p class="lesson-summary">Design operational validation pilots, staged rollouts, drift monitoring, and safe end-of-life disposal.</p>
     
     
-    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    <p class="reading">Read: NASA Systems Engineering Handbook (Ch. 5.4–5.5: Validation, Transition &amp; Operations) — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
     
   </header>
 
   <div class="prose">
     <h2 id="objective">Objective</h2>
-<p>Validation uses operational or representative evidence. Transition moves the system into use; sustainment covers operation, maintenance, and change; disposal handles retirement.</p>
-<h2 id="worked-example">Worked example</h2>
-<p>Validate alarms with representative users during realistic outages. Transition includes training and deployment; sustainment includes maintenance and updates.</p>
+<p>Passing factory verification tests is only the halfway mark of a system’s life. Most of a system’s total lifecycle cost—and most real-world harm—occurs during <strong>operational validation, transition into service, ongoing sustainment, and eventual retirement</strong>. Systems engineering plans all four before launch day.</p>
+<h2 id="operational-validation-testing-in-representative-reality">Operational validation: testing in representative reality</h2>
+<p>Remember <strong>Module 2.2 (Sampling)</strong>: a clean laboratory bench is a non-representative sample of the field. <strong>Operational validation</strong> evaluates the complete system with <strong>representative users, real workflows, and realistic environmental stressors</strong>:
+- <strong>Shadow mode / parallel run:</strong> Run a new clinic alert router or bike-share optimizer silently alongside the legacy system to compare outputs on live traffic with zero user risk.
+- <strong>Bounded pilot (canary rollout):</strong> Deploy to 5–15% of users or 2 of 6 vans with explicit <strong>go/no-go exit criteria</strong> and an instant <strong>rollback switch</strong> before full cutover.</p>
+<h2 id="transition-readiness-orr">Transition readiness (ORR)</h2>
+<p>Moving a verified system into operations (<strong>transition</strong>) requires more than shipping hardware or pushing code. An <strong>Operational Readiness Review (ORR)</strong> checks:
+- Operator training, runbooks, and troubleshooting guides completed.
+- Monitoring dashboards, alert thresholds, and on-call escalation live.
+- Spare parts, installation procedures, and verified rollback/recovery tested.
+- Regulatory approvals and user-support handoff signed off.</p>
+<h2 id="sustainment-operational-drift-and-retirement">Sustainment, operational drift, and retirement</h2>
+<p>Systems do not stay frozen once deployed—the world shifts underneath them (<strong>operational drift</strong>): batteries age, firmware libraries accumulate security vulnerabilities, traffic patterns change, and hospital workflows evolve. <strong>Sustainment</strong> tracks field telemetry (false-alarm rates, failure rates, support tickets), applies controlled patches through change management, and re-runs regression V&amp;V after every update.</p>
+<p>Finally, plan <strong>retirement and disposal</strong> upfront: how will lithium battery packs be recycled safely, how will customer or patient data be sanitized or archived per retention law, and how will dependent external systems migrate cleanly before shutdown?</p>
 <figure class="visual-figure visual-timeline" data-visual data-visual-kind="timeline"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>From evidence to sustained use</h3></div><ol class="visual-timeline" aria-label="From evidence to sustained use"><li><span class="visual-step-number">1</span><span>Representative validation</span></li><li><span class="visual-step-number">2</span><span>Training + deployment</span></li><li><span class="visual-step-number">3</span><span>Maintenance + updates</span></li><li><span class="visual-step-number">4</span><span>Retirement</span></li></ol><ul class="visual-notes"><li>Sustainment includes operation, maintenance, and controlled change.</li></ul><figcaption class="visual-caption" aria-live="polite">Validation, transition, sustainment, and retirement are related but distinct activities.</figcaption></figure>
 
 <h2 id="your-turn">Your turn</h2>
-<p>Why validate in representative conditions?</p>
-<details><summary>Solution</summary><p>Laboratory success may not transfer to real users, environments, and workflows.</p></details>
+<ol>
+<li>Why can laboratory validation fail to predict operational performance?</li>
+<li>Before cutting over a city’s entire 120-station bike-share fleet to a new dispatch backend, name two transition-readiness items and one sustainment metric you would require.</li>
+</ol>
+<details><summary>Solution</summary><ol>
+<li>Labs strip out environmental noise, degraded hardware, unexpected user workarounds, concurrent workload bursts, and organizational habits that often dominate real-world failure modes.</li>
+<li><strong>Transition items:</strong> Tested rollback procedure to the previous backend, plus trained dispatchers/drivers using updated runbooks (or a successful 2-van shadow/pilot run). <strong>Sustainment metric:</strong> Daily empty-station minutes, telemetry staleness rate, or van-tablet error/override rate tracked continuously after rollout.</li>
+</ol></details>
 
 <h2 id="complex-example">Complex example</h2>
 <p>Plan the path from validation to sustained use for a home monitor: representative outage tests, deployment training, maintenance updates, and battery recycling at retirement. Classify the activities and identify the evidence needed at each transition.</p>
@@ -138,32 +155,32 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">1.</span> Representative validation conditions should…</legend>
+  <legend><span class="qnum">1.</span> What is the key advantage of running a new dispatch or alert system in ‘shadow mode’ before live cutover?</legend>
 
   
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="0"
         >
-      <span>Reflect intended use</span>
+      <span>Comparing new outputs against live real-world traffic and legacy decisions with zero operational risk to users</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="1"
         >
-      <span>Avoid all users</span>
+      <span>Skipping all verification tests</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="2"
         >
-      <span>Ignore environment</span>
+      <span>Hiding system logs from operators</span>
     </label>
     
     <label class="quiz-opt">
       <input type="radio" name="q_q1" value="3"
         >
-      <span>Use only nominal parts</span>
+      <span>Avoiding operator training</span>
     </label>
     
 
@@ -178,32 +195,112 @@
 
 
 <fieldset class="quiz-q">
-  <legend><span class="qnum">2.</span> Sustainment includes…</legend>
+  <legend><span class="qnum">2.</span> Which checks belong in an Operational Readiness Review (ORR) before transitioning to full service? (Select all that apply.)</legend>
 
   
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="0"
+      <input type="checkbox" name="q_q2" value="0"
         >
-      <span>Operation, maintenance, and change support</span>
+      <span>Operator training, runbooks, and escalation paths completed</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="1"
+      <input type="checkbox" name="q_q2" value="1"
         >
-      <span>Only initial concept</span>
+      <span>Live telemetry dashboards and drift/fault alerts active</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="2"
+      <input type="checkbox" name="q_q2" value="2"
         >
-      <span>Only proof writing</span>
+      <span>Tested rollback/recovery procedure and spare-parts plan</span>
     </label>
     
     <label class="quiz-opt">
-      <input type="radio" name="q_q2" value="3"
+      <input type="checkbox" name="q_q2" value="3"
         >
-      <span>Only disposal</span>
+      <span>Disabling field monitoring to save bandwidth</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Why does sustainment require ongoing monitoring and regression V&amp;V after deployment?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Operational drift—aging hardware, security patches, changing user habits, and shifting environments degrade systems over time</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>Once deployed, environments never change</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>Sustainment only applies to failed prototypes</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>Monitoring replaces requirements</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">4.</span> Why should retirement and disposal be planned before a system reaches end of life?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="0"
+        >
+      <span>Hazardous materials (like lithium batteries), regulated user/patient data sanitization, and dependent system migrations require upfront design and budget</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="1"
+        >
+      <span>Disposal happens automatically with zero cost</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="2"
+        >
+      <span>Only physical bridges ever retire</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q4" value="3"
+        >
+      <span>Data retention laws do not apply after shutdown</span>
     </label>
     
 

@@ -1,8 +1,26 @@
-Objective Requirements engineering starts with needs, not a preferred solution. Elicitation uses interviews, observation, documents, and workshops.
+Objective
 
-Worked example Instead of asking “Do you want a screen?”, ask “What information do you need during an outage?”
+Requirements engineering begins by discovering what problem must be solved, not by defending a favorite solution. Elicitation gathers raw stakeholder needs, operational contexts, edge cases, and regulatory constraints before translating them into formal requirements. Poor elicitation is the most expensive bug in engineering: you can verify a requirement set 100% and still build a useless product if key needs were never surfaced.
 
-Your turn Why observe users instead of relying only on interviews?
+Avoiding solution bias
+
+Stakeholders naturally speak in solutions (“Give me a 7-inch touchscreen” or “Add an AI chatbot”). Ask why until you reach the underlying capability need: Solution-biased question: “Do you want a glowing LCD screen on the monitor?” Need-focused question: “During a nighttime power outage, what information do you need within seconds, from how far away, and what action will you take?”
+
+Separating the need (readable low-battery alert in dark/bright rooms) from one design (an LCD screen) leaves room for better, cheaper, or safer architectures.
+
+Four complementary elicitation methods
+
+Relying on interviews alone leaves systematic blind spots. Combine at least two methods:
+
+,  Method ,  What it uncovers best ,  Blind spot when used alone , , ---, ---, ---, ,  Structured interviews ,  Priorities, pain points, political/business goals ,  People report ideal workflows and forget workarounds , ,  Contextual observation (shadowing) ,  Real environment (noise, lighting, gloves, interruptions), unspoken habits ,  Rarely captures rare emergencies during a short visit , ,  Document & incident review ,  Regulations, legacy interfaces, recurring historical outages ,  Outdated manuals may diverge from actual field practice , ,  Prototypes & scenario workshops ,  Conflicting needs across teams; concrete “I didn’t realize I meant X” reactions ,  Polished mockups can anchor stakeholders on one layout ,
+
+Worked example: turning raw notes into structured needs
+
+Raw shadowing note from a clinic ward: “Nurse taped a sticky note over the wall monitor because the beeper goes off every time a patient rolls over, so she only checks the hallway light.”
+
+Translated into solution-neutral stakeholder needs: N1: Clinicians need urgent physiological alerts distinguished from transient motion artifacts so genuine emergencies are not masked. N2: Clinicians need alert visibility from the hallway without waking resting patients unnecessarily.
+
+Your turn Why should a systems engineer combine user observation with interviews rather than relying on interviews alone? A bike-share operations manager says, “We need an Excel export button on the dispatch screen.” Write two need-focused follow-up questions to uncover the real underlying need.
 
 Complex example
 

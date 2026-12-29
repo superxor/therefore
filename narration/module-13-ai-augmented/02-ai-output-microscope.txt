@@ -1,8 +1,22 @@
-Objective AI responses often combine true, false, and ambiguous claims in one fluent answer. Evaluate each material claim separately.
+Objective
 
-Worked example A test result with sample size and conditions is different from “always,” “safe,” or “works for everyone.” Specific evidence can support a limited claim without supporting a universal one.
+Human readers subconsciously use fluency, tone, and length as shortcuts for accuracy. Large language models break that shortcut completely: they weave verified facts, vague hand-waving, and outright fabrications into a single smooth paragraph. Auditing AI output requires claim-level decomposition—splitting a response into atomic propositions (Module 1.1) and checking the evidence for each one separately.
 
-Your turn Use the microscope below. Ask what evidence would be needed for each claim.
+Five recurring AI failure signatures
+
+,  Failure pattern ,  What it looks like in AI prose ,  How your logic & SE toolkit catches it , , ---, ---, ---, ,  1. Quantifier creep ,  Jumping from “98/100 bench cycles passed” to “the controller will always keep battery safe” ,  Module 2.2 & 4.2: inductive sample ≠ universal guarantee (∀) , ,  2. Ambiguity & weasel words ,  “The battery lasts all day” or “ensures optimal performance” ,  Module 1.4 & 7.2: missing load, temperature, duration, and pass/fail metric , ,  3. Fabricated citations / provenance ,  Quoting plausible-sounding ISO clauses, papers, or benchmarks that do not exist or say the opposite ,  Primary-source verification: open the actual standard/doc; never trust quoted section numbers , ,  4. Hidden assumption smuggling ,  “Install any sensor and the system will be safe” ,  Module 1.4 & 8.3: ignores interface compatibility, units, timing, and failure modes , ,  5. Sycophancy ,  Agreeing warmly with your flawed premise (“Great point! Skipping validation saves time…”) ,  Ask for counterarguments and counterexamples without telegraphing your preferred answer ,
+
+The three-bucket claim triage
+
+When inspecting any AI-generated technical paragraph, underline every material claim and classify it into one of three buckets: Supported: The claim cites concrete, verifiable conditions, sample size, or valid derivation and stays within what that evidence actually establishes. Ambiguous: The claim uses vague qualifiers (“fast,” “all day,” “minimal”) so it cannot be verified or falsified until operationalized. Unsupported: The claim overgeneralizes (“always,” “guaranteed,” “any sensor”), asserts unverified facts/citations, or skips required mechanisms.
+
+Worked example
+
+Compare two sentences from the same AI output: “In our 100-cycle test at 500 lux, the display alarm appeared within 2 seconds in 98 cycles.” → Supported (assuming the underlying test log is confirmed: bounded scope, explicit conditions, observable count). “Therefore the controller will always keep the battery above 10%.” → Unsupported (universal claim with zero mechanism or evidence—and unrelated to display timing!).
+
+Your turn
+
+Run the AI Response Microscope below. For every claim you mark Ambiguous or Unsupported, state in your AI use journal what exact primary evidence or rewrite would be required before letting that claim enter a design document.
 
 Complex example
 
