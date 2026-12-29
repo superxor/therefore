@@ -1,0 +1,9 @@
+Objective Direct proof derives the conclusion from premises. Contrapositive proves ¬Q → ¬P to establish P → Q. Contradiction assumes the negation and derives an impossibility. Induction proves a base case and an inductive step.
+
+Worked example To prove “if n is even, n² is even,” write n = 2k; then n² = 2(2k²).
+
+Your turn Why does a counterexample not belong in a valid direct proof?
+
+Complex example
+
+Prove by induction that for every positive integer n, 1 + 2 + … + n = n(n + 1)/2. Give the base case, inductive hypothesis, and inductive step.

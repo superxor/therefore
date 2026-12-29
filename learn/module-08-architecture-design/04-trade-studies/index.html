@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design alternatives and trade studies &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-08-architecture-design/04-trade-studies", "moduleId": "module-08-architecture-design", "slug": "04-trade-studies", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-08-architecture-design", "slug": "05-quality-attributes"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Architecture, Design, and Interfaces
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Design alternatives and trade studies</h1>
+    <p class="lesson-meta">
+      Lesson 4 of 5 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Compare designs against requirements using explicit criteria.</p>
+    
+    
+    <p class="reading">Read: NASA Systems Engineering Handbook — https://www.nasa.gov/reference/system-engineering-handbook-appendix/</p>
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>A trade study compares alternatives against requirements and decision criteria, records assumptions, and examines sensitivity.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Compare wired and wireless displays using safety, cost, reliability, and installation effort. Mandatory requirements come before weighted preferences.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A decision should survive reasonable assumptions</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Mandatory</th><th scope="col">Base score</th><th scope="col">Sensitivity question</th></tr></thead><tbody><tr><th scope="row">Wired</th><td class="visual-level-good">Pass</td><td class="visual-level-neutral">78</td><td class="visual-level-neutral">Does ranking change with cost weights?</td></tr><tr><th scope="row">Wireless</th><td class="visual-level-good">Pass</td><td class="visual-level-neutral">84</td><td class="visual-level-info">Does installation effort change the choice?</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Mandatory compliance is screened before weighted preferences are compared.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Why examine sensitivity?</p>
+<details><summary>Solution</summary><p>It shows whether the preferred alternative depends on fragile estimates or weighting choices.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Compare wired and wireless displays for an existing home. A mandatory constraint says no new wiring may be installed. The wired option requires new wiring and is eliminated; wireless and hybrid comply. Using benefit scores where higher is better, wireless scores 9 for cost and 8 for reliability; hybrid scores 6 for cost and 10 for reliability. Initially cost has weight 60% and reliability 40%; later cost has 30% and reliability 70%. Which compliant option is preferred in each case?</p>
+<details><summary>Complex solution</summary><ol>
+<li>Apply the no-new-wiring constraint first, eliminating the wired option regardless of its reliability score.</li>
+<li>At 60/40 weights, wireless scores 0.6 × 9 + 0.4 × 8 = 8.6 and hybrid scores 0.6 × 6 + 0.4 × 10 = 7.6, so wireless is preferred.</li>
+<li>At 30/70 weights, wireless scores 0.3 × 9 + 0.7 × 8 = 8.3 and hybrid scores 0.3 × 6 + 0.7 × 10 = 8.8, so hybrid is preferred.</li>
+<li>The preference switches with the weights; record the assumptions and any residual interface or reliability risk before choosing.</li>
+</ol>
+<p><strong>Takeaway:</strong> Mandatory architecture constraints come before weighted preferences and sensitivity analysis.</p></details>
+  </div>
+
+  
+
+  
+  <section class="lesson-lab" id="practice-lab">
+  <h2>Practice Lab</h2>
+  <p>Apply this lesson’s ideas to a realistic scenario. Check one answer at a time.</p>
+  
+  
+  
+  <article class="lab-card">
+    <div class="lab-card-head">
+      <span class="module-order">Trade studies</span>
+      
+    </div>
+    
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-08-architecture-design/04-trade-studies/lab/mandatory-trade">
+      
+        
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> An alternative has the highest weighted score but violates a mandatory safety requirement. What should happen?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_mandatory-trade" value="0"
+        >
+      <span>Accept it because the score compensates</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_mandatory-trade" value="1"
+        >
+      <span>Reject it or redesign it</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_mandatory-trade" value="2"
+        >
+      <span>Remove the requirement</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_mandatory-trade" value="3"
+        >
+      <span>Average the scores</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+      
+      <button class="btn btn-primary" type="submit">Check answer</button>
+    </form>
+  </article>
+  
+</section>
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Design alternatives and trade studies check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-08-architecture-design/04-trade-studies/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> A trade study compares…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>Only prices</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Alternatives against explicit criteria</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>Only proofs</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Only stakeholders</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Mandatory requirements should…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Be traded away for score</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Disqualify noncompliant alternatives</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>Be ignored</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>Be converted to opinions</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-08-architecture-design/04-trade-studies.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-08-architecture-design/04-trade-studies/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../03-interfaces/index.html">&larr; Interface management</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-08-architecture-design/04-trade-studies/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-08-architecture-design/04-trade-studies/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

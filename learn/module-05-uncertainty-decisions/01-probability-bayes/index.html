@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probability, conditional probability, and Bayes&#39; rule &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-05-uncertainty-decisions/01-probability-bayes", "moduleId": "module-05-uncertainty-decisions", "slug": "01-probability-bayes", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-05-uncertainty-decisions", "slug": "02-risk-expected-value"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Uncertainty and Decisions
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Probability, conditional probability, and Bayes&#39; rule</h1>
+    <p class="lesson-meta">
+      Lesson 1 of 3 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Update beliefs when new evidence arrives.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>P(A|B) is the probability of A given B. Bayes' rule is P(A|B) = P(B|A) × P(A) / P(B), provided P(B) &gt; 0. Here P(A) is the prior and P(B|A) is the likelihood of the evidence under A.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>If a rare fault has prior probability 1%, and a test detects it 99% of the time but also flags 5% of healthy cases, most positive flags can still be false alarms. Per 100,000 devices, there are about 990 true positives and 4,950 false positives, so only about 16.7% of positive flags are true faults.</p>
+<figure class="visual-figure visual-bars" data-visual data-visual-kind="bars"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A rare fault can still produce mostly false alarms</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 700 116" role="img" aria-labelledby="visual-74-title visual-74-description"><title id="visual-74-title">A rare fault can still produce mostly false alarms</title><desc id="visual-74-description">A rare fault can still produce mostly false alarms</desc><defs><marker id="visual-74-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><text x="12" y="38" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">True fault flags</tspan></text><rect x="200" y="20" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="20" width="66.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="38" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">990</tspan></text><text x="12" y="86" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">False alarms</tspan></text><rect x="200" y="68" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="68" width="330.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="86" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">4,950</tspan></text></svg></div><ul class="visual-notes"><li>Prior probability and evidence likelihood must be considered together.</li></ul><figcaption class="visual-caption" aria-live="polite">Illustrative counts per 100,000 devices using the stated rates.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Why do base rates matter?</p>
+<details><summary>Solution</summary><p>Rare hypotheses have few true cases, so even a fairly accurate test can produce many false positives.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>A fault affects 2% of devices. A test detects 90% of faults and flags 10% of healthy devices. For 10,000 devices, calculate true positives, false positives, and the probability that a flagged device actually has the fault.</p>
+<details><summary>Complex solution</summary><ol>
+<li>The expected number of faulty devices is 10,000 × 0.02 = 200, with 0.90 × 200 = 180 expected true positives.</li>
+<li>The expected number of healthy devices is 9,800, with 0.10 × 9,800 = 980 expected false positives.</li>
+<li>Using these expected counts, the posterior probability is 180/(180 + 980) = 180/1,160 ≈ 15.5%.</li>
+<li>The prior was 2%; a positive flag raises it substantially but still does not make most flags true faults.</li>
+</ol>
+<p><strong>Takeaway:</strong> Bayes’ rule combines the prior, sensitivity, and false-positive rate; base rates remain essential.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Probability, conditional probability, and Bayes&#39; rule check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-05-uncertainty-decisions/01-probability-bayes/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> With a 1% fault rate, 99% test sensitivity, and 5% false-positive rate, approximately what percentage of positive flags are true faults?</legend>
+
+  
+    <label class="quiz-opt">
+      <span class="quiz-num-label">Your answer:</span>
+      <input class="quiz-num" type="number" step="any" name="q_q1"
+        value="">
+    </label>
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Bayes&#39; rule updates…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Only deductive validity</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Probability using prior and evidence</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>System boundaries</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>Truth-table rows</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-05-uncertainty-decisions/01-probability-bayes.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-05-uncertainty-decisions/01-probability-bayes/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../../module-04-predicates-proof/05-proof-methods/index.html">&larr; Proof methods</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-05-uncertainty-decisions/01-probability-bayes/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-05-uncertainty-decisions/01-probability-bayes/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

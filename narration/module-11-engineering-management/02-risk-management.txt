@@ -1,0 +1,9 @@
+Objective Risk management identifies uncertain events that could affect objectives, assesses likelihood and impact, and tracks mitigation.
+
+Worked example Risk: sensor noise causes false alarms. Mitigation: filtering and range checks. Monitor: false-alarm rate in tests.
+
+Your turn Why monitor a risk after mitigation?
+
+Complex example
+
+Sensor noise can cause false alarms. Filtering and range checks are proposed as mitigations. Assess the risk before and after mitigation, define residual risk, and choose monitoring evidence.

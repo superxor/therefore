@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Truth tables &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-03-propositional-logic/03-truth-tables", "moduleId": "module-03-propositional-logic", "slug": "03-truth-tables", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-03-propositional-logic", "slug": "04-equivalence-consequence"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Propositional Logic
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Truth tables</h1>
+    <p class="lesson-meta">
+      Lesson 3 of 5 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Systematically evaluate every combination of truth values.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>A truth table lists every possible assignment of truth values to the component propositions.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>For P ∧ Q, the rows TT, TF, FT, FF produce T, F, F, F.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Every assignment gets a row</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">P ∧ Q ∧ R</th></tr></thead><tbody><tr><th scope="row">TTT</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-good">T</td></tr><tr><th scope="row">TTF</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">TFT</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">TFF</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FTT</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FTF</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FFT</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FFF</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Three independent propositions have 2³ = 8 rows; each row is one assignment.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>How many rows are needed for three independent propositions?</p>
+<details><summary>Solution</summary><p>2³ = 8 rows.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>For independent propositions P, Q, and R, evaluate <code>(P → Q) ∧ (R ∨ ¬P)</code> over all eight assignments. Which assignments make the formula true?</p>
+<details><summary>Complex solution</summary><ol>
+<li>List the eight rows in binary order: TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF.</li>
+<li>Evaluate P → Q first: it is false only in the rows where P is true and Q is false.</li>
+<li>Evaluate R ∨ ¬P: it is true whenever P is false or R is true.</li>
+<li>The conjunction is true in TTT and in all four rows with P false: FTT, FTF, FFT, and FFF. Thus there are five true rows.</li>
+</ol>
+<p><strong>Takeaway:</strong> A complete truth table makes every assignment and every intermediate connective visible.</p></details>
+  </div>
+
+  
+  <section class="truth-table-lab" id="truth-table">
+  <h2>Build a truth table: P → Q</h2>
+  <p>Fill in the consequent column. Remember: a conditional fails only for one row.</p>
+  
+  <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/03-truth-tables/truth-table">
+    <div class="table-scroll">
+      <table class="truth-table-grid">
+        <thead>
+          <tr>
+            <th>P</th><th>Q</th>
+            <th>P → Q</th>
+            <th>Check</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          
+          <tr>
+            <td>T</td><td>T</td>
+            <td>
+              <select name="cell_0" aria-label="Row 1 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>T</td><td>F</td>
+            <td>
+              <select name="cell_1" aria-label="Row 2 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>F</td><td>T</td>
+            <td>
+              <select name="cell_2" aria-label="Row 3 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+          
+          <tr>
+            <td>F</td><td>F</td>
+            <td>
+              <select name="cell_3" aria-label="Row 4 result"
+                class="">
+                <option value="" selected>?</option>
+                <option value="T" >T</option>
+                <option value="F" >F</option>
+              </select>
+            </td>
+            <td></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <button class="btn btn-primary" type="submit">Check table</button>
+    <a class="btn-link" href="index.html#truth-table">Reset</a>
+  </form>
+  
+</section>
+  
+
+  
+  <section class="lesson-lab" id="practice-lab">
+  <h2>Practice Lab</h2>
+  <p>Apply this lesson’s ideas to a realistic scenario. Check one answer at a time.</p>
+  
+  
+  
+  <article class="lab-card">
+    <div class="lab-card-head">
+      <span class="module-order">Truth tables</span>
+      
+    </div>
+    
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-03-propositional-logic/03-truth-tables/lab/conditional-row">
+      
+        
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> Which truth assignment makes the conditional P → Q false?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_conditional-row" value="0"
+        >
+      <span>P true, Q true</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_conditional-row" value="1"
+        >
+      <span>P true, Q false</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_conditional-row" value="2"
+        >
+      <span>P false, Q true</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_conditional-row" value="3"
+        >
+      <span>P false, Q false</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+      
+      <button class="btn btn-primary" type="submit">Check answer</button>
+    </form>
+  </article>
+  
+</section>
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Truth tables check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-03-propositional-logic/03-truth-tables/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> How many rows does a truth table for four independent propositions need?</legend>
+
+  
+    <label class="quiz-opt">
+      <span class="quiz-num-label">Your answer:</span>
+      <input class="quiz-num" type="number" step="any" name="q_q1"
+        value="">
+    </label>
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> A row with P true and Q false makes P → Q…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>True</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>False</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>Undefined</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>Equivalent to P</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-03-propositional-logic/03-truth-tables.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/03-truth-tables/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../02-conditionals/index.html">&larr; Conditionals and biconditionals</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/03-truth-tables/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/03-truth-tables/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

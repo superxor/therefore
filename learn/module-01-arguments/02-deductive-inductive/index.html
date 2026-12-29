@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deductive and inductive arguments &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-01-arguments/02-deductive-inductive", "moduleId": "module-01-arguments", "slug": "02-deductive-inductive", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-01-arguments", "slug": "03-validity-soundness-strength"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Arguments and Evidence
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Deductive and inductive arguments</h1>
+    <p class="lesson-meta">
+      Lesson 2 of 4 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Distinguish necessary support from support by evidence.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>Deductive arguments claim that the conclusion <strong>must follow</strong> if the premises are true. Inductive arguments claim that the premises make the conclusion <strong>probable</strong>, but do not guarantee it.</p>
+<h2 id="deductive-and-inductive-reasoning">Deductive and inductive reasoning</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What the premises are supposed to do</th>
+<th>Typical question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deductive</td>
+<td>Establish the conclusion necessarily</td>
+<td>Is the argument valid? Are its premises true?</td>
+</tr>
+<tr>
+<td>Inductive</td>
+<td>Provide evidence for a probable conclusion</td>
+<td>Are the premises strong enough and representative?</td>
+</tr>
+</tbody>
+</table></div>
+<p>“Deductive” describes the relationship the argument claims, not a guarantee that the argument is actually valid. Likewise, an inductive argument can provide weak or strong support.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<ul>
+<li>“All A are B; x is A; therefore x is B” is deductive: if both premises are true, the conclusion cannot be false.</li>
+<li>“Every sampled battery passed; therefore all batteries will pass” is inductive: the conclusion goes beyond the sample and depends on the sampling evidence.</li>
+<li>“This sample had 98% success; the process is probably reliable” is also inductive. Its conclusion is probabilistic rather than guaranteed.</li>
+</ul>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Necessary support versus evidence-based support</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Claim about support</th><th scope="col">Evaluation</th></tr></thead><tbody><tr><th scope="row">Deductive</th><td class="visual-level-info">Conclusion must follow if premises are true</td><td class="visual-level-neutral">Check validity, then premise truth</td></tr><tr><th scope="row">Inductive</th><td class="visual-level-good">Conclusion is probable given evidence</td><td class="visual-level-neutral">Check relevance, sampling, and strength</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Deductive validity and inductive strength are different questions.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Classify each argument and say what kind of evaluation it needs:</p>
+<ol>
+<li>“If the sensor is connected, the controller receives a reading. The sensor is connected; therefore the controller receives a reading.”</li>
+<li>“Ninety percent of the sampled devices passed; therefore the production process is probably reliable.”</li>
+</ol>
+<details><summary>Solution</summary><p>1 is deductive: check validity by asking whether the conclusion must follow, then check whether the premises are true. 2 is inductive: check sample quality, relevance, and strength of support rather than demanding a guarantee.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Classify and evaluate: (1) “Every sensor in mode A passed; S is a mode-A sensor; therefore S passed.” (2) “Ninety percent of sampled devices passed; therefore the production process is probably reliable.” (3) “If power is connected, the light is on; the light is on; therefore power is connected.”</p>
+<details><summary>Complex solution</summary><ol>
+<li>Argument (1) is deductive: if both premises are true, the conclusion must be true.</li>
+<li>Argument (2) is inductive: its conclusion extends beyond the sample and depends on representativeness and relevance.</li>
+<li>Argument (3) claims deduction but affirms the consequent; the light could be on for another reason, so it is invalid.</li>
+<li>For each argument, separately ask whether the form is valid and whether the premises are actually true.</li>
+</ol>
+<p><strong>Takeaway:</strong> The claimed support relationship and the factual quality of the premises are different questions.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Deductive and inductive arguments check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-01-arguments/02-deductive-inductive/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> A deductive argument claims that…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>The conclusion is certainly true</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>The premises guarantee the conclusion if true</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>The sample is large</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>The conclusion is probable</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Which argument is inductive?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>All humans are mortal; Socrates is human</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>If it rains, the ground is wet; it rained</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>Most sampled devices worked; this batch probably works</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>A is B and B is A</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-01-arguments/02-deductive-inductive.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/02-deductive-inductive/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../01-propositions-premises-conclusions/index.html">&larr; Propositions, premises, and conclusions</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/02-deductive-inductive/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/02-deductive-inductive/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

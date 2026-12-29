@@ -1,0 +1,9 @@
+Objective Integration combines elements into progressively larger assemblies while checking interfaces and regressions.
+
+Worked example Integrate sensor with controller, then display, then complete monitor; test each new interface before adding the next.
+
+Your turn Why not integrate every element at once?
+
+Complex example
+
+Integrate a monitor in stages: controller with power management, then sensor, then display. The display interface fails during the final stage. Explain the test sequence and how regression testing localises the problem.

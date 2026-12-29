@@ -1,0 +1,9 @@
+Objective Block diagrams show elements and relationships. Functional-flow diagrams show inputs being transformed into outputs.
+
+Worked example Voltage and current sensors → measurement function → controller → alarm decision → display.
+
+Your turn What important information can a block diagram omit?
+
+Complex example
+
+Extend the flow “voltage and current sensors → measurement → controller → alarm decision → display” with a battery and a sensor-fault path. Explain what each diagram type communicates and what interface details must be added.

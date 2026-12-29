@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conditionals and biconditionals &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-03-propositional-logic/02-conditionals", "moduleId": "module-03-propositional-logic", "slug": "02-conditionals", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-03-propositional-logic", "slug": "03-truth-tables"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Propositional Logic
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Conditionals and biconditionals</h1>
+    <p class="lesson-meta">
+      Lesson 2 of 5 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Understand implication, converse, inverse, and contrapositive.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>P → Q is false only when P is true and Q is false. Its contrapositive is ¬Q → ¬P and is logically equivalent.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>“If charge is below 10%, then alarm” has contrapositive “If no alarm, then charge is not below 10%.” The converse “If alarm, then low charge” need not hold.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>The conditional and its variants</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">P</th><th scope="col">Q</th><th scope="col">P → Q</th></tr></thead><tbody><tr><th scope="row">TT</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">T</td><td class="visual-level-good">T</td></tr><tr><th scope="row">TF</th><td class="visual-level-neutral">T</td><td class="visual-level-neutral">F</td><td class="visual-level-bad">F</td></tr><tr><th scope="row">FT</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">T</td><td class="visual-level-good">T</td></tr><tr><th scope="row">FF</th><td class="visual-level-neutral">F</td><td class="visual-level-neutral">F</td><td class="visual-level-good">T</td></tr></tbody></table></div><ul class="visual-notes"><li>Converse: Q → P. Contrapositive: ¬Q → ¬P.</li></ul><figcaption class="visual-caption" aria-live="polite">P → Q is false only when P is true and Q is false.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>What is the converse of P → Q?</p>
+<details><summary>Solution</summary><p>Q → P.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Let P mean “charge is low” and Q mean “the alarm is on.” Derive the contrapositive and converse of P → Q. Then consider (P ∧ R) → Q, where R means “the display is on,” and derive its contrapositive.</p>
+<details><summary>Complex solution</summary><ol>
+<li>The contrapositive of P → Q is ¬Q → ¬P; it is logically equivalent to the original conditional.</li>
+<li>The converse Q → P is a different claim and need not hold.</li>
+<li>The contrapositive of (P ∧ R) → Q is ¬Q → ¬(P ∧ R), which is equivalent to ¬Q → (¬P ∨ ¬R).</li>
+<li>A row with Q false, P true, and R true falsifies the second conditional because its antecedent is true and its consequent is false.</li>
+</ol>
+<p><strong>Takeaway:</strong> Contraposition preserves meaning; converse and scope changes can alter it.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Conditionals and biconditionals check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-03-propositional-logic/02-conditionals/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> P → Q is false only when…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>P false, Q false</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>P true, Q false</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>P false, Q true</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Both true</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Which conditional is equivalent to P → Q?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Q → P</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>¬P → ¬Q</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>¬Q → ¬P</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>P ↔ Q</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-03-propositional-logic/02-conditionals.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/02-conditionals/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../01-connectives/index.html">&larr; Negation, conjunction, and disjunction</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/02-conditionals/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-03-propositional-logic/02-conditionals/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

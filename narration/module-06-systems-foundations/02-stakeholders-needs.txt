@@ -1,0 +1,9 @@
+Objective Stakeholders include users, operators, owners, regulators, maintainers, and others affected by the system.
+
+Worked example A homeowner may value simple alerts; an electrician may value diagnostics; a regulator may require safety records.
+
+Your turn Why can stakeholder needs conflict?
+
+Complex example
+
+A homeowner wants a simple alert, an electrician wants detailed diagnostics, and a regulator requires audit records. The project must reconcile these needs without collecting unnecessary personal information. Produce a coherent set of needs and identify the trade-off to document.

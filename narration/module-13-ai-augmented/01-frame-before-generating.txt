@@ -1,0 +1,9 @@
+Objective A useful AI interaction starts with a framed problem, not a request for an answer. Define stakeholders, context, constraints, success criteria, and unknowns.
+
+Worked example “Build an AI app” is vague. “For homeowners, design a monitor that alerts within 2 seconds during outages, subject to safety and privacy constraints” gives AI something useful to evaluate.
+
+Your turn What would you need to know before generating a requirements document?
+
+Complex example
+
+An AI prompt says only “make monitor requirements.” Reframe it for homeowners, outage conditions, safety and privacy constraints, measurable success criteria, and unknowns. What would you check in any generated requirements document?

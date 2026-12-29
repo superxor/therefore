@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Negating and nesting quantifiers &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-04-predicates-proof/03-negation-nesting", "moduleId": "module-04-predicates-proof", "slug": "03-negation-nesting", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-04-predicates-proof", "slug": "04-counterexamples"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Predicates, Quantifiers, and Proof
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Negating and nesting quantifiers</h1>
+    <p class="lesson-meta">
+      Lesson 3 of 5 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Handle quantifier scope and order correctly.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>¬∀x P(x) is ∃x ¬P(x); ¬∃x P(x) is ∀x ¬P(x).</p>
+<h2 id="worked-example">Worked example</h2>
+<p>“Not every battery alarms” means some battery does not alarm. It does not mean no battery alarms.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Negation flips each quantifier</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Negation</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">¬∀x P(x)</th><td class="visual-level-info">∃x ¬P(x)</td><td class="visual-level-neutral">Some object lacks P</td></tr><tr><th scope="row">¬∃x P(x)</th><td class="visual-level-info">∀x ¬P(x)</td><td class="visual-level-neutral">No object has P</td></tr><tr><th scope="row">¬∀x∃y R(x,y)</th><td class="visual-level-good">∃x∀y ¬R(x,y)</td><td class="visual-level-neutral">Some x has no related y</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Order matters: the choice of y may depend on x.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Negate ∀x∃y R(x,y).</p>
+<details><summary>Solution</summary><p>∃x∀y ¬R(x,y): some x has no y related to it.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Let R(x,y) mean “sensor x sends a message to display y,” with nonempty sensor and display domains. Negate ∀x∃y R(x,y), then compare the result with ∀x∀y ¬R(x,y) and explain the difference.</p>
+<details><summary>Complex solution</summary><ol>
+<li>Flip the universal quantifier to existential and the existential quantifier to universal: ∃x∀y ¬R(x,y).</li>
+<li>This says there is at least one sensor that sends no message to any display.</li>
+<li>∀x∀y ¬R(x,y) says every sensor sends no message to every display, which is much stronger.</li>
+<li>Preserve quantifier order and negate the relation itself; changing only one quantifier gives a different claim.</li>
+</ol>
+<p><strong>Takeaway:</strong> Negation moves through quantifiers one at a time while preserving their order.</p></details>
+  </div>
+
+  
+
+  
+  <section class="lesson-lab" id="practice-lab">
+  <h2>Practice Lab</h2>
+  <p>Apply this lesson’s ideas to a realistic scenario. Check one answer at a time.</p>
+  
+  
+  
+  <article class="lab-card">
+    <div class="lab-card-head">
+      <span class="module-order">Quantifiers</span>
+      
+    </div>
+    
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-04-predicates-proof/03-negation-nesting/lab/negate-quantifier">
+      
+        
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> Which statement is equivalent to ¬∀x P(x)?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_negate-quantifier" value="0"
+        >
+      <span>∀x ¬P(x)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_negate-quantifier" value="1"
+        >
+      <span>∃x ¬P(x)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_negate-quantifier" value="2"
+        >
+      <span>∃x P(x)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_negate-quantifier" value="3"
+        >
+      <span>∀x P(x)</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+      
+      <button class="btn btn-primary" type="submit">Check answer</button>
+    </form>
+  </article>
+  
+</section>
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Negating and nesting quantifiers check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-04-predicates-proof/03-negation-nesting/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> ¬∀x P(x) is equivalent to…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>∀x ¬P(x)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>∃x ¬P(x)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>∃x P(x)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>∀x P(x)</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Quantifier order in ∀x∃y generally…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Never matters</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Can matter</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>Is always irrelevant</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>Changes truth tables only</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-04-predicates-proof/03-negation-nesting.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-04-predicates-proof/03-negation-nesting/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../02-quantifiers/index.html">&larr; Universal and existential quantifiers</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-04-predicates-proof/03-negation-nesting/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-04-predicates-proof/03-negation-nesting/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Objective Emergent properties arise from interactions. Feedback occurs when outputs influence inputs, creating reinforcement or correction.
+
+Worked example Individually good sensors can still produce a poor overall result if their alarms conflict or arrive too late.
+
+Your turn How could a battery controller create negative feedback?
+
+Complex example
+
+Two individually accurate sensors can produce conflicting alarms if one is delayed. A battery controller also uses charge to reduce load and trigger charging. Analyse how these interactions can create poor whole-system behaviour and how feedback can correct or amplify it.

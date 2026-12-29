@@ -1,0 +1,9 @@
+Objective AI-enabled systems need evaluation beyond nominal examples. Consider incorrect outputs, adversarial inputs, privacy, security, failure modes, and when a human must review.
+
+Worked example A requirements reviewer AI might hallucinate a requirement. Verification should include claim-level checks, traceability, adversarial cases, and human approval.
+
+Your turn Complete the V&V matrix. Include at least one validation activity and one human-oversight control.
+
+Complex example
+
+A requirements-reviewer AI can invent a requirement, misunderstand adversarial inputs, and expose private context. Design an evaluation plan with claim checks, traceability, adversarial tests, operational validation, and human oversight.

@@ -1,0 +1,9 @@
+Objective Traceability records relationships among stakeholder needs, requirements, design elements, and verification evidence.
+
+Worked example Need N7 → requirement R12 → controller design D4 → verification test T9.
+
+Your turn Why assess impact before changing a requirement?
+
+Complex example
+
+A proposed change moves the low-charge threshold from 10% to 15%. Traceability links need N7 to requirement R12, design D4, and test T9; a risk and a display interface also depend on R12. Determine the impact and update process.

@@ -1,0 +1,19 @@
+Objective
+
+∀x P(x) says every object in the domain has P. ∃x P(x) says at least one object has P. These quantifiers are the core notation for formalising claims about collections.
+
+Worked example
+
+For a domain of batteries, ∀b Alarm(b) means every battery triggers an alarm under the stated condition. ∃b Alarm(b) needs only one witness.
+
+Quantifier and connective scope
+
+The choice of connective matters: “All batteries are low” can be written ∀b LowCharge(b) when the domain is all batteries. “All low batteries alarm” is ∀b(LowCharge(b) → Alarm(b)), not ∀b(LowCharge(b) ∧ Alarm(b)). The conditional restricts the claim to low batteries; the conjunction would incorrectly say every battery is both low and alarming. “Some battery is low” is ∃b LowCharge(b).
+
+Your turn
+
+What is the difference in evidence needed to establish a universal claim and an existential claim?
+
+Complex example
+
+For batteries, compare “All low batteries alarm” with “Some battery alarms.” Write both formulas and decide what evidence establishes or refutes each one.

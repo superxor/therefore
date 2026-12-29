@@ -1,0 +1,9 @@
+Objective P(A, B) is the probability of A given B. Bayes' rule is P(A, B) = P(B, A) × P(A) / P(B), provided P(B) > 0. Here P(A) is the prior and P(B, A) is the likelihood of the evidence under A.
+
+Worked example If a rare fault has prior probability 1%, and a test detects it 99% of the time but also flags 5% of healthy cases, most positive flags can still be false alarms. Per 100,000 devices, there are about 990 true positives and 4,950 false positives, so only about 16.7% of positive flags are true faults.
+
+Your turn Why do base rates matter?
+
+Complex example
+
+A fault affects 2% of devices. A test detects 90% of faults and flags 10% of healthy devices. For 10,000 devices, calculate true positives, false positives, and the probability that a flagged device actually has the fault.

@@ -1,0 +1,23 @@
+Objective
+
+An argument is valid when its conclusion must follow if its premises are true. It is sound when it is valid and all its premises are actually true. For an inductive argument, strength concerns how probable the conclusion is given the premises; a cogent inductive argument is strong and has true premises.
+
+Evaluate deductive arguments
+
+Use two separate checks: Form: Could the premises all be true while the conclusion is false? If so, the argument is invalid. A counterexample to that form shows invalidity. Facts: Are the premises actually true? A valid argument with a false premise is unsound.
+
+Validity is about logical form, not whether the conclusion happens to be true. A valid argument can have a false premise and a false conclusion; validity only requires that the conclusion could not be false while all the premises are true.
+
+Evaluate inductive arguments
+
+Ask whether the premises make the conclusion reasonably probable: Is the evidence relevant to the claim? Is the sample representative and sufficiently large? Are there alternative explanations or missing conditions? Does the evidence support “probably” rather than merely “possibly”?
+
+A strong inductive argument with false premises is not cogent. Strength and truth are again separate checks.
+
+Your turn
+
+Why can a valid argument have a false conclusion? What additional question would you ask about an inductive argument with strong evidence?
+
+Complex example
+
+Evaluate: “Every battery in batch B passed inspection; battery X is in batch B; therefore X passed.” The records show that 20% of batch-B inspections were skipped. Then evaluate: “Every sampled device passed; therefore all production devices will pass.”

@@ -1,0 +1,9 @@
+Objective Functional decomposition divides required behavior; physical decomposition assigns functions to elements. Good decomposition has clear interfaces and avoids unnecessary coupling.
+
+Worked example The monitor function “measure and alert” decomposes into sensing, control, storage, and display functions.
+
+Your turn What makes a decomposition useful?
+
+Complex example
+
+Decompose “measure and alert” into sensing, decision, communication, and storage functions. Assign them to a sensor, controller, display, and memory element, then specify the important interfaces.

@@ -1,0 +1,9 @@
+Objective Configuration management controls identifiable baselines and changes. Data and quality management preserve trustworthy artifacts. Decision records explain why alternatives were chosen.
+
+Worked example Baseline requirements R1–R12 at review; record the approved changes and rationale for choosing the controller architecture.
+
+Your turn Why record a rejected alternative?
+
+Complex example
+
+Requirements R1–R12 are baselined. A proposed threshold change affects D4 and T9, and a wireless architecture was previously rejected. Describe the configuration, quality, and decision-record actions.

@@ -1,0 +1,23 @@
+Objective
+
+Words such as “fast,” “safe,” and “all” can be ambiguous. Hidden assumptions can make an argument invalid or irrelevant. Good analysis makes the intended meaning and missing support explicit before judging the argument.
+
+Worked example
+
+“The monitor is fast” is incomplete until we specify fast at what task, under what load, and measured how. A better version is: “Under 100 simulated operating cycles, the system completes 99 cycles without a safety-critical fault.”
+
+Now the claim has a measurable condition and evidence can be sought.
+
+Find and repair weak support
+
+When analysing an argument: Identify ambiguous terms and choose the intended meaning. Name any unstated premise that the conclusion needs. Check whether each premise is relevant to that conclusion. Rewrite the argument with the missing support made visible.
+
+For example, “Everyone uses this design, so it must be safe” relies on an unstated assumption that popularity is evidence of safety. That assumption may be false; relevant safety test results are needed instead.
+
+Your turn
+
+Make “The system is reliable” testable by adding a measure and conditions.
+
+Complex example
+
+Repair this argument: “The new monitor is safe because everyone uses it and the design looks modern.” Identify ambiguous language, hidden assumptions, and relevant evidence; then rewrite the claim so it can be tested.

@@ -1,0 +1,21 @@
+Objective
+
+A predicate such as LowCharge(x) becomes a proposition when x has a value in a specified domain. The domain tells us which objects the statement ranges over.
+
+Worked example
+
+If the domain is the connected batteries, LowCharge(b) says whether that battery is below 10%. Once b is replaced by a particular battery, the predicate becomes a true-or-false proposition.
+
+A predicate is not complete until its domain and variables are clear. Different domains can change which objects a statement ranges over and can change its truth value.
+
+Formalisation practice
+
+Write the domain first, then choose predicate names for the simple claims. For example: Domain: all batteries in the test set. LowCharge(b): battery b is below 10%. Alarm(b): battery b triggers an alarm.
+
+Your turn
+
+Why must the domain be specified?
+
+Complex example
+
+Let Connected(b), LowCharge(b), and Alarm(b) describe batteries. Translate “Every connected battery that is low alarms” for a domain of all batteries, then compare it with a domain containing only connected batteries. Evaluate the formula for a disconnected low battery.

@@ -1,0 +1,9 @@
+Objective Model-based systems engineering uses models as primary engineering artifacts. SysML provides standardized diagram types for requirements, structure, behavior, and parametrics.
+
+Worked example A requirements diagram can link a need to a block; an internal block diagram can show interfaces; a sequence diagram can show an alarm interaction.
+
+Your turn Why relate models instead of creating isolated diagrams?
+
+Complex example
+
+A requirements model says the alarm must appear within 2 seconds. An internal block model identifies controller and display; a sequence model shows the complete controller-to-display alarm interaction taking 3 seconds; a parametric model contains the timing constraint. How should the related models be used to find and resolve the inconsistency?

@@ -1,0 +1,9 @@
+Objective A trade study compares alternatives against requirements and decision criteria, records assumptions, and examines sensitivity.
+
+Worked example Compare wired and wireless displays using safety, cost, reliability, and installation effort. Mandatory requirements come before weighted preferences.
+
+Your turn Why examine sensitivity?
+
+Complex example
+
+Compare wired and wireless displays for an existing home. A mandatory constraint says no new wiring may be installed. The wired option requires new wiring and is eliminated; wireless and hybrid comply. Using benefit scores where higher is better, wireless scores 9 for cost and 8 for reliability; hybrid scores 6 for cost and 10 for reliability. Initially cost has weight 60% and reliability 40%; later cost has 30% and reliability 70%. Which compliant option is preferred in each case?

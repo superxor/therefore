@@ -1,0 +1,9 @@
+Objective A lifecycle includes concept, development, production, operation, sustainment, and disposal or transition. Systems engineering coordinates technical and management processes across it.
+
+Worked example A monitor concept becomes requirements and architecture, then implementation, integration, verification, validation, deployment, and eventual retirement.
+
+Your turn Why tailor lifecycle processes?
+
+Complex example
+
+Compare a low-risk hobby sensor with a safety-critical home monitor. Tailor the lifecycle from concept through disposal for each, identifying where additional review and evidence are warranted.

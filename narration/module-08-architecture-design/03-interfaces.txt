@@ -1,0 +1,9 @@
+Objective An interface defines inputs, outputs, units, timing, protocols, ownership, and compatibility conditions.
+
+Worked example “Controller → display: JSON object with message and level fields, UTF-8 encoded, within 2 seconds of trigger” is more precise than “display communicates.”
+
+Your turn Why verify interface requirements?
+
+Complex example
+
+The controller specification says it sends plain alarm text encoded as UTF-8 within 2 seconds. The display specification requires a JSON object with message and level fields. Both elements pass their individual tests. Find the integration problem and define a verification contract.

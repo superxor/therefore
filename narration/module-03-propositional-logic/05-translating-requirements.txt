@@ -1,0 +1,23 @@
+Objective
+
+“All,” “any,” “only,” “and,” and “or” can change meaning. Formalisation means translating a claim into symbols while preserving its domain, connectives, negation, and scope.
+
+A practical formalisation checklist Understand the claim: What exactly is being asserted or required? Choose the domain: Which objects does the statement range over? Identify atomic claims: Name simple propositions or predicates before combining them. Map connectives: Use ¬, ∧, ∨, →, and ↔ only after checking what each word means. Check scope and meaning: Test the result against examples and, where useful, a truth table.
+
+For propositions, let P mean “the battery is low” and Q mean “the alarm is on.” Then “The battery is low and the alarm is off” becomes P ∧ ¬Q. “If the battery is low, then the alarm is on” becomes P → Q; the arrow does not assert that the battery is low.
+
+Quantified requirements
+
+“Every event is logged and no personal identifiers are logged” needs a domain and a quantifier. With Event(e), Log(e), and PersonalIdentifier(e) as predicates, a possible rendering is:
+
+∀e(Event(e) → (Log(e) ∧ ¬PersonalIdentifier(e)))
+
+The conditional is important: it applies the requirement to each event in the domain without claiming that every object is an event.
+
+Your turn
+
+Formalise “No battery below 10% shall be used” for a domain of batteries. Let Low(b) mean “b is below 10%” and Use(b) mean “b is used.”
+
+Complex example
+
+For a domain of batteries, let Connected(b), Low(b), and Alarm(b) be predicates. Translate: “For every connected battery, the controller shall alarm exactly when the battery is below 10%. No requirement is imposed for disconnected batteries.” Compare this with a translation that forgets the reverse direction.

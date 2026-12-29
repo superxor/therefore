@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Correlation, causation, and confounding &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-02-critical-reasoning/03-correlation-causation", "moduleId": "module-02-critical-reasoning", "slug": "03-correlation-causation", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-02-critical-reasoning", "slug": "04-fallacies-biases"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Critical and Inductive Reasoning
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Correlation, causation, and confounding</h1>
+    <p class="lesson-meta">
+      Lesson 3 of 4 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Avoid inferring a cause from association alone.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>Two variables can correlate because one causes the other, because a third variable affects both, or by chance. Correlation is evidence to investigate, not proof of causation.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Higher screen brightness may correlate with battery drain, but display model could influence both: some displays are brighter and less power-efficient. A confounder can create or distort an association without the proposed causal relationship.</p>
+<h2 id="what-evidence-helps">What evidence helps?</h2>
+<ul>
+<li>Change one proposed cause while holding other relevant conditions constant.</li>
+<li>Use a controlled experiment or a well-designed comparison.</li>
+<li>Look for a plausible mechanism and consistent results across conditions.</li>
+<li>Consider reverse causation and confounders before making a causal claim.</li>
+</ul>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A plausible confounding structure</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 470 270" role="img" aria-labelledby="visual-62-title visual-62-description"><title id="visual-62-title">A plausible confounding structure</title><desc id="visual-62-description">A plausible confounding structure</desc><defs><marker id="visual-62-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-62-arrow)"></line><line x1="105.0" y1="88.0" x2="105.0" y2="135.0" class="visual-arrow" marker-end="url(#visual-62-arrow)"></line><line x1="276.65" y1="82.7" x2="168.35" y2="140.3" class="visual-arrow" marker-end="url(#visual-62-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Display model</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Screen brightness</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Battery drain</tspan></text></svg></div><ul class="visual-notes"><li>Compare brightness within the same display model, or control for model.</li></ul><figcaption class="visual-caption" aria-live="polite">Display model can influence both screen brightness and battery drain: some displays are brighter and less power-efficient. The brightness → drain arrow is the association to investigate, not proof of causation.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>What evidence would help distinguish causation?</p>
+<details><summary>One answer</summary><p>A controlled experiment that changes brightness within each display model and holds other conditions constant. Consistent results under varied conditions would strengthen the causal inference.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Screen brightness correlates with battery drain. Display model may influence both brightness and drain. Design an investigation that distinguishes these explanations and state what result would support each one.</p>
+<details><summary>Complex solution</summary><ol>
+<li>Identify brightness and display model as candidate causes, battery drain as the outcome, and display model as a possible confounder.</li>
+<li>Randomise brightness settings within each display model while holding battery state, duration, and environment constant.</li>
+<li>Compare drain across brightness settings within each model; an effect of brightness with display model controlled supports a brightness contribution, while display model alone explains the pattern if brightness has no effect.</li>
+<li>Repeat under varied conditions and consider reverse causation or chance before making a causal claim.</li>
+</ol>
+<p><strong>Takeaway:</strong> Controlled comparisons test alternative causal structures rather than treating correlation as proof.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Correlation, causation, and confounding check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-02-critical-reasoning/03-correlation-causation/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> A confounder is…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>A variable associated with both exposure and outcome</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Always the cause</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>A type of proof</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>A system boundary</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Correlation alone establishes…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Causation</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>A controlled experiment</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>An association</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>A valid deduction</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-02-critical-reasoning/03-correlation-causation.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-02-critical-reasoning/03-correlation-causation/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../02-induction-sampling/index.html">&larr; Induction and sampling</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-02-critical-reasoning/03-correlation-causation/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-02-critical-reasoning/03-correlation-causation/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

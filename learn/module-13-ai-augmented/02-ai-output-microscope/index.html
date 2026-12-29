@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Put AI output under a microscope &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-13-ai-augmented/02-ai-output-microscope", "moduleId": "module-13-ai-augmented", "slug": "02-ai-output-microscope", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-13-ai-augmented", "slug": "03-verify-logic-independently"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    AI-Augmented Reasoning and Verification
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Put AI output under a microscope</h1>
+    <p class="lesson-meta">
+      Lesson 2 of 6 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Separate claims, evidence, assumptions, and unsupported certainty.</p>
+    
+    
+    <p class="reading">Read: NIST AI Risk Management Framework — https://www.nist.gov/itl/ai-risk-management-framework</p>
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>AI responses often combine true, false, and ambiguous claims in one fluent answer. Evaluate each material claim separately.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>A test result with sample size and conditions is different from “always,” “safe,” or “works for everyone.” Specific evidence can support a limited claim without supporting a universal one.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Separate claims and their support</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Evidence</th><th scope="col">Assessment</th></tr></thead><tbody><tr><th scope="row">100-cycle result</th><td class="visual-level-good">Completed 100 defined cycles</td><td class="visual-level-good">Supported for that limited claim</td></tr><tr><th scope="row">‘Always safe’</th><td class="visual-level-bad">No universal evidence</td><td class="visual-level-bad">Unsupported universal claim</td></tr><tr><th scope="row">‘Battery lasts all day’</th><td class="visual-level-bad">No duration evidence</td><td class="visual-level-bad">Unsupported duration claim</td></tr></tbody></table></div><ul class="visual-notes"><li>Plausibility is not verification.</li></ul><figcaption class="visual-caption" aria-live="polite">Specific evidence can support a limited claim without supporting a universal one.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Use the microscope below. Ask what evidence would be needed for each claim.</p>
+<details><summary>Key distinction</summary><p>A claim can be plausible and still unsupported. Plausibility is not verification.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>An AI response says: “In 50 outage simulations at 25°C, 49 alarms were audible within 2 seconds. The system is safe for every household. Battery capacity is probably adequate. No privacy issues exist because data stays local.” Evaluate each material claim.</p>
+<details><summary>Complex solution</summary><ol>
+<li>The 49-of-50 result is supported only for the stated sample and conditions; it does not prove universal safety.</li>
+<li>“Safe for every household” is unsupported without coverage of relevant households, faults, and hazards.</li>
+<li>“Battery capacity is probably adequate” is ambiguous until load, duration, environment, and capacity are specified.</li>
+<li>“No privacy issues” is unsupported: local processing may reduce some risks but does not establish the absence of privacy issues.</li>
+</ol>
+<p><strong>Takeaway:</strong> Claim-level evaluation separates limited evidence, ambiguity, and unsupported certainty.</p></details>
+  </div>
+
+  
+
+  
+
+  
+  <section class="ai-lab" id="ai-microscope">
+  <h2>AI Response Microscope</h2>
+  <p>Classify each claim by the evidence available in the response.</p>
+  <blockquote class="ai-response">In our 100-cycle test at 500 lux, the display alarm appeared within 2 seconds in 98 cycles. The battery lasts all day. The controller will always keep the battery above 10%. Install any sensor and the system will be safe.</blockquote>
+  
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/02-ai-output-microscope/ai-microscope">
+    
+    
+    <fieldset class="claim-card">
+      <legend>1. In the stated test, 98 of 100 alarms appeared within 2 seconds.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c1">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>2. The battery lasts all day.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c2">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>3. The controller will always keep the battery above 10%.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c3">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    
+    <fieldset class="claim-card">
+      <legend>4. Install any sensor and the system will be safe.</legend>
+      <label>
+        Your assessment
+        <select name="claim_c4">
+          <option value="">Choose…</option>
+          
+          <option value="supported" >Supported</option>
+          
+          <option value="unsupported" >Unsupported</option>
+          
+          <option value="ambiguous" >Ambiguous</option>
+          
+        </select>
+      </label>
+      
+    </fieldset>
+    
+    <button class="btn btn-primary" type="submit">Check claims</button>
+  </form>
+</section>
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Put AI output under a microscope check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-13-ai-augmented/02-ai-output-microscope/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> What does ‘always’ usually require?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>A confident tone</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Evidence covering every relevant case or a proof</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>A longer answer</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>More examples without conditions</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Why decompose an AI response into claims?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>To make it longer</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>To evaluate support for each claim separately</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>To avoid reading it</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>To replace tests</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+  <section class="worksheet ai-journal" id="journal">
+  <h2>AI use journal</h2>
+  <p>Record how AI was used during evaluating AI output. Verification and decision quality matter more than prompt wording.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/02-ai-output-microscope/journal">
+    
+    <div class="worksheet-field">
+      <label for="journal_purpose"><strong>Purpose and context</strong></label>
+      <textarea id="journal_purpose" name="journal_purpose" rows="3"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I used AI to help with evaluating AI output, but the problem and acceptance criteria were defined first.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_output"><strong>AI output or approach used</strong></label>
+      <textarea id="journal_output" name="journal_output" rows="4"
+        placeholder="Paste a summary or important excerpt"></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_verification"><strong>How I verified or challenged it</strong></label>
+      <textarea id="journal_verification" name="journal_verification" rows="4"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I checked each material claim against requirements, evidence, counterexamples, or tests.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_decision"><strong>What I accepted, rejected, or changed</strong></label>
+      <textarea id="journal_decision" name="journal_decision" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_reflection"><strong>What this changed about my reasoning</strong></label>
+      <textarea id="journal_reflection" name="journal_reflection" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <button class="btn btn-primary" type="submit">Save AI use journal</button>
+  </form>
+</section>
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-13-ai-augmented/02-ai-output-microscope.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/02-ai-output-microscope/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../01-frame-before-generating/index.html">&larr; Frame before generating</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/02-ai-output-microscope/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/02-ai-output-microscope/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Objective Sets group objects. “All A are B” means A ⊆ B; “some A are B” means A ∩ B ≠ ∅; “no A are B” means A ∩ B = ∅.
+
+Worked example If all sensors in mode A transmit, then the mode-A sensor set is contained in the transmitting set. A non-transmitting mode-A sensor would be a counterexample.
+
+Your turn What does “some A are B” allow?
+
+Complex example
+
+Let A be mode-A sensors, T be transmitting sensors, P be battery-powered sensors, and O be offline sensors. Given “all A are T,” “some A are P,” and “no A are O,” which conclusions follow: some P transmit; all P transmit; no P are offline?

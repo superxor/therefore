@@ -1,0 +1,9 @@
+Objective Reliability concerns continued correct function; safety concerns avoidance of unacceptable harm; human factors concerns usable interaction under real conditions.
+
+Worked example A monitor needs fault detection, safe-state behavior, clear alarms, and usable controls—not just correct nominal calculations.
+
+Your turn Why consider abnormal conditions?
+
+Complex example
+
+A monitor passes nominal calculations but must also handle a stuck sensor, missing display data, and a user pressing the wrong control. Assign reliability, safety, and human-factors concerns and identify evidence for each.

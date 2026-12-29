@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course map and diagnostic &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-00-orientation/02-course-map-diagnostic", "moduleId": "module-00-orientation", "slug": "02-course-map-diagnostic", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-01-arguments", "slug": "01-propositions-premises-conclusions"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Orientation
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Course map and diagnostic</h1>
+    <p class="lesson-meta">
+      Lesson 2 of 2 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Set your starting point and see how the two tracks fit together.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="how-to-use-the-course">How to use the course</h2>
+<p>Move through the reasoning modules first when possible. The systems modules then reuse argument analysis, quantifiers, counterexamples, evidence, and decision criteria.</p>
+<h2 id="diagnostic">Diagnostic</h2>
+<p>Try to classify this argument without looking ahead: “All sensors in mode A send data. Sensor S is in mode A. Therefore S sends data.” You do not need to score yourself; notice whether you can identify the premises and conclusion.</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>The course builds in layers</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-55-title visual-55-description"><title id="visual-55-title">The course builds in layers</title><desc id="visual-55-description">The course builds in layers</desc><defs><marker id="visual-55-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-55-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-55-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-55-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Reasoning foundations</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Critical reasoning</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Systems engineering</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">AI-assisted practice</tspan></text></svg></div><ul class="visual-notes"><li>The diagnostic is a starting point, not a gate.</li></ul><figcaption class="visual-caption" aria-live="polite">Each later stage reuses earlier reasoning tools with a new engineering context.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Choose one topic you find confusing. Save a note and return to it after the related checkpoint.</p>
+<details><summary>Diagnostic answer</summary><p>The premises are the two “All/Sensor” statements; the conclusion is “S sends data.” The argument has the valid form All A are B; S is A; therefore S is B.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Classify this diagnostic set without looking at the later modules: (1) “All mode-A sensors send data; S is a mode-A sensor; therefore S sends data.” (2) “Ninety percent of sampled devices passed; therefore the production process is reliable.” (3) “The controller and display work separately, so the integrated system works.” Which skills does each case exercise?</p>
+<details><summary>Complex solution</summary><ol>
+<li>For (1), identify the two premises and conclusion: it has the valid form “All A are B; S is A; therefore S is B.”</li>
+<li>For (2), classify the argument as inductive: its sample-based probable conclusion is not a deductive guarantee, so inspect the sampling evidence.</li>
+<li>For (3), identify the missing integration or interface premise; separate element success does not establish that the integrated system works.</li>
+<li>Use the results to choose the relevant reasoning, evidence, or systems skill rather than assigning a score.</li>
+</ol>
+<p><strong>Takeaway:</strong> The diagnostic is a map of reasoning skills: validity, inductive support, and integration each need different evidence.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Course map and diagnostic check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-00-orientation/02-course-map-diagnostic/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> What is the main purpose of the diagnostic?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>To assign a grade</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>To notice your starting points</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>To lock later lessons</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>To replace practice</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Which skill is reused in systems engineering?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Only calculus</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Only memory of terminology</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>Counterexamples and traceable evidence</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>Only diagram drawing</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-00-orientation/02-course-map-diagnostic.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-00-orientation/02-course-map-diagnostic/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../01-two-ways-of-knowing/index.html">&larr; Two ways of knowing</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-00-orientation/02-course-map-diagnostic/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-00-orientation/02-course-map-diagnostic/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Objective Architecture is the fundamental organization of a system embodied in elements, relationships, and principles. Different views serve different audiences.
+
+Worked example A context view shows the monitor and user; an internal view shows controller and battery; a decision record explains why one architecture was chosen.
+
+Your turn Why need more than one view?
+
+Complex example
+
+For the monitor, prepare a context view, an internal block view, an alarm sequence view, and a decision record comparing wired and wireless displays. Explain which stakeholder concern each view addresses and how inconsistencies are detected.

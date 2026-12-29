@@ -1,0 +1,9 @@
+Objective ¬∀x P(x) is ∃x ¬P(x); ¬∃x P(x) is ∀x ¬P(x).
+
+Worked example “Not every battery alarms” means some battery does not alarm. It does not mean no battery alarms.
+
+Your turn Negate ∀x∃y R(x,y).
+
+Complex example
+
+Let R(x,y) mean “sensor x sends a message to display y,” with nonempty sensor and display domains. Negate ∀x∃y R(x,y), then compare the result with ∀x∀y ¬R(x,y) and explain the difference.

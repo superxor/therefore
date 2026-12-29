@@ -1,0 +1,9 @@
+Objective Technical planning defines activities, responsibilities, reviews, and measures. Coordination keeps requirements, interfaces, and design decisions aligned.
+
+Worked example A review checklist assigns each open interface to an owner and links it to affected requirements and tests.
+
+Your turn Why assign interface ownership?
+
+Complex example
+
+Two interfaces remain open: sensor–controller and controller–display. Assign owners, reviews, and verification activities so a threshold change cannot bypass coordination.

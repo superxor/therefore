@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan and allocate work &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-13-ai-augmented/04-plan-and-allocate-work", "moduleId": "module-13-ai-augmented", "slug": "04-plan-and-allocate-work", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-13-ai-augmented", "slug": "05-evaluate-ai-systems"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    AI-Augmented Reasoning and Verification
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Plan and allocate work</h1>
+    <p class="lesson-meta">
+      Lesson 4 of 6 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Use dependencies, durations, and critical paths to reason about a plan.</p>
+    
+    
+    <p class="reading">Read: SEBoK: Verification and Validation of AI-Enabled Systems — https://sebokwiki.org/wiki/Verification_and_Validation_of_Systems_in_Which_AI_is_a_Key_Element</p>
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>A plan is a network of tasks, dependencies, and constraints. AI can propose tasks, but you should examine whether the sequence is feasible and where delay propagates.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Requirements can precede both architecture and verification planning. Integration cannot finish until both are complete.</p>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Dependencies determine the schedule</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 470 395" role="img" aria-labelledby="visual-104-title visual-104-description"><title id="visual-104-title">Dependencies determine the schedule</title><desc id="visual-104-description">Dependencies determine the schedule</desc><defs><marker id="visual-104-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="200.0" y1="49.0" x2="245.0" y2="49.0" class="visual-arrow" marker-end="url(#visual-104-arrow)"></line><line x1="276.65" y1="82.7" x2="168.35" y2="140.3" class="visual-arrow" marker-end="url(#visual-104-arrow)"></line><line x1="200.0" y1="174.0" x2="245.0" y2="174.0" class="visual-arrow" marker-end="url(#visual-104-arrow)"></line><line x1="105.0" y1="213.0" x2="105.0" y2="260.0" class="visual-arrow" marker-end="url(#visual-104-arrow)"></line><line x1="340.0" y1="213.0" x2="340.0" y2="260.0" class="visual-arrow" marker-end="url(#visual-104-arrow)"></line><line x1="200.0" y1="299.0" x2="245.0" y2="299.0" class="visual-arrow" marker-end="url(#visual-104-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Frame</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Needs</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="174" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Requirements</tspan></text><rect x="255" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="174" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Architecture</tspan></text><rect x="20" y="270" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="299" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">V&amp;V plan</tspan></text><rect x="255" y="270" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="299" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Integration</tspan></text></svg></div><ul class="visual-notes"><li>Improving a non-critical task may not shorten the project; improving a critical task can.</li></ul><figcaption class="visual-caption" aria-live="polite">Follow dependency arrows: integration cannot finish until both architecture and verification planning are complete.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Change durations in the planning lab. Watch the project duration and critical path move.</p>
+<details><summary>Planning insight</summary><p>Improving a non-critical task may not shorten the project; improving a critical task can.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Assume finish-to-start dependencies and no resource constraints. Tasks: A requirements (2 days, no predecessor); B architecture (3, after A); C verification plan (2, after A); D integration (4, after B and C); E deployment (1, after D). Compute the schedule and critical path. What happens if B grows by 1 day or C grows by 1 day?</p>
+<details><summary>Complex solution</summary><ol>
+<li>A runs from day 0 to 2; B runs from 2 to 5; C runs from 2 to 4.</li>
+<li>D starts after both B and C, at day 5, and finishes at day 9; E runs from day 9 to day 10.</li>
+<li>The critical path is A → B → D → E with length 10 days; C has 1 day of slack before D can start.</li>
+<li>Increasing B by 1 day moves D and E and makes the project 11 days; increasing C by 1 day uses its slack and leaves the project at 10 days.</li>
+</ol>
+<p><strong>Takeaway:</strong> Dependencies determine the critical path, and slack explains why some task delays do not extend the project.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="ai-lab planning-lab" id="planning-lab">
+  <h2>Planning lab: energy monitor project</h2>
+  <p>Edit task durations and recalculate. Dependencies remain fixed so you can see how the schedule and critical path respond.</p>
+  
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/04-plan-and-allocate-work/planning">
+    <div class="table-scroll">
+      <table class="planning-table">
+        <thead><tr><th>Task</th><th>Depends on</th><th>Duration</th><th>Start</th><th>Finish</th><th>Critical</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td>Frame problem</td>
+            <td>—</td>
+            <td><input type="number" min="0" step="0.5" name="duration_frame" value="2" aria-label="Duration for Frame problem"></td>
+            <td>0</td>
+            <td>2.0</td>
+            <td><span class="badge badge-done">critical</span></td>
+          </tr>
+          
+          <tr>
+            <td>Elicit needs</td>
+            <td>frame</td>
+            <td><input type="number" min="0" step="0.5" name="duration_needs" value="3" aria-label="Duration for Elicit needs"></td>
+            <td>2.0</td>
+            <td>5.0</td>
+            <td><span class="badge badge-done">critical</span></td>
+          </tr>
+          
+          <tr>
+            <td>Write requirements</td>
+            <td>needs</td>
+            <td><input type="number" min="0" step="0.5" name="duration_requirements" value="4" aria-label="Duration for Write requirements"></td>
+            <td>5.0</td>
+            <td>9.0</td>
+            <td><span class="badge badge-done">critical</span></td>
+          </tr>
+          
+          <tr>
+            <td>Design architecture</td>
+            <td>requirements</td>
+            <td><input type="number" min="0" step="0.5" name="duration_architecture" value="3" aria-label="Duration for Design architecture"></td>
+            <td>9.0</td>
+            <td>12.0</td>
+            <td><span class="badge badge-done">critical</span></td>
+          </tr>
+          
+          <tr>
+            <td>Plan verification</td>
+            <td>requirements</td>
+            <td><input type="number" min="0" step="0.5" name="duration_vvplan" value="2" aria-label="Duration for Plan verification"></td>
+            <td>9.0</td>
+            <td>11.0</td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td>Integrate and test</td>
+            <td>architecture, vvplan</td>
+            <td><input type="number" min="0" step="0.5" name="duration_integration" value="4" aria-label="Duration for Integrate and test"></td>
+            <td>12.0</td>
+            <td>16.0</td>
+            <td><span class="badge badge-done">critical</span></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Project duration:</strong> 16.0 · <strong>Critical path:</strong> Frame problem → Elicit needs → Write requirements → Design architecture → Integrate and test</p>
+    <button class="btn btn-primary" type="submit">Recalculate &amp; save plan</button>
+  </form>
+</section>
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Plan and allocate work check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-13-ai-augmented/04-plan-and-allocate-work/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> The critical path determines…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>The shortest possible project duration</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Which tasks limit project completion</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>Only cost</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Only risk</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> A task with slack may…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Always be skipped</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Have duration changes that do not affect project duration</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>Prove safety</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>Replace dependencies</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+  <section class="worksheet ai-journal" id="journal">
+  <h2>AI use journal</h2>
+  <p>Record how AI was used during planning and allocation. Verification and decision quality matter more than prompt wording.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/04-plan-and-allocate-work/journal">
+    
+    <div class="worksheet-field">
+      <label for="journal_purpose"><strong>Purpose and context</strong></label>
+      <textarea id="journal_purpose" name="journal_purpose" rows="3"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I used AI to help with planning and allocation, but the problem and acceptance criteria were defined first.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_output"><strong>AI output or approach used</strong></label>
+      <textarea id="journal_output" name="journal_output" rows="4"
+        placeholder="Paste a summary or important excerpt"></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_verification"><strong>How I verified or challenged it</strong></label>
+      <textarea id="journal_verification" name="journal_verification" rows="4"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I checked each material claim against requirements, evidence, counterexamples, or tests.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_decision"><strong>What I accepted, rejected, or changed</strong></label>
+      <textarea id="journal_decision" name="journal_decision" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_reflection"><strong>What this changed about my reasoning</strong></label>
+      <textarea id="journal_reflection" name="journal_reflection" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <button class="btn btn-primary" type="submit">Save AI use journal</button>
+  </form>
+</section>
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-13-ai-augmented/04-plan-and-allocate-work.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/04-plan-and-allocate-work/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../03-verify-logic-independently/index.html">&larr; Verify logic independently</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/04-plan-and-allocate-work/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/04-plan-and-allocate-work/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

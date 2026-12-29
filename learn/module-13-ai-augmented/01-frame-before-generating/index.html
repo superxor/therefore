@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame before generating &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-13-ai-augmented/01-frame-before-generating", "moduleId": "module-13-ai-augmented", "slug": "01-frame-before-generating", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-13-ai-augmented", "slug": "02-ai-output-microscope"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    AI-Augmented Reasoning and Verification
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Frame before generating</h1>
+    <p class="lesson-meta">
+      Lesson 1 of 6 in this module
+      
+      
+      
+      <a class="badge badge-quiz" href="#worksheet">worksheet</a>
+    </p>
+    
+    <p class="lesson-summary">Define the problem and success criteria before asking AI for a solution.</p>
+    
+    
+    <p class="reading">Read: NIST AI Risk Management Framework — https://www.nist.gov/itl/ai-risk-management-framework</p>
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>A useful AI interaction starts with a framed problem, not a request for an answer. Define stakeholders, context, constraints, success criteria, and unknowns.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>“Build an AI app” is vague. “For homeowners, design a monitor that alerts within 2 seconds during outages, subject to safety and privacy constraints” gives AI something useful to evaluate.</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Frame before generating</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-101-title visual-101-description"><title id="visual-101-title">Frame before generating</title><desc id="visual-101-description">Frame before generating</desc><defs><marker id="visual-101-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-101-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-101-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-101-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="57" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Stakeholders + context</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="57" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Constraints + unknowns</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Success criteria</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Generate + verify</tspan></text></svg></div><ul class="visual-notes"><li>‘Build an AI app’ is vague; a framed problem gives output something to be evaluated against.</li></ul><figcaption class="visual-caption" aria-live="polite">A useful prompt defines the problem and the evidence needed to evaluate the result.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>What would you need to know before generating a requirements document?</p>
+<details><summary>One answer</summary><p>Stakeholders, intended use, mandatory constraints, measurable outcomes, and what evidence would count as success.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>An AI prompt says only “make monitor requirements.” Reframe it for homeowners, outage conditions, safety and privacy constraints, measurable success criteria, and unknowns. What would you check in any generated requirements document?</p>
+<details><summary>Complex solution</summary><ol>
+<li>Frame the stakeholders and intended use: homeowners need an understandable alert during outages.</li>
+<li>State mandatory safety and privacy constraints and measurable criteria such as alarm timing and user comprehension.</li>
+<li>Identify unknowns including sensor failure behaviour, interface compatibility, and representative operating conditions.</li>
+<li>Check generated requirements against that frame, trace them to needs, and require human review of unsupported claims.</li>
+</ol>
+<p><strong>Takeaway:</strong> A framed problem gives AI-assisted work criteria for evaluation before an answer is accepted.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Frame before generating check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-13-ai-augmented/01-frame-before-generating/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> What should come first in an AI-assisted engineering task?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>A long prompt</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>A framed problem and success criteria</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>A code snippet</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>A confidence score</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Which is a success criterion?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>The AI sounds confident</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>The alarm is visible within 2 seconds under defined conditions</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>The prompt is short</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>The model is popular</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+  <section class="worksheet" id="worksheet">
+  <h2>Problem frame worksheet</h2>
+  <p>Frame the work before involving AI.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/01-frame-before-generating/worksheet">
+    
+    <div class="worksheet-field">
+      <label for="field_problem"><strong>Problem and intended use</strong></label>
+      
+      <textarea id="field_problem" name="field_problem" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Homeowners need a visible outage alert during power interruptions.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_stakeholders"><strong>Stakeholders and constraints</strong></label>
+      
+      <textarea id="field_stakeholders" name="field_stakeholders" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Homeowner and electrician; safety, cost, privacy, and installation constraints apply.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_success"><strong>Measurable success criteria</strong></label>
+      
+      <textarea id="field_success" name="field_success" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">The alarm is visible within 2 seconds under 500 lux and is understood by representative users.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_unknowns"><strong>Unknowns to investigate</strong></label>
+      
+      <textarea id="field_unknowns" name="field_unknowns" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Sensor failure behavior, interface compatibility, and user response are still unknown.</p>
+      </details>
+      
+    </div>
+    
+
+    
+    <button class="btn btn-primary" type="submit">Save worksheet</button>
+  </form>
+</section>
+  
+
+  
+  <section class="worksheet ai-journal" id="journal">
+  <h2>AI use journal</h2>
+  <p>Record how AI was used during problem framing. Verification and decision quality matter more than prompt wording.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/01-frame-before-generating/journal">
+    
+    <div class="worksheet-field">
+      <label for="journal_purpose"><strong>Purpose and context</strong></label>
+      <textarea id="journal_purpose" name="journal_purpose" rows="3"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I used AI to help with problem framing, but the problem and acceptance criteria were defined first.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_output"><strong>AI output or approach used</strong></label>
+      <textarea id="journal_output" name="journal_output" rows="4"
+        placeholder="Paste a summary or important excerpt"></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_verification"><strong>How I verified or challenged it</strong></label>
+      <textarea id="journal_verification" name="journal_verification" rows="4"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I checked each material claim against requirements, evidence, counterexamples, or tests.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_decision"><strong>What I accepted, rejected, or changed</strong></label>
+      <textarea id="journal_decision" name="journal_decision" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_reflection"><strong>What this changed about my reasoning</strong></label>
+      <textarea id="journal_reflection" name="journal_reflection" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <button class="btn btn-primary" type="submit">Save AI use journal</button>
+  </form>
+</section>
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-13-ai-augmented/01-frame-before-generating.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/01-frame-before-generating/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../../module-11-engineering-management/03-configuration-quality-decisions/index.html">&larr; Configuration, data, quality, and decision records</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/01-frame-before-generating/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/01-frame-before-generating/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

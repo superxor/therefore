@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambiguity, assumptions, and relevance &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-01-arguments/04-ambiguity-assumptions-relevance", "moduleId": "module-01-arguments", "slug": "04-ambiguity-assumptions-relevance", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-02-critical-reasoning", "slug": "01-sets-venn-syllogisms"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Arguments and Evidence
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Ambiguity, assumptions, and relevance</h1>
+    <p class="lesson-meta">
+      Lesson 4 of 4 in this module
+      
+      
+      
+      <a class="badge badge-quiz" href="#worksheet">worksheet</a>
+    </p>
+    
+    <p class="lesson-summary">Repair arguments whose language or hidden assumptions weaken them.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>Words such as “fast,” “safe,” and “all” can be ambiguous. Hidden assumptions can make an argument invalid or irrelevant. Good analysis makes the intended meaning and missing support explicit before judging the argument.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>“The monitor is fast” is incomplete until we specify fast at what task, under what load, and measured how. A better version is: “Under 100 simulated operating cycles, the system completes 99 cycles without a safety-critical fault.”</p>
+<p>Now the claim has a measurable condition and evidence can be sought.</p>
+<h2 id="find-and-repair-weak-support">Find and repair weak support</h2>
+<p>When analysing an argument:</p>
+<ol>
+<li>Identify ambiguous terms and choose the intended meaning.</li>
+<li>Name any unstated premise that the conclusion needs.</li>
+<li>Check whether each premise is relevant to that conclusion.</li>
+<li>Rewrite the argument with the missing support made visible.</li>
+</ol>
+<p>For example, “Everyone uses this design, so it must be safe” relies on an unstated assumption that popularity is evidence of safety. That assumption may be false; relevant safety test results are needed instead.</p>
+<figure class="visual-figure visual-flow" data-visual data-visual-kind="flow"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Make a vague claim evaluable</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 760 120" role="img" aria-labelledby="visual-59-title visual-59-description"><title id="visual-59-title">Make a vague claim evaluable</title><desc id="visual-59-description">Make a vague claim evaluable</desc><defs><marker id="visual-59-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="190" y1="57" x2="200" y2="57" class="visual-arrow" marker-end="url(#visual-59-arrow)"></line><line x1="380" y1="57" x2="390" y2="57" class="visual-arrow" marker-end="url(#visual-59-arrow)"></line><line x1="570" y1="57" x2="580" y2="57" class="visual-arrow" marker-end="url(#visual-59-arrow)"></line><rect x="20" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="49" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Vague: system is</tspan><tspan x="105" dy="16">reliable</tspan></text><rect x="210" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="295" y="49" class="visual-node-label" text-anchor="middle"><tspan x="295" dy="0">Define task and</tspan><tspan x="295" dy="16">conditions</tspan></text><rect x="400" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="485" y="57" class="visual-node-label" text-anchor="middle"><tspan x="485" dy="0">Choose a measure</tspan></text><rect x="590" y="28" width="170" height="58" rx="12" class="visual-node"></rect><text x="675" y="57" class="visual-node-label" text-anchor="middle"><tspan x="675" dy="0">Seek relevant evidence</tspan></text></svg></div><ul class="visual-notes"><li>‘Fast’, ‘safe’, and ‘all’ need especially careful interpretation.</li></ul><figcaption class="visual-caption" aria-live="polite">Clarity comes before evidence collection.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Make “The system is reliable” testable by adding a measure and conditions.</p>
+<details><summary>One answer</summary><p>“Under 100 simulated operating cycles, the system completes 99 cycles without a safety-critical fault.” Other precise measures and conditions are acceptable if they make the claim testable.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Repair this argument: “The new monitor is safe because everyone uses it and the design looks modern.” Identify ambiguous language, hidden assumptions, and relevant evidence; then rewrite the claim so it can be tested.</p>
+<details><summary>Complex solution</summary><ol>
+<li>“Safe” needs a harm, conditions, and acceptance criterion; “looks modern” is not a safety measure.</li>
+<li>The argument assumes that widespread use and appearance provide evidence about safety, which is not established.</li>
+<li>Replace popularity with relevant evidence such as representative fault tests, safe-state behaviour, and operational validation.</li>
+<li>A possible repair is: “Under the specified outage test, the monitor enters its safe state in 100 of 100 cycles”; broader validation remains necessary.</li>
+</ol>
+<p><strong>Takeaway:</strong> Making terms and assumptions explicit turns an unsupported label into a claim that can be evaluated.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Ambiguity, assumptions, and relevance check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-01-arguments/04-ambiguity-assumptions-relevance/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> What makes ‘The system is fast’ ambiguous?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>It is false</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>It has no measurable conditions</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>It is inductive</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>It has too many premises</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> A hidden assumption is…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>An unstated premise needed for the reasoning</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>A conclusion</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>A truth table</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>A system boundary</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+  <section class="worksheet" id="worksheet">
+  <h2>Argument analysis worksheet</h2>
+  <p>Analyze an argument before judging whether you agree with it.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/04-ambiguity-assumptions-relevance/worksheet">
+    
+    <div class="worksheet-field">
+      <label for="field_argument"><strong>Argument</strong></label>
+      
+      <textarea id="field_argument" name="field_argument" rows="3"
+        placeholder="Paste or write the argument"></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">All sensors in mode A transmit. Sensor S is in mode A. Therefore S transmits.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_conclusion"><strong>Conclusion</strong></label>
+      
+      <input id="field_conclusion" name="field_conclusion" type="text"
+        value="" placeholder="">
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Sensor S transmits.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_assumption"><strong>Hidden assumption or ambiguity</strong></label>
+      
+      <textarea id="field_assumption" name="field_assumption" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">‘Transmit’ and ‘mode A’ need precise meanings in a real requirement.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_evaluation"><strong>Validity and evidence</strong></label>
+      
+      <textarea id="field_evaluation" name="field_evaluation" rows="4"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">The form is valid; soundness depends on whether both premises are true.</p>
+      </details>
+      
+    </div>
+    
+
+    
+    <button class="btn btn-primary" type="submit">Save worksheet</button>
+  </form>
+</section>
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-01-arguments/04-ambiguity-assumptions-relevance.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/04-ambiguity-assumptions-relevance/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../03-validity-soundness-strength/index.html">&larr; Validity, soundness, strength, and cogency</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/04-ambiguity-assumptions-relevance/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/04-ambiguity-assumptions-relevance/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

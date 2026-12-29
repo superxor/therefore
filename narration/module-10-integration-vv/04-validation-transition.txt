@@ -1,0 +1,9 @@
+Objective Validation uses operational or representative evidence. Transition moves the system into use; sustainment covers operation, maintenance, and change; disposal handles retirement.
+
+Worked example Validate alarms with representative users during realistic outages. Transition includes training and deployment; sustainment includes maintenance and updates.
+
+Your turn Why validate in representative conditions?
+
+Complex example
+
+Plan the path from validation to sustained use for a home monitor: representative outage tests, deployment training, maintenance updates, and battery recycling at retirement. Classify the activities and identify the evidence needed at each transition.

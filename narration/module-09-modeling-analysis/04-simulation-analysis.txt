@@ -1,0 +1,9 @@
+Objective Simulation explores behavior under conditions. Sensitivity analysis changes assumptions. Fault analysis asks what happens when elements or interfaces fail.
+
+Worked example Vary sensor noise and battery capacity; then simulate a stuck sensor and missing display message.
+
+Your turn Why can a nominal simulation miss risk?
+
+Complex example
+
+Design a simulation plan for a monitor with sensor noise, variable battery capacity, a stuck sensor, and a missing display message. Separate nominal, sensitivity, and fault cases and state the expected safe behaviour.

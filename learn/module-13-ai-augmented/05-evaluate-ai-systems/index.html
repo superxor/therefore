@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluate AI-enabled systems &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-13-ai-augmented/05-evaluate-ai-systems", "moduleId": "module-13-ai-augmented", "slug": "05-evaluate-ai-systems", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-13-ai-augmented", "slug": "06-decide-and-defend"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    AI-Augmented Reasoning and Verification
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Evaluate AI-enabled systems</h1>
+    <p class="lesson-meta">
+      Lesson 5 of 6 in this module
+      
+      
+      
+      <a class="badge badge-quiz" href="#worksheet">worksheet</a>
+    </p>
+    
+    <p class="lesson-summary">Plan verification, validation, adversarial tests, and human oversight.</p>
+    
+    
+    <p class="reading">Read: SEBoK: Verification and Validation of AI-Enabled Systems — https://sebokwiki.org/wiki/Verification_and_Validation_of_Systems_in_Which_AI_is_a_Key_Element</p>
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>AI-enabled systems need evaluation beyond nominal examples. Consider incorrect outputs, adversarial inputs, privacy, security, failure modes, and when a human must review.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>A requirements reviewer AI might hallucinate a requirement. Verification should include claim-level checks, traceability, adversarial cases, and human approval.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Evaluate beyond nominal examples</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Evaluation</th><th scope="col">Control</th></tr></thead><tbody><tr><th scope="row">Hallucinated requirement</th><td class="visual-level-info">Claim-level checks + traceability</td><td class="visual-level-neutral">Independent verification</td></tr><tr><th scope="row">Adversarial input</th><td class="visual-level-warn">Adversarial tests + operational validation</td><td class="visual-level-neutral">Define acceptable response</td></tr><tr><th scope="row">Human override</th><td class="visual-level-good">Reviewer has evidence and authority</td><td class="visual-level-good">Record decisions and residual risk</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Include incorrect outputs, adversarial inputs, privacy, security, and failure modes in the evaluation plan.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Complete the V&amp;V matrix. Include at least one validation activity and one human-oversight control.</p>
+<details><summary>Key distinction</summary><p>A model can pass a benchmark and still fail in a particular operational context.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>A requirements-reviewer AI can invent a requirement, misunderstand adversarial inputs, and expose private context. Design an evaluation plan with claim checks, traceability, adversarial tests, operational validation, and human oversight.</p>
+<details><summary>Complex solution</summary><ol>
+<li>Identify risks: hallucinated requirements, incorrect reasoning, privacy leakage, and inappropriate reliance on AI output.</li>
+<li>Verify material claims against source requirements and trace every accepted requirement to evidence and an owner.</li>
+<li>Test adversarial and ambiguous inputs, incorrect outputs, and failure modes rather than evaluating only nominal examples.</li>
+<li>Validate with representative users in operational conditions and require human approval before AI suggestions affect the baseline.</li>
+</ol>
+<p><strong>Takeaway:</strong> AI-enabled systems need claim-level verification, operational validation, and explicit human controls.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Evaluate AI-enabled systems check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-13-ai-augmented/05-evaluate-ai-systems/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> Which is an AI-specific verification concern?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>Only font size</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Hallucinated claims and unsupported outputs</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>Only proof length</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Only color contrast</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Human oversight is most useful when…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>The human can review evidence and override the system</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>The human ignores the output</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>Automation is always allowed</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>No records are kept</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+  <section class="worksheet" id="worksheet">
+  <h2>AI system V&amp;V matrix</h2>
+  <p>Plan both technical verification and operational validation.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/05-evaluate-ai-systems/worksheet">
+    
+
+    
+    <fieldset class="worksheet-table" data-table-id="ai_vv">
+      <legend><strong>Verification and validation plan</strong></legend>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Risk or requirement</th><th>Method</th><th>Acceptance evidence</th><th>Human control</th><th aria-label="Row actions"></th></tr></thead>
+          <tbody>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 1 column 1"
+                name="table_ai_vv_0_0" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 1 column 2"
+                name="table_ai_vv_0_1" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 1 column 3"
+                name="table_ai_vv_0_2" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 1 column 4"
+                name="table_ai_vv_0_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 2 column 1"
+                name="table_ai_vv_1_0" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 2 column 2"
+                name="table_ai_vv_1_1" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 2 column 3"
+                name="table_ai_vv_1_2" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 2 column 4"
+                name="table_ai_vv_1_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 3 column 1"
+                name="table_ai_vv_2_0" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 3 column 2"
+                name="table_ai_vv_2_1" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 3 column 3"
+                name="table_ai_vv_2_2" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 3 column 4"
+                name="table_ai_vv_2_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 4 column 1"
+                name="table_ai_vv_3_0" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 4 column 2"
+                name="table_ai_vv_3_1" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 4 column 3"
+                name="table_ai_vv_3_2" value=""></td>
+              
+              <td><input type="text" aria-label="Verification and validation plan row 4 column 4"
+                name="table_ai_vv_3_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn add-row">+ Add row</button>
+      
+      <details class="write-model">
+        <summary>Show model table</summary>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Risk or requirement</th><th>Method</th><th>Acceptance evidence</th><th>Human control</th></tr></thead>
+          <tbody><tr><td>Hallucinated requirement</td><td>Claim-level review + test set</td><td>Every material claim traced to evidence</td><td>Reviewer approval</td></tr><tr><td>Unsafe operating mode</td><td>Adversarial test + analysis</td><td>Safe-state behavior demonstrated</td><td>Safety review</td></tr><tr><td>Representative users</td><td>Operational validation</td><td>Users understand and act correctly</td><td>Validation report</td></tr></tbody>
+        </table></div>
+      </details>
+      
+    </fieldset>
+    
+    <button class="btn btn-primary" type="submit">Save worksheet</button>
+  </form>
+</section>
+  
+
+  
+  <section class="worksheet ai-journal" id="journal">
+  <h2>AI use journal</h2>
+  <p>Record how AI was used during AI-system evaluation. Verification and decision quality matter more than prompt wording.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/05-evaluate-ai-systems/journal">
+    
+    <div class="worksheet-field">
+      <label for="journal_purpose"><strong>Purpose and context</strong></label>
+      <textarea id="journal_purpose" name="journal_purpose" rows="3"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I used AI to help with AI-system evaluation, but the problem and acceptance criteria were defined first.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_output"><strong>AI output or approach used</strong></label>
+      <textarea id="journal_output" name="journal_output" rows="4"
+        placeholder="Paste a summary or important excerpt"></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_verification"><strong>How I verified or challenged it</strong></label>
+      <textarea id="journal_verification" name="journal_verification" rows="4"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I checked each material claim against requirements, evidence, counterexamples, or tests.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_decision"><strong>What I accepted, rejected, or changed</strong></label>
+      <textarea id="journal_decision" name="journal_decision" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_reflection"><strong>What this changed about my reasoning</strong></label>
+      <textarea id="journal_reflection" name="journal_reflection" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <button class="btn btn-primary" type="submit">Save AI use journal</button>
+  </form>
+</section>
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-13-ai-augmented/05-evaluate-ai-systems.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/05-evaluate-ai-systems/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../04-plan-and-allocate-work/index.html">&larr; Plan and allocate work</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/05-evaluate-ai-systems/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/05-evaluate-ai-systems/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Objective A good requirement is necessary, unambiguous, consistent, feasible, and verifiable. “Shall” statements should have an observable acceptance condition.
+
+Worked example Replace “The display must be easy to read” with “Under 500 lux, the display presents the alarm within 2 seconds with contrast ratio at least 4.5:1.”
+
+Your turn What is missing from “The battery shall last long”?
+
+Complex example
+
+Rewrite “The display must be easy to read and the battery shall last long” as verifiable requirements. Include conditions and check whether the alarm timing requirement is consistent with them.

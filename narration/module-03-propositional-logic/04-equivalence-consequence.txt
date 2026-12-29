@@ -1,0 +1,9 @@
+Objective A tautology is true in every row; a contradiction is false in every row. P and Q are equivalent when their columns match. Q is a consequence of premises when no row makes all premises true and Q false.
+
+Worked example P ∨ ¬P is a tautology. P ∧ ¬P is a contradiction.
+
+Your turn How would you test whether an argument is valid?
+
+Complex example
+
+Compare two arguments: (1) P → Q, P; therefore Q. (2) Q → P, P; therefore Q. Use truth-table rows to decide validity and explain the difference.

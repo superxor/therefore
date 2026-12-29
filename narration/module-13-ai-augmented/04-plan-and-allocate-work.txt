@@ -1,0 +1,9 @@
+Objective A plan is a network of tasks, dependencies, and constraints. AI can propose tasks, but you should examine whether the sequence is feasible and where delay propagates.
+
+Worked example Requirements can precede both architecture and verification planning. Integration cannot finish until both are complete.
+
+Your turn Change durations in the planning lab. Watch the project duration and critical path move.
+
+Complex example
+
+Assume finish-to-start dependencies and no resource constraints. Tasks: A requirements (2 days, no predecessor); B architecture (3, after A); C verification plan (2, after A); D integration (4, after B and C); E deployment (1, after D). Compute the schedule and critical path. What happens if B grows by 1 day or C grows by 1 day?

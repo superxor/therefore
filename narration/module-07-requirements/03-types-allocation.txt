@@ -1,0 +1,9 @@
+Objective Functional requirements specify behavior; performance requirements specify measurable quality; interface requirements define exchanges; constraints limit solutions.
+
+Worked example “The controller shall sample voltage” is functional. “Sample every 100 ms ± 5 ms” adds performance. Allocation assigns it to the controller.
+
+Your turn Why allocate requirements?
+
+Complex example
+
+Classify and allocate these requirements: “sample voltage,” “sample every 100 ms ± 5 ms,” “controller sends readings to the display using UTF-8 encoding,” and “no new wiring may be installed.” Identify the verification evidence for each.

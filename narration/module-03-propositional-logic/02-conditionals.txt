@@ -1,0 +1,9 @@
+Objective P → Q is false only when P is true and Q is false. Its contrapositive is ¬Q → ¬P and is logically equivalent.
+
+Worked example “If charge is below 10%, then alarm” has contrapositive “If no alarm, then charge is not below 10%.” The converse “If alarm, then low charge” need not hold.
+
+Your turn What is the converse of P → Q?
+
+Complex example
+
+Let P mean “charge is low” and Q mean “the alarm is on.” Derive the contrapositive and converse of P → Q. Then consider (P ∧ R) → Q, where R means “the display is on,” and derive its contrapositive.

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk and expected value &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-05-uncertainty-decisions/02-risk-expected-value", "moduleId": "module-05-uncertainty-decisions", "slug": "02-risk-expected-value", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-05-uncertainty-decisions", "slug": "03-decision-analysis"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Uncertainty and Decisions
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Risk and expected value</h1>
+    <p class="lesson-meta">
+      Lesson 2 of 3 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Combine likelihood and impact in a decision.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>Risk is commonly assessed using likelihood and consequence. Expected value weights outcomes by their probabilities.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>A design with a 10% chance of a loss of USD 100 has expected loss USD 10, before considering other outcomes: expected loss = 0.10 × USD 100 = USD 10.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Expected value does not erase the tail</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Impact</th><th scope="col">Expected loss</th><th scope="col">Safety question</th></tr></thead><tbody><tr><th scope="row">10%</th><td class="visual-level-warn">USD 100</td><td class="visual-level-info">USD 10</td><td class="visual-level-neutral">Is the consequence acceptable?</td></tr><tr><th scope="row">0.1%</th><td class="visual-level-bad">USD 10,000</td><td class="visual-level-info">USD 10</td><td class="visual-level-bad">Severe outcome needs separate treatment</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">The same expected loss can hide very different consequences.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Why is expected value alone insufficient for safety?</p>
+<details><summary>Solution</summary><p>A rare catastrophic outcome may have low expected value but unacceptable consequence; risk criteria and safeguards matter.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Design A has a 5% chance of a USD 1,000 loss and a 95% chance of a USD 100 loss. Design B has a 1% chance of a USD 10,000 loss and a 99% chance of a USD 200 loss. Compare expected losses and apply a constraint that no single outcome may exceed USD 5,000.</p>
+<details><summary>Complex solution</summary><ol>
+<li>Design A’s expected loss is 0.05 × USD 1,000 + 0.95 × USD 100 = USD 50 + USD 95 = USD 145.</li>
+<li>Design B’s expected loss is 0.01 × USD 10,000 + 0.99 × USD 200 = USD 100 + USD 198 = USD 298.</li>
+<li>A has the lower expected loss, but B also has a much more severe tail outcome.</li>
+<li>The USD 5,000 constraint rejects B because its USD 10,000 outcome is unacceptable; A remains permissible under that constraint.</li>
+</ol>
+<p><strong>Takeaway:</strong> Expected value and consequence limits answer different questions and should be used together.</p></details>
+  </div>
+
+  
+
+  
+  <section class="lesson-lab" id="practice-lab">
+  <h2>Practice Lab</h2>
+  <p>Apply this lesson’s ideas to a realistic scenario. Check one answer at a time.</p>
+  
+  
+  
+  <article class="lab-card">
+    <div class="lab-card-head">
+      <span class="module-order">Risk</span>
+      
+    </div>
+    
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-05-uncertainty-decisions/02-risk-expected-value/lab/risk-value">
+      
+        
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> A risk has a 20% likelihood and an impact of USD 50. What is its expected loss in USD?</legend>
+
+  
+    <label class="quiz-opt">
+      <span class="quiz-num-label">Your answer:</span>
+      <input class="quiz-num" type="number" step="any" name="q_risk-value"
+        value="">
+    </label>
+
+  
+
+  
+
+  
+</fieldset>
+
+      
+      <button class="btn btn-primary" type="submit">Check answer</button>
+    </form>
+  </article>
+  
+</section>
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Risk and expected value check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-05-uncertainty-decisions/02-risk-expected-value/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> A risk has a 20% likelihood and an impact of USD 50. What is its expected loss in USD?</legend>
+
+  
+    <label class="quiz-opt">
+      <span class="quiz-num-label">Your answer:</span>
+      <input class="quiz-num" type="number" step="any" name="q_q2"
+        value="">
+    </label>
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Expected value alone may hide…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>All probabilities</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Severe low-probability outcomes</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>The need for numbers</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Base rates only</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-05-uncertainty-decisions/02-risk-expected-value.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-05-uncertainty-decisions/02-risk-expected-value/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../01-probability-bayes/index.html">&larr; Probability, conditional probability, and Bayes&#39; rule</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-05-uncertainty-decisions/02-risk-expected-value/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-05-uncertainty-decisions/02-risk-expected-value/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

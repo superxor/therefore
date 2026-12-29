@@ -1,0 +1,9 @@
+How to use the course Move through the reasoning modules first when possible. The systems modules then reuse argument analysis, quantifiers, counterexamples, evidence, and decision criteria.
+
+Diagnostic Try to classify this argument without looking ahead: “All sensors in mode A send data. Sensor S is in mode A. Therefore S sends data.” You do not need to score yourself; notice whether you can identify the premises and conclusion.
+
+Your turn Choose one topic you find confusing. Save a note and return to it after the related checkpoint.
+
+Complex example
+
+Classify this diagnostic set without looking at the later modules: (1) “All mode-A sensors send data; S is a mode-A sensor; therefore S sends data.” (2) “Ninety percent of sampled devices passed; therefore the production process is reliable.” (3) “The controller and display work separately, so the integrated system works.” Which skills does each case exercise?

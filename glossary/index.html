@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../static/favicon.svg">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../static/quiz.js"></script>
+  <script defer src="../static/worksheets.js"></script>
+  <script defer src="../static/visuals.js"></script>
+  <script defer src="../static/tts.js"></script>
+  <script defer src="../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/glossary", "kind": "glossary", "root": "../"};</script>
+  <script defer src="../static/data.js"></script>
+  <script defer src="../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../review/index.html">Review</a>
+      <a href="index.html">Glossary</a>
+      <a href="../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<section class="hero">
+  <h1>Glossary</h1>
+  <p class="hero-sub">
+    Definitions and theorems worth recalling cold. Each entry links to its
+    lesson; each module has a recall drill that feeds the review scheduler.
+  </p>
+</section>
+
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Orientation</span>
+    <h2>Orientation</h2>
+    <a class="btn" href="../recall/module-00-orientation/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Argument
+        
+        <a class="btn-link" href="../learn/module-00-orientation/01-two-ways-of-knowing/index.html">
+          (01-two-ways-of-knowing)
+        </a>
+      </dt>
+      <dd>A set of premises offered in support of a conclusion.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        System
+        
+        <a class="btn-link" href="../learn/module-00-orientation/01-two-ways-of-knowing/index.html">
+          (01-two-ways-of-knowing)
+        </a>
+      </dt>
+      <dd>Elements organized to achieve a purpose within a boundary and environment.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Evidence
+        
+        <a class="btn-link" href="../learn/module-00-orientation/01-two-ways-of-knowing/index.html">
+          (01-two-ways-of-knowing)
+        </a>
+      </dt>
+      <dd>Observations or reasoning that support a claim.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Arguments and Evidence</span>
+    <h2>Arguments and Evidence</h2>
+    <a class="btn" href="../recall/module-01-arguments/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Argument
+        
+        <a class="btn-link" href="../learn/module-01-arguments/01-propositions-premises-conclusions/index.html">
+          (01-propositions-premises-conclusions)
+        </a>
+      </dt>
+      <dd>A set of propositions in which premises are offered as support for a conclusion.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Premise
+        
+        <a class="btn-link" href="../learn/module-01-arguments/01-propositions-premises-conclusions/index.html">
+          (01-propositions-premises-conclusions)
+        </a>
+      </dt>
+      <dd>A statement offered as support for a conclusion.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Conclusion
+        
+        <a class="btn-link" href="../learn/module-01-arguments/01-propositions-premises-conclusions/index.html">
+          (01-propositions-premises-conclusions)
+        </a>
+      </dt>
+      <dd>The claim that an argument&#39;s premises are intended to support.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Validity
+        
+        <a class="btn-link" href="../learn/module-01-arguments/01-propositions-premises-conclusions/index.html">
+          (01-propositions-premises-conclusions)
+        </a>
+      </dt>
+      <dd>The conclusion must follow if the premises are true.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Soundness
+        
+        <a class="btn-link" href="../learn/module-01-arguments/01-propositions-premises-conclusions/index.html">
+          (01-propositions-premises-conclusions)
+        </a>
+      </dt>
+      <dd>Validity plus all premises being actually true.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Inductive strength
+        
+        <a class="btn-link" href="../learn/module-01-arguments/01-propositions-premises-conclusions/index.html">
+          (01-propositions-premises-conclusions)
+        </a>
+      </dt>
+      <dd>The degree to which true premises make an inductive conclusion probable.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Cogency
+        
+        <a class="btn-link" href="../learn/module-01-arguments/01-propositions-premises-conclusions/index.html">
+          (01-propositions-premises-conclusions)
+        </a>
+      </dt>
+      <dd>A strong inductive argument whose premises are actually true.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Ambiguity
+        
+        <a class="btn-link" href="../learn/module-01-arguments/01-propositions-premises-conclusions/index.html">
+          (01-propositions-premises-conclusions)
+        </a>
+      </dt>
+      <dd>A statement with more than one plausible interpretation.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Critical and Inductive Reasoning</span>
+    <h2>Critical and Inductive Reasoning</h2>
+    <a class="btn" href="../recall/module-02-critical-reasoning/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Induction
+        
+        <a class="btn-link" href="../learn/module-02-critical-reasoning/01-sets-venn-syllogisms/index.html">
+          (01-sets-venn-syllogisms)
+        </a>
+      </dt>
+      <dd>Reasoning from observed cases to a probable broader claim.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Representative sample
+        
+        <a class="btn-link" href="../learn/module-02-critical-reasoning/01-sets-venn-syllogisms/index.html">
+          (01-sets-venn-syllogisms)
+        </a>
+      </dt>
+      <dd>A sample that reflects the relevant population and conditions.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Confounder
+        
+        <a class="btn-link" href="../learn/module-02-critical-reasoning/01-sets-venn-syllogisms/index.html">
+          (01-sets-venn-syllogisms)
+        </a>
+      </dt>
+      <dd>A variable that can distort an observed association.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Formal fallacy
+        
+        <a class="btn-link" href="../learn/module-02-critical-reasoning/01-sets-venn-syllogisms/index.html">
+          (01-sets-venn-syllogisms)
+        </a>
+      </dt>
+      <dd>A fallacy caused by an invalid logical form, such as affirming the consequent.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Informal fallacy
+        
+        <a class="btn-link" href="../learn/module-02-critical-reasoning/01-sets-venn-syllogisms/index.html">
+          (01-sets-venn-syllogisms)
+        </a>
+      </dt>
+      <dd>A fallacy caused by irrelevant support, ambiguity, or an unwarranted assumption.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Fallacy
+        
+        <a class="btn-link" href="../learn/module-02-critical-reasoning/01-sets-venn-syllogisms/index.html">
+          (01-sets-venn-syllogisms)
+        </a>
+      </dt>
+      <dd>A reasoning pattern that undermines support.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Propositional Logic</span>
+    <h2>Propositional Logic</h2>
+    <a class="btn" href="../recall/module-03-propositional-logic/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Conjunction
+        
+        <a class="btn-link" href="../learn/module-03-propositional-logic/01-connectives/index.html">
+          (01-connectives)
+        </a>
+      </dt>
+      <dd>P ∧ Q: true exactly when both components are true.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Contrapositive
+        
+        <a class="btn-link" href="../learn/module-03-propositional-logic/01-connectives/index.html">
+          (01-connectives)
+        </a>
+      </dt>
+      <dd>¬Q → ¬P, equivalent to P → Q.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Formalisation
+        
+        <a class="btn-link" href="../learn/module-03-propositional-logic/01-connectives/index.html">
+          (01-connectives)
+        </a>
+      </dt>
+      <dd>Translating a claim into logical symbols while preserving its meaning, domain, and scope.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Tautology
+        
+        <a class="btn-link" href="../learn/module-03-propositional-logic/01-connectives/index.html">
+          (01-connectives)
+        </a>
+      </dt>
+      <dd>A formula true under every truth assignment.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Logical consequence
+        
+        <a class="btn-link" href="../learn/module-03-propositional-logic/01-connectives/index.html">
+          (01-connectives)
+        </a>
+      </dt>
+      <dd>A conclusion that cannot be false while all premises are true.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Predicates, Quantifiers, and Proof</span>
+    <h2>Predicates, Quantifiers, and Proof</h2>
+    <a class="btn" href="../recall/module-04-predicates-proof/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Predicate
+        
+        <a class="btn-link" href="../learn/module-04-predicates-proof/01-predicates-domains/index.html">
+          (01-predicates-domains)
+        </a>
+      </dt>
+      <dd>An expression that becomes a proposition when its object is specified.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Domain
+        
+        <a class="btn-link" href="../learn/module-04-predicates-proof/01-predicates-domains/index.html">
+          (01-predicates-domains)
+        </a>
+      </dt>
+      <dd>The collection of objects over which a predicate or quantifier ranges.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Universal quantifier
+        
+        <a class="btn-link" href="../learn/module-04-predicates-proof/01-predicates-domains/index.html">
+          (01-predicates-domains)
+        </a>
+      </dt>
+      <dd>∀x P(x): every object in the domain has P.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Existential quantifier
+        
+        <a class="btn-link" href="../learn/module-04-predicates-proof/01-predicates-domains/index.html">
+          (01-predicates-domains)
+        </a>
+      </dt>
+      <dd>∃x P(x): at least one object has P.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Counterexample
+        
+        <a class="btn-link" href="../learn/module-04-predicates-proof/01-predicates-domains/index.html">
+          (01-predicates-domains)
+        </a>
+      </dt>
+      <dd>A domain case that falsifies a universal claim.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Uncertainty and Decisions</span>
+    <h2>Uncertainty and Decisions</h2>
+    <a class="btn" href="../recall/module-05-uncertainty-decisions/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Conditional probability
+        
+        <a class="btn-link" href="../learn/module-05-uncertainty-decisions/01-probability-bayes/index.html">
+          (01-probability-bayes)
+        </a>
+      </dt>
+      <dd>P(A|B): probability of A given that B is known.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Base rate
+        
+        <a class="btn-link" href="../learn/module-05-uncertainty-decisions/01-probability-bayes/index.html">
+          (01-probability-bayes)
+        </a>
+      </dt>
+      <dd>The prior frequency of a hypothesis in the relevant population.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Expected value
+        
+        <a class="btn-link" href="../learn/module-05-uncertainty-decisions/01-probability-bayes/index.html">
+          (01-probability-bayes)
+        </a>
+      </dt>
+      <dd>Probability-weighted average of possible outcomes.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Trade study
+        
+        <a class="btn-link" href="../learn/module-05-uncertainty-decisions/01-probability-bayes/index.html">
+          (01-probability-bayes)
+        </a>
+      </dt>
+      <dd>Structured comparison of alternatives against explicit criteria.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Systems Foundations and Lifecycle</span>
+    <h2>Systems Foundations and Lifecycle</h2>
+    <a class="btn" href="../recall/module-06-systems-foundations/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        System boundary
+        
+        <a class="btn-link" href="../learn/module-06-systems-foundations/01-systems-boundaries/index.html">
+          (01-systems-boundaries)
+        </a>
+      </dt>
+      <dd>The separation between system elements and the environment.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Stakeholder
+        
+        <a class="btn-link" href="../learn/module-06-systems-foundations/01-systems-boundaries/index.html">
+          (01-systems-boundaries)
+        </a>
+      </dt>
+      <dd>A person or group affected by or involved with the system.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Emergent property
+        
+        <a class="btn-link" href="../learn/module-06-systems-foundations/01-systems-boundaries/index.html">
+          (01-systems-boundaries)
+        </a>
+      </dt>
+      <dd>A behavior arising from interactions among system elements.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Lifecycle
+        
+        <a class="btn-link" href="../learn/module-06-systems-foundations/01-systems-boundaries/index.html">
+          (01-systems-boundaries)
+        </a>
+      </dt>
+      <dd>The stages a system passes through from concept to retirement.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Requirements</span>
+    <h2>Requirements</h2>
+    <a class="btn" href="../recall/module-07-requirements/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Requirement
+        
+        <a class="btn-link" href="../learn/module-07-requirements/01-eliciting-needs/index.html">
+          (01-eliciting-needs)
+        </a>
+      </dt>
+      <dd>A verifiable statement of what a system must do or satisfy.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Allocation
+        
+        <a class="btn-link" href="../learn/module-07-requirements/01-eliciting-needs/index.html">
+          (01-eliciting-needs)
+        </a>
+      </dt>
+      <dd>Assignment of a requirement to a responsible system element.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Traceability
+        
+        <a class="btn-link" href="../learn/module-07-requirements/01-eliciting-needs/index.html">
+          (01-eliciting-needs)
+        </a>
+      </dt>
+      <dd>Documented relationships among needs, requirements, design, and evidence.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Baseline
+        
+        <a class="btn-link" href="../learn/module-07-requirements/01-eliciting-needs/index.html">
+          (01-eliciting-needs)
+        </a>
+      </dt>
+      <dd>A reviewed and controlled version of requirements or design artifacts.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Architecture, Design, and Interfaces</span>
+    <h2>Architecture, Design, and Interfaces</h2>
+    <a class="btn" href="../recall/module-08-architecture-design/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Architecture
+        
+        <a class="btn-link" href="../learn/module-08-architecture-design/01-architecture-views/index.html">
+          (01-architecture-views)
+        </a>
+      </dt>
+      <dd>The fundamental organization of elements, relationships, and principles.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Decomposition
+        
+        <a class="btn-link" href="../learn/module-08-architecture-design/01-architecture-views/index.html">
+          (01-architecture-views)
+        </a>
+      </dt>
+      <dd>Division of behavior or physical elements into manageable parts.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Interface
+        
+        <a class="btn-link" href="../learn/module-08-architecture-design/01-architecture-views/index.html">
+          (01-architecture-views)
+        </a>
+      </dt>
+      <dd>A defined exchange between system elements or with the environment.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Human factors
+        
+        <a class="btn-link" href="../learn/module-08-architecture-design/01-architecture-views/index.html">
+          (01-architecture-views)
+        </a>
+      </dt>
+      <dd>Design concerned with people, tasks, and operating conditions.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Modeling and Analysis</span>
+    <h2>Modeling and Analysis</h2>
+    <a class="btn" href="../recall/module-09-modeling-analysis/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        MBSE
+        
+        <a class="btn-link" href="../learn/module-09-modeling-analysis/01-block-functional-diagrams/index.html">
+          (01-block-functional-diagrams)
+        </a>
+      </dt>
+      <dd>Model-based systems engineering using models as primary artifacts.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        State machine
+        
+        <a class="btn-link" href="../learn/module-09-modeling-analysis/01-block-functional-diagrams/index.html">
+          (01-block-functional-diagrams)
+        </a>
+      </dt>
+      <dd>A model of states, events, and transitions.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Sequence diagram
+        
+        <a class="btn-link" href="../learn/module-09-modeling-analysis/01-block-functional-diagrams/index.html">
+          (01-block-functional-diagrams)
+        </a>
+      </dt>
+      <dd>A model of message exchanges over time.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Sensitivity analysis
+        
+        <a class="btn-link" href="../learn/module-09-modeling-analysis/01-block-functional-diagrams/index.html">
+          (01-block-functional-diagrams)
+        </a>
+      </dt>
+      <dd>Study of how outcomes change when assumptions vary.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Integration, Verification, and Validation</span>
+    <h2>Integration, Verification, and Validation</h2>
+    <a class="btn" href="../recall/module-10-integration-vv/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Verification
+        
+        <a class="btn-link" href="../learn/module-10-integration-vv/01-integration/index.html">
+          (01-integration)
+        </a>
+      </dt>
+      <dd>Evidence that specified requirements are met.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Validation
+        
+        <a class="btn-link" href="../learn/module-10-integration-vv/01-integration/index.html">
+          (01-integration)
+        </a>
+      </dt>
+      <dd>Evidence that the system meets real needs in intended use.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Integration
+        
+        <a class="btn-link" href="../learn/module-10-integration-vv/01-integration/index.html">
+          (01-integration)
+        </a>
+      </dt>
+      <dd>Assembly of elements into larger systems with interface checks.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Sustainment
+        
+        <a class="btn-link" href="../learn/module-10-integration-vv/01-integration/index.html">
+          (01-integration)
+        </a>
+      </dt>
+      <dd>Operation, maintenance, and lifecycle support after deployment.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">Engineering Management</span>
+    <h2>Engineering Management</h2>
+    <a class="btn" href="../recall/module-11-engineering-management/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Configuration management
+        
+        <a class="btn-link" href="../learn/module-11-engineering-management/01-technical-planning/index.html">
+          (01-technical-planning)
+        </a>
+      </dt>
+      <dd>Control of identifiable baselines and their changes.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Risk register
+        
+        <a class="btn-link" href="../learn/module-11-engineering-management/01-technical-planning/index.html">
+          (01-technical-planning)
+        </a>
+      </dt>
+      <dd>A record of risks, responses, owners, and residual checks.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Decision record
+        
+        <a class="btn-link" href="../learn/module-11-engineering-management/01-technical-planning/index.html">
+          (01-technical-planning)
+        </a>
+      </dt>
+      <dd>A durable explanation of a decision, alternatives, and rationale.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Baseline
+        
+        <a class="btn-link" href="../learn/module-11-engineering-management/01-technical-planning/index.html">
+          (01-technical-planning)
+        </a>
+      </dt>
+      <dd>A reviewed and controlled version of engineering artifacts.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+<section class="module-card">
+  <div class="module-head">
+    <span class="module-order">AI-Augmented Reasoning and Verification</span>
+    <h2>AI-Augmented Reasoning and Verification</h2>
+    <a class="btn" href="../recall/module-13-ai-augmented/index.html">Recall drill</a>
+  </div>
+  <dl class="glossary">
+    
+    <div class="glossary-entry">
+      <dt>
+        Problem frame
+        
+        <a class="btn-link" href="../learn/module-13-ai-augmented/01-frame-before-generating/index.html">
+          (01-frame-before-generating)
+        </a>
+      </dt>
+      <dd>The problem, stakeholders, constraints, success criteria, and unknowns defined before solution generation.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Claim-level verification
+        
+        <a class="btn-link" href="../learn/module-13-ai-augmented/01-frame-before-generating/index.html">
+          (01-frame-before-generating)
+        </a>
+      </dt>
+      <dd>Evaluating each material claim separately for evidence and support.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Calibration
+        
+        <a class="btn-link" href="../learn/module-13-ai-augmented/01-frame-before-generating/index.html">
+          (01-frame-before-generating)
+        </a>
+      </dt>
+      <dd>The relationship between confidence and actual correctness or reliability.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Critical path
+        
+        <a class="btn-link" href="../learn/module-13-ai-augmented/01-frame-before-generating/index.html">
+          (01-frame-before-generating)
+        </a>
+      </dt>
+      <dd>The longest dependency chain that determines earliest project completion.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        Human oversight
+        
+        <a class="btn-link" href="../learn/module-13-ai-augmented/01-frame-before-generating/index.html">
+          (01-frame-before-generating)
+        </a>
+      </dt>
+      <dd>A review process with authority to inspect evidence and override AI output.</dd>
+    </div>
+    
+    <div class="glossary-entry">
+      <dt>
+        AI use journal
+        
+        <a class="btn-link" href="../learn/module-13-ai-augmented/01-frame-before-generating/index.html">
+          (01-frame-before-generating)
+        </a>
+      </dt>
+      <dd>A record of AI purpose, output, verification, decisions, and reflection.</dd>
+    </div>
+    
+  </dl>
+</section>
+
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

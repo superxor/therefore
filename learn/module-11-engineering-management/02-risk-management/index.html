@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk management &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-11-engineering-management/02-risk-management", "moduleId": "module-11-engineering-management", "slug": "02-risk-management", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-11-engineering-management", "slug": "03-configuration-quality-decisions"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Engineering Management
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Risk management</h1>
+    <p class="lesson-meta">
+      Lesson 2 of 3 in this module
+      
+      
+      
+      <a class="badge badge-quiz" href="#worksheet">worksheet</a>
+    </p>
+    
+    <p class="lesson-summary">Identify, assess, mitigate, and monitor technical risk.</p>
+    
+    
+    <p class="reading">Read: Systems Engineering Body of Knowledge — https://sebokwiki.org/</p>
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>Risk management identifies uncertain events that could affect objectives, assesses likelihood and impact, and tracks mitigation.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Risk: sensor noise causes false alarms. Mitigation: filtering and range checks. Monitor: false-alarm rate in tests.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Risk is a continuing management process</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Mitigation</th><th scope="col">Monitor</th><th scope="col">Residual risk</th></tr></thead><tbody><tr><th scope="row">Sensor noise → false alarms</th><td class="visual-level-good">Filtering + range checks</td><td class="visual-level-warn">False-alarm rate in tests</td><td class="visual-level-neutral">Remaining false-alarm risk</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">Identify → assess → mitigate → monitor. Mitigation does not necessarily eliminate risk.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Why monitor a risk after mitigation?</p>
+<details><summary>Solution</summary><p>Mitigation may fail or conditions may change, so residual risk needs continuing attention.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Sensor noise can cause false alarms. Filtering and range checks are proposed as mitigations. Assess the risk before and after mitigation, define residual risk, and choose monitoring evidence.</p>
+<details><summary>Complex solution</summary><ol>
+<li>Identify the uncertain event, cause, and consequence: noise produces false alarms that may distract users or trigger unsafe responses.</li>
+<li>Assess the pre-mitigation likelihood and impact using test evidence and operational conditions.</li>
+<li>Implement filtering and range checks, then reassess likelihood, impact, and any new failure modes they introduce.</li>
+<li>Monitor false-alarm rate, sensor faults, and changed operating conditions; residual risk may remain even after mitigation.</li>
+</ol>
+<p><strong>Takeaway:</strong> Risk management continues after mitigation through residual-risk review and monitoring.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Risk management check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-11-engineering-management/02-risk-management/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> Risk assessment considers…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>Likelihood and impact</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Only visual style</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>Only proof length</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Only stakeholder count</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Residual risk is…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Risk remaining after mitigation</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Risk that was deleted</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>A proof step</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>A system boundary</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+  <section class="worksheet" id="worksheet">
+  <h2>Risk register worksheet</h2>
+  <p>Record uncertain events, their consequences, and evidence that mitigations work.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-11-engineering-management/02-risk-management/worksheet">
+    
+
+    
+    <fieldset class="worksheet-table" data-table-id="risks">
+      <legend><strong>Technical risk register</strong></legend>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Risk event</th><th>Likelihood / impact</th><th>Mitigation</th><th>Owner / residual check</th><th aria-label="Row actions"></th></tr></thead>
+          <tbody>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Technical risk register row 1 column 1"
+                name="table_risks_0_0" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 1 column 2"
+                name="table_risks_0_1" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 1 column 3"
+                name="table_risks_0_2" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 1 column 4"
+                name="table_risks_0_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Technical risk register row 2 column 1"
+                name="table_risks_1_0" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 2 column 2"
+                name="table_risks_1_1" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 2 column 3"
+                name="table_risks_1_2" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 2 column 4"
+                name="table_risks_1_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Technical risk register row 3 column 1"
+                name="table_risks_2_0" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 3 column 2"
+                name="table_risks_2_1" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 3 column 3"
+                name="table_risks_2_2" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 3 column 4"
+                name="table_risks_2_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+            
+            <tr>
+              
+              <td><input type="text" aria-label="Technical risk register row 4 column 1"
+                name="table_risks_3_0" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 4 column 2"
+                name="table_risks_3_1" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 4 column 3"
+                name="table_risks_3_2" value=""></td>
+              
+              <td><input type="text" aria-label="Technical risk register row 4 column 4"
+                name="table_risks_3_3" value=""></td>
+              
+              <td class="row-actions"><button type="button" class="btn-link remove-row">Remove</button></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn add-row">+ Add row</button>
+      
+      <details class="write-model">
+        <summary>Show model table</summary>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Risk event</th><th>Likelihood / impact</th><th>Mitigation</th><th>Owner / residual check</th></tr></thead>
+          <tbody><tr><td>Stuck sensor causes false alarm</td><td>Medium / high</td><td>Range check and safe-state alarm</td><td>Controls owner / fault test</td></tr><tr><td>Wireless link drops</td><td>Medium / medium</td><td>Store and forward messages</td><td>Integration owner / dropout test</td></tr></tbody>
+        </table></div>
+      </details>
+      
+    </fieldset>
+    
+    <button class="btn btn-primary" type="submit">Save worksheet</button>
+  </form>
+</section>
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-11-engineering-management/02-risk-management.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-11-engineering-management/02-risk-management/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../01-technical-planning/index.html">&larr; Technical planning and coordination</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-11-engineering-management/02-risk-management/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-11-engineering-management/02-risk-management/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

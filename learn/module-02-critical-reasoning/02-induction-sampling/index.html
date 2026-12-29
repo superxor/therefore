@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Induction and sampling &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-02-critical-reasoning/02-induction-sampling", "moduleId": "module-02-critical-reasoning", "slug": "02-induction-sampling", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-02-critical-reasoning", "slug": "03-correlation-causation"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Critical and Inductive Reasoning
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Induction and sampling</h1>
+    <p class="lesson-meta">
+      Lesson 2 of 4 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Assess whether evidence represents the wider population.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>Inductive generalization moves from observed cases to a broader claim. Sample size, representativeness, and independence affect how strong that support is.</p>
+<h2 id="what-makes-inductive-evidence-strong">What makes inductive evidence strong?</h2>
+<p>Evaluate the evidence before accepting the conclusion:</p>
+<ul>
+<li><strong>Population:</strong> What group or conditions does the conclusion cover?</li>
+<li><strong>Sample:</strong> Were the observed cases drawn from that population and under comparable conditions?</li>
+<li><strong>Representativeness:</strong> Does the sample include the variety that matters?</li>
+<li><strong>Independence:</strong> Are the cases genuinely separate observations, or repeated measurements of the same case?</li>
+<li><strong>Alternative explanations:</strong> Could bias, chance, or a confounder explain the pattern?</li>
+</ul>
+<p>A large biased sample can still mislead: size may make the wrong estimate look more precise without repairing systematic bias.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Five batteries from one production batch may not represent batteries from another batch or environment. Even fifty batteries from that same batch would not automatically establish reliability across all operating conditions.</p>
+<figure class="visual-figure visual-bars" data-visual data-visual-kind="bars"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Coverage matters more than size alone</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 700 164" role="img" aria-labelledby="visual-61-title visual-61-description"><title id="visual-61-title">Coverage matters more than size alone</title><desc id="visual-61-description">Coverage matters more than size alone</desc><defs><marker id="visual-61-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><text x="12" y="38" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">One batch</tspan></text><rect x="200" y="20" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="20" width="66.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="38" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">limited</tspan></text><text x="12" y="86" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">Several batches</tspan></text><rect x="200" y="68" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="68" width="198.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="86" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">partial</tspan></text><text x="12" y="134" class="visual-bar-label" text-anchor="start"><tspan x="12" dy="0">Batches + conditions</tspan></text><rect x="200" y="116" width="330" height="24" rx="6" class="visual-bar-track"></rect><rect x="200" y="116" width="330.0" height="24" rx="6" class="visual-bar-fill"></rect><text x="550" y="134" class="visual-bar-value" text-anchor="start"><tspan x="550" dy="0">broad</tspan></text></svg></div><ul class="visual-notes"><li>A large biased sample can be precisely wrong.</li></ul><figcaption class="visual-caption" aria-live="polite">Illustrative coverage of relevant conditions; these values are not experimental measurements.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Why can a large biased sample still mislead, and what would you check before generalising?</p>
+<details><summary>Solution</summary><p>Size does not repair systematic bias; it can make the wrong estimate more precise. Check the population, sampling method, relevant conditions, and alternative explanations before generalising.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Forty batteries from one production batch are tested at 25°C; 38 pass. A manager concludes that all batteries across future batches and temperatures are reliable. Evaluate the observed rate, coverage, and a better evidence plan.</p>
+<details><summary>Complex solution</summary><ol>
+<li>The observed pass rate is 38/40 = 95% for the tested cases; uncertainty about the broader population remains.</li>
+<li>The sample covers one batch and one temperature, not future batches or other operating conditions.</li>
+<li>A larger sample from the same batch would not repair that coverage gap.</li>
+<li>Draw a representative sample across batches, temperatures, loads, and production conditions, then report the limits of the resulting inference.</li>
+</ol>
+<p><strong>Takeaway:</strong> A precise estimate for a narrow sample can still be weak evidence for a broad conclusion.</p></details>
+  </div>
+
+  
+
+  
+  <section class="lesson-lab" id="practice-lab">
+  <h2>Practice Lab</h2>
+  <p>Apply this lesson’s ideas to a realistic scenario. Check one answer at a time.</p>
+  
+  
+  
+  <article class="lab-card">
+    <div class="lab-card-head">
+      <span class="module-order">Induction</span>
+      
+    </div>
+    
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-02-critical-reasoning/02-induction-sampling/lab/inductive-evidence">
+      
+        
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> You want to estimate reliability across a product family. Which evidence is strongest?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_inductive-evidence" value="0"
+        >
+      <span>Five convenient devices</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_inductive-evidence" value="1"
+        >
+      <span>One successful production batch</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_inductive-evidence" value="2"
+        >
+      <span>A representative sample across relevant batches and conditions</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_inductive-evidence" value="3"
+        >
+      <span>Only devices that passed</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+      
+      <button class="btn btn-primary" type="submit">Check answer</button>
+    </form>
+  </article>
+  
+</section>
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Induction and sampling check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-02-critical-reasoning/02-induction-sampling/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> Which sample is most representative?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>Five convenient friends</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>One batch only</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>A random sample across relevant batches and conditions</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Only successful cases</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> A large biased sample can…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Guarantee truth</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Be precisely wrong</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>Eliminate confounding</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>Prove causation</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-02-critical-reasoning/02-induction-sampling.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-02-critical-reasoning/02-induction-sampling/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../01-sets-venn-syllogisms/index.html">&larr; Sets, Venn diagrams, and syllogisms</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-02-critical-reasoning/02-induction-sampling/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-02-critical-reasoning/02-induction-sampling/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

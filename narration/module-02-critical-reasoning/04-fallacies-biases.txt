@@ -1,0 +1,23 @@
+Objective
+
+A fallacy is a recurring reasoning pattern that undermines support. Formal fallacies depend on an invalid logical form; informal fallacies involve irrelevant support, ambiguity, or unwarranted assumptions. Cognitive biases can shape attention and judgment, but a bias label is not an argument analysis.
+
+Formal fallacies: the form is invalid
+
+These arguments can fail regardless of the particular subject matter: Affirming the consequent: “If P, then Q. Q. Therefore P.” The premise “if P, then Q” does not say that Q can arise only from P. Denying the antecedent: “If P, then Q. Not P. Therefore not Q.” Q might also have another cause.
+
+To check a formal fallacy, write the form and look for a counterexample: make the premises true while the conclusion is false.
+
+Informal fallacies: the support is defective
+
+These often concern relevance or clarity rather than logical form: Appeal to popularity: “Everyone uses it, so it must be safe.” Popularity alone is not safety evidence. Ad hominem: attacking the speaker instead of examining the claim. Straw man: replacing a claim with an easier-to-refute version. Begging the question: assuming the conclusion within a premise. False dilemma: presenting two options as exhaustive when others exist.
+
+A fallacious argument can still have a true conclusion. The fallacy tells us that the given support is defective, not that the conclusion is automatically false.
+
+Your turn
+
+Repair “Everyone uses this design, so it must be safe” by asking for safety evidence rather than counting users.
+
+Complex example
+
+Analyse: “If the sensor is connected, the alarm works. The alarm works, so the sensor is connected. Everyone uses this design, so it is safe. You are wrong because you do not understand the design.” Identify the reasoning defects and repair the support.

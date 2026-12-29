@@ -1,0 +1,9 @@
+Objective A state machine shows states, events, and transitions. A sequence diagram shows how elements exchange messages over time.
+
+Worked example Battery states: Normal → Low → Critical → Shutdown. Each arrow needs a triggering event and, where needed, a guard: for example, low charge triggers the Low state and an alarm message to the display. Shutdown is a terminal state unless further events are explicitly defined.
+
+Your turn Why model invalid transitions?
+
+Complex example
+
+Model battery states Normal, Low, Critical, and Shutdown. Normal → Low occurs when charge is below 10%; Low → Critical below 5%; Critical → Normal only after recharge above 12%; Normal, Low, or Critical → Shutdown on a shutdown command. What happens if charge rises from 4% to 11% while Critical, and how should display messages be modelled?

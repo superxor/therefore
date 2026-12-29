@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validity, soundness, strength, and cogency &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-01-arguments/03-validity-soundness-strength", "moduleId": "module-01-arguments", "slug": "03-validity-soundness-strength", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-01-arguments", "slug": "04-ambiguity-assumptions-relevance"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Arguments and Evidence
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Validity, soundness, strength, and cogency</h1>
+    <p class="lesson-meta">
+      Lesson 3 of 4 in this module
+      
+      
+      <a class="badge badge-quiz" href="exercises/index.html">exercises</a>
+      
+    </p>
+    
+    <p class="lesson-summary">Evaluate logical form separately from factual truth and evidence.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>An argument is <strong>valid</strong> when its conclusion must follow if its premises are true. It is <strong>sound</strong> when it is valid and all its premises are actually true. For an inductive argument, <strong>strength</strong> concerns how probable the conclusion is given the premises; a <strong>cogent</strong> inductive argument is strong and has true premises.</p>
+<h2 id="evaluate-deductive-arguments">Evaluate deductive arguments</h2>
+<p>Use two separate checks:</p>
+<ol>
+<li><strong>Form:</strong> Could the premises all be true while the conclusion is false? If so, the argument is invalid. A counterexample to that form shows invalidity.</li>
+<li><strong>Facts:</strong> Are the premises actually true? A valid argument with a false premise is unsound.</li>
+</ol>
+<p>Validity is about logical form, not whether the conclusion happens to be true. A valid argument can have a false premise and a false conclusion; validity only requires that the conclusion could not be false while all the premises are true.</p>
+<h2 id="evaluate-inductive-arguments">Evaluate inductive arguments</h2>
+<p>Ask whether the premises make the conclusion reasonably probable:</p>
+<ul>
+<li>Is the evidence relevant to the claim?</li>
+<li>Is the sample representative and sufficiently large?</li>
+<li>Are there alternative explanations or missing conditions?</li>
+<li>Does the evidence support “probably” rather than merely “possibly”?</li>
+</ul>
+<p>A strong inductive argument with false premises is not cogent. Strength and truth are again separate checks.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Separate form from facts</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Form</th><th scope="col">Premises</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Valid + true premises</th><td class="visual-level-good">Valid</td><td class="visual-level-good">True</td><td class="visual-level-good">Sound</td></tr><tr><th scope="row">Valid + false premise</th><td class="visual-level-good">Valid</td><td class="visual-level-bad">False</td><td class="visual-level-warn">Unsound</td></tr><tr><th scope="row">Invalid</th><td class="visual-level-bad">Invalid</td><td class="visual-level-neutral">May vary</td><td class="visual-level-bad">Not sound</td></tr></tbody></table></div><figcaption class="visual-caption" aria-live="polite">A counterexample tests form; evidence about the premises tests soundness.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Why can a valid argument have a false conclusion? What additional question would you ask about an inductive argument with strong evidence?</p>
+<details><summary>Solution</summary><p>Validity only preserves truth from premises to conclusion. If a premise is false, the conclusion can be false too. For an inductive argument, also examine whether the evidence is representative and strong enough to support the probabilistic conclusion.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Evaluate: “Every battery in batch B passed inspection; battery X is in batch B; therefore X passed.” The records show that 20% of batch-B inspections were skipped. Then evaluate: “Every sampled device passed; therefore all production devices will pass.”</p>
+<details><summary>Complex solution</summary><ol>
+<li>The first argument has a valid form, but a skipped inspection means at least one premise may be false.</li>
+<li>Because a premise can be false, the first argument is not shown to be sound; validity alone is insufficient.</li>
+<li>The second argument is inductive, but its universal future conclusion overclaims the sample; at most it supports a probabilistic conclusion about a defined population.</li>
+<li>Assess its strength using sampling method, population, conditions, and alternative explanations before calling it cogent.</li>
+</ol>
+<p><strong>Takeaway:</strong> Soundness adds true premises to validity; cogency adds true premises to strong inductive support.</p></details>
+  </div>
+
+  
+
+  
+  <section class="lesson-lab" id="practice-lab">
+  <h2>Practice Lab</h2>
+  <p>Apply this lesson’s ideas to a realistic scenario. Check one answer at a time.</p>
+  
+  
+  
+  <article class="lab-card">
+    <div class="lab-card-head">
+      <span class="module-order">Validity</span>
+      
+    </div>
+    
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-01-arguments/03-validity-soundness-strength/lab/valid-form">
+      
+        
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> A monitor argument says: ‘All sensors in mode A transmit. Sensor S is in mode A. Therefore S transmits.’ What is the logical form?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_valid-form" value="0"
+        >
+      <span>Valid</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_valid-form" value="1"
+        >
+      <span>Invalid</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_valid-form" value="2"
+        >
+      <span>Valid only if every sensor transmits</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_valid-form" value="3"
+        >
+      <span>Inductive</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+      
+      <button class="btn btn-primary" type="submit">Check answer</button>
+    </form>
+  </article>
+  
+</section>
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Validity, soundness, strength, and cogency check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-01-arguments/03-validity-soundness-strength/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> A valid argument with one false premise is…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>Sound</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Invalid</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>Unsound</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Inductive</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Inductive strength concerns…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Guaranteed conclusion</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>How probable the conclusion is given the premises</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>The number of premises</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>Truth-table size</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which check best evaluates a deductive argument?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>Count how many people agree</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>Look for a case where all premises are true and the conclusion is false</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>Assume the conclusion is true because it is plausible</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>Measure the sample size only</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-01-arguments/03-validity-soundness-strength.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/03-validity-soundness-strength/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../02-deductive-inductive/index.html">&larr; Deductive and inductive arguments</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/03-validity-soundness-strength/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/03-validity-soundness-strength/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

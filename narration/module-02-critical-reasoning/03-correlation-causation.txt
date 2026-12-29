@@ -1,0 +1,17 @@
+Objective
+
+Two variables can correlate because one causes the other, because a third variable affects both, or by chance. Correlation is evidence to investigate, not proof of causation.
+
+Worked example
+
+Higher screen brightness may correlate with battery drain, but display model could influence both: some displays are brighter and less power-efficient. A confounder can create or distort an association without the proposed causal relationship.
+
+What evidence helps? Change one proposed cause while holding other relevant conditions constant. Use a controlled experiment or a well-designed comparison. Look for a plausible mechanism and consistent results across conditions. Consider reverse causation and confounders before making a causal claim.
+
+Your turn
+
+What evidence would help distinguish causation?
+
+Complex example
+
+Screen brightness correlates with battery drain. Display model may influence both brightness and drain. Design an investigation that distinguishes these explanations and state what result would support each one.

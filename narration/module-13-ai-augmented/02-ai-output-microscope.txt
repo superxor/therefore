@@ -1,0 +1,9 @@
+Objective AI responses often combine true, false, and ambiguous claims in one fluent answer. Evaluate each material claim separately.
+
+Worked example A test result with sample size and conditions is different from “always,” “safe,” or “works for everyone.” Specific evidence can support a limited claim without supporting a universal one.
+
+Your turn Use the microscope below. Ask what evidence would be needed for each claim.
+
+Complex example
+
+An AI response says: “In 50 outage simulations at 25°C, 49 alarms were audible within 2 seconds. The system is safe for every household. Battery capacity is probably adequate. No privacy issues exist because data stays local.” Evaluate each material claim.

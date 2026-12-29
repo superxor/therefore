@@ -1,0 +1,9 @@
+Objective ¬P negates P; P ∧ Q is true only when both are true; P ∨ Q is true when at least one is true.
+
+Worked example “The alarm is on and the battery is low” is P ∧ Q. Inclusive “or” includes the both-true case; exclusive “or” is true only when exactly one component is true.
+
+Your turn When is ¬(P ∧ Q) true?
+
+Complex example
+
+Let P mean “the battery is low,” Q mean “the alarm is on,” and R mean “the display is on.” A requirement says: “If P and R, then Q; if not P, then not Q.” What is specified, and what case remains unspecified?

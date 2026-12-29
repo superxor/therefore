@@ -1,0 +1,9 @@
+Objective A defensible decision records alternatives, evidence, trade-offs, residual risk, and who accepted the outcome.
+
+Worked example Choosing the fastest AI-generated plan is not enough. Compare compliance, verification effort, risk, cost, and reversibility.
+
+Your turn Complete the decision record, then write a short defense without AI assistance.
+
+Complex example
+
+Compare three AI-generated plans. Fast costs USD 4 but has no verification plan, while a mandatory requirement says every plan must include verification. Compliant costs USD 8, meets all requirements, and has moderate residual integration risk. Modular costs USD 7, meets all requirements, has high residual integration risk, and uses reversible interfaces. The project gives lower residual integration risk priority over the USD 1 cost saving. Choose and defend a plan without relying on the AI’s confidence score.

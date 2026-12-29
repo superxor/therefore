@@ -1,0 +1,9 @@
+Objective Requirements engineering starts with needs, not a preferred solution. Elicitation uses interviews, observation, documents, and workshops.
+
+Worked example Instead of asking “Do you want a screen?”, ask “What information do you need during an outage?”
+
+Your turn Why observe users instead of relying only on interviews?
+
+Complex example
+
+During interviews, users say they “want a screen.” Observation during outages shows they rely on an audible alarm while wearing gloves and cannot use a display. A regulator separately needs audit records. Turn this evidence into needs rather than jumping to a solution.

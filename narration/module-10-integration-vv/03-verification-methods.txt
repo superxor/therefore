@@ -1,0 +1,9 @@
+Objective Verification can use inspection, analysis, demonstration, test, or a combination. Each requirement needs an appropriate method and acceptance criterion.
+
+Worked example Inspect a wiring diagram; analyze timing; demonstrate a user alarm; test battery cutoff across temperatures.
+
+Your turn Why link each requirement to evidence?
+
+Complex example
+
+Match these requirements to verification methods and acceptance criteria: wiring connections, alarm timing within 2 seconds, display message content, and battery cutoff across temperatures. Then identify the separate evidence needed for user understanding.

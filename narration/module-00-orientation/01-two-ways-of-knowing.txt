@@ -1,0 +1,11 @@
+Objective Reasoning asks whether a conclusion follows. Systems engineering asks whether a designed artifact will serve a real need.
+
+The connection A claim such as “the monitor shall alarm when battery charge is below 10%” combines a logical claim (what must be true) with a system claim (what the artifact must do). Both can be checked with evidence.
+
+Worked example If a requirement says “for every operating mode,” one successful demonstration in one mode is not enough. A counterexample in another mode can falsify the universal claim.
+
+Your turn Name one everyday decision and one physical system. What evidence would you want for each?
+
+Complex example
+
+A monitor requirement says that an alarm shall appear within 2 seconds in every operating mode. Mode A passes 100 test cycles, but mode B has not been tested. What logical and system claims are involved, and what evidence would you request?

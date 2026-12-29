@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decide and defend &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-13-ai-augmented/06-decide-and-defend", "moduleId": "module-13-ai-augmented", "slug": "06-decide-and-defend", "kind": "lesson", "root": "../../../"};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    AI-Augmented Reasoning and Verification
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Decide and defend</h1>
+    <p class="lesson-meta">
+      Lesson 6 of 6 in this module
+      
+      
+      <a class="badge badge-quiz" href="exercises/index.html">exercises</a>
+      <a class="badge badge-quiz" href="#worksheet">worksheet</a>
+    </p>
+    
+    <p class="lesson-summary">Record trade-offs, residual risk, and the reasoning behind a decision.</p>
+    
+    
+    <p class="reading">Read: NIST AI Risk Management Framework — https://www.nist.gov/itl/ai-risk-management-framework</p>
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>A defensible decision records alternatives, evidence, trade-offs, residual risk, and who accepted the outcome.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Choosing the fastest AI-generated plan is not enough. Compare compliance, verification effort, risk, cost, and reversibility.</p>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>A decision you can defend without AI</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Evidence</th><th scope="col">Trade-off</th><th scope="col">Residual risk</th></tr></thead><tbody><tr><th scope="row">Fastest plan</th><td class="visual-level-warn">Schedule estimate</td><td class="visual-level-neutral">Lower verification effort</td><td class="visual-level-bad">Higher uncertainty</td></tr><tr><th scope="row">Compliant plan</th><td class="visual-level-good">Requirements + test evidence</td><td class="visual-level-neutral">More verification effort</td><td class="visual-level-good">Remaining risk accepted by owner</td></tr></tbody></table></div><ul class="visual-notes"><li>Record who accepted the outcome and what evidence would reopen it.</li></ul><figcaption class="visual-caption" aria-live="polite">Compare compliance, verification effort, risk, cost, and reversibility.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Complete the decision record, then write a short defense without AI assistance.</p>
+<details><summary>Defense test</summary><p>Can you explain why the decision is reasonable even if the AI output was wrong?</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Compare three AI-generated plans. Fast costs USD 4 but has no verification plan, while a mandatory requirement says every plan must include verification. Compliant costs USD 8, meets all requirements, and has moderate residual integration risk. Modular costs USD 7, meets all requirements, has high residual integration risk, and uses reversible interfaces. The project gives lower residual integration risk priority over the USD 1 cost saving. Choose and defend a plan without relying on the AI’s confidence score.</p>
+<details><summary>Complex solution</summary><ol>
+<li>Define criteria for mandatory compliance, verification, residual risk, cost, and reversibility before comparing the plans.</li>
+<li>Fast is ineligible because it lacks the mandatory verification plan; Compliant and Modular remain eligible.</li>
+<li>Compliant has moderate residual risk, whereas Modular has high residual risk. Modular’s USD 1 saving and reversibility do not outweigh the project’s stated priority for lower residual integration risk.</li>
+<li>Choose Compliant, record the rejected alternatives and residual-risk owner, and specify evidence that would reopen the decision; do not rely on the AI’s confidence score.</li>
+</ol>
+<p><strong>Takeaway:</strong> A defensible decision makes alternatives, evidence, residual risk, and accountability visible.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Decide and defend check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-13-ai-augmented/06-decide-and-defend/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> A decision record should include…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>Only the final answer</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Alternatives, evidence, rationale, and residual risk</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>Only a prompt</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Only a score</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> Residual risk is…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Risk remaining after mitigation</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Risk that was deleted</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>A prompt</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>A proof step</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+  <section class="worksheet" id="worksheet">
+  <h2>AI-assisted decision record</h2>
+  <p>Make the decision auditable and defensible.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/06-decide-and-defend/worksheet">
+    
+    <div class="worksheet-field">
+      <label for="field_decision"><strong>Decision and context</strong></label>
+      
+      <textarea id="field_decision" name="field_decision" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Adopt a human-reviewed AI requirements assistant for the monitor project.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_alternatives"><strong>Alternatives considered</strong></label>
+      
+      <textarea id="field_alternatives" name="field_alternatives" rows="3"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Fully manual review, unreviewed AI generation, and human-reviewed AI assistance.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="field_rationale"><strong>Evidence, trade-offs, and residual risk</strong></label>
+      
+      <textarea id="field_rationale" name="field_rationale" rows="4"
+        placeholder=""></textarea>
+      
+      
+      
+      <details class="write-model">
+        <summary>Show model answer</summary>
+        <p class="pre-line">Human-reviewed AI reduces drafting effort while preserving verification; residual risk is reviewer overreliance, mitigated by claim-level checks.</p>
+      </details>
+      
+    </div>
+    
+
+    
+    <button class="btn btn-primary" type="submit">Save worksheet</button>
+  </form>
+</section>
+  
+
+  
+  <section class="worksheet ai-journal" id="journal">
+  <h2>AI use journal</h2>
+  <p>Record how AI was used during decision defense. Verification and decision quality matter more than prompt wording.</p>
+  <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/06-decide-and-defend/journal">
+    
+    <div class="worksheet-field">
+      <label for="journal_purpose"><strong>Purpose and context</strong></label>
+      <textarea id="journal_purpose" name="journal_purpose" rows="3"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I used AI to help with decision defense, but the problem and acceptance criteria were defined first.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_output"><strong>AI output or approach used</strong></label>
+      <textarea id="journal_output" name="journal_output" rows="4"
+        placeholder="Paste a summary or important excerpt"></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_verification"><strong>How I verified or challenged it</strong></label>
+      <textarea id="journal_verification" name="journal_verification" rows="4"
+        placeholder=""></textarea>
+      
+      <details class="write-model">
+        <summary>Show example</summary>
+        <p class="pre-line">I checked each material claim against requirements, evidence, counterexamples, or tests.</p>
+      </details>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_decision"><strong>What I accepted, rejected, or changed</strong></label>
+      <textarea id="journal_decision" name="journal_decision" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <div class="worksheet-field">
+      <label for="journal_reflection"><strong>What this changed about my reasoning</strong></label>
+      <textarea id="journal_reflection" name="journal_reflection" rows="3"
+        placeholder=""></textarea>
+      
+    </div>
+    
+    <button class="btn btn-primary" type="submit">Save AI use journal</button>
+  </form>
+</section>
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-13-ai-augmented/06-decide-and-defend.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/06-decide-and-defend/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../05-evaluate-ai-systems/index.html">&larr; Evaluate AI-enabled systems</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-13-ai-augmented/06-decide-and-defend/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

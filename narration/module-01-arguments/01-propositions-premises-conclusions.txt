@@ -1,0 +1,31 @@
+Objective
+
+A proposition is a statement that can be true or false. An argument is a set of propositions in which one or more premises are offered as support for a conclusion. Understanding that distinction is the first step in recognising and analysing arguments.
+
+What counts as an argument?
+
+An argument needs a support relationship, not just several statements placed next to one another: Premises give reasons or evidence for a claim. The conclusion is the claim those reasons are meant to support. The premises need not be true, and the argument need not be good; those are separate questions.
+
+A question, command, or isolated description is not automatically an argument. An explanation can also look similar: an explanation tells us why something is the case, while an argument tries to establish that a claim should be accepted.
+
+Worked example
+
+“The battery shall shut down below 10% because otherwise the cells may be damaged.”
+
+The conclusion is the shutdown requirement. The reason about possible cell damage is the premise. We can reconstruct the argument as: Premise: Otherwise, the cells may be damaged. Conclusion: The battery shall shut down below 10%.
+
+The word “because” is a useful clue, but indicator words are only clues. Read the whole passage to see what is being supported.
+
+Analyse before you judge
+
+When you encounter a passage, ask: What is the main claim? Which statements offer support for it? Is an important premise left implicit? Can I rewrite the passage as a short premise–conclusion structure?
+
+For example, “Every sensor in mode A transmits. Sensor S is in mode A, so S transmits” has two premises and the conclusion “S transmits.” The support comes from the claimed connection between the premises and conclusion.
+
+Your turn
+
+Find the conclusion and premises in: “The controller logged an event because its input changed. Therefore, the input change should be investigated.”
+
+Complex example
+
+Analyse this passage: “The controller shall log every event. Because auditors require a complete record, the controller shall retain each event for 12 months. The display shall not show personal identifiers.” Identify the claims, reconstruct any argument, and find an implicit premise. Distinguish normative requirements from factual support.

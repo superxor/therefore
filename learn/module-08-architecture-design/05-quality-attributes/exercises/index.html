@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercises &middot; Reliability, safety, and human factors &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../../static/style.css">
+  <link rel="stylesheet" href="../../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../../static/quiz.js"></script>
+  <script defer src="../../../../static/worksheets.js"></script>
+  <script defer src="../../../../static/visuals.js"></script>
+  <script defer src="../../../../static/tts.js"></script>
+  <script defer src="../../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-08-architecture-design/05-quality-attributes/exercises", "moduleId": "module-08-architecture-design", "slug": "05-quality-attributes", "kind": "exercises", "root": "../../../../", "next": {"moduleId": "module-09-modeling-analysis", "slug": "01-block-functional-diagrams"}};</script>
+  <script defer src="../../../../static/data.js"></script>
+  <script defer src="../../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../../review/index.html">Review</a>
+      <a href="../../../../glossary/index.html">Glossary</a>
+      <a href="../../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Reliability, safety, and human factors</a>
+    <span class="sep">/</span>
+    Exercises
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Reliability, safety, and human factors workout</h1>
+    <p class="lesson-meta">
+      1 exercise &middot;
+      hints are tiered &mdash; open them only as long as stuck &middot;
+      write-exercises save your text and grade against the rubric
+    </p>
+  </header>
+
+  <form method="post" action="index.html"
+        class="quiz-form" data-static-action="/learn/module-08-architecture-design/05-quality-attributes/exercises">
+    
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> Identify one reliability, one safety, and one human-factors concern for the home energy monitor.</legend>
+
+  
+    <p class="quiz-order-hint">Write your proof or answer here. Save it before
+      revealing the model; grade yourself against the rubric afterwards.</p>
+    <textarea class="write-area" name="q_e1" rows="8"
+      placeholder="Your proof…"></textarea>
+    
+    <div class="write-rubric">
+      <p class="rubric-title">Rubric — check what your writing achieved:</p>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_0" value="on"
+          >
+        <span>Name three distinct concerns</span>
+      </label>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_1" value="on"
+          >
+        <span>Tie each to system behavior</span>
+      </label>
+      
+      <label class="quiz-opt">
+        <input type="checkbox" name="rubric_q_e1_2" value="on"
+          >
+        <span>Suggest evidence or a safeguard</span>
+      </label>
+      
+    </div>
+    
+    
+    <details class="write-model">
+      <summary>Show model proof / solution</summary>
+      <div class="prose"><p>Reliability: sensor data loss. Safety: unsafe charge state without alarm. Human factors: alarm is hard to distinguish in bright light.</p></div>
+    </details>
+    
+  
+
+  
+
+  
+</fieldset>
+
+    <button class="btn btn-primary" type="submit">Check answers &amp; save work</button>
+  </form>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal and existential quantifiers &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-04-predicates-proof/02-quantifiers", "moduleId": "module-04-predicates-proof", "slug": "02-quantifiers", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-04-predicates-proof", "slug": "03-negation-nesting"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Predicates, Quantifiers, and Proof
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Universal and existential quantifiers</h1>
+    <p class="lesson-meta">
+      Lesson 2 of 5 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Express ‘for all’ and ‘there exists’ precisely.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p><code>∀x P(x)</code> says every object in the domain has P. <code>∃x P(x)</code> says at least one object has P. These quantifiers are the core notation for formalising claims about collections.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>For a domain of batteries, <code>∀b Alarm(b)</code> means every battery triggers an alarm under the stated condition. <code>∃b Alarm(b)</code> needs only one witness.</p>
+<h2 id="quantifier-and-connective-scope">Quantifier and connective scope</h2>
+<p>The choice of connective matters:</p>
+<ul>
+<li>“All batteries are low” can be written <code>∀b LowCharge(b)</code> when the domain is all batteries.</li>
+<li>“All low batteries alarm” is <code>∀b(LowCharge(b) → Alarm(b))</code>, not <code>∀b(LowCharge(b) ∧ Alarm(b))</code>. The conditional restricts the claim to low batteries; the conjunction would incorrectly say every battery is both low and alarming.</li>
+<li>“Some battery is low” is <code>∃b LowCharge(b)</code>.</li>
+</ul>
+<figure class="visual-figure visual-matrix" data-visual data-visual-kind="matrix"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>Universal and existential evidence</h3></div><div class="table-scroll"><table class="visual-matrix-table"><thead><tr><th scope="col"></th><th scope="col">Evidence needed</th><th scope="col">Does one failing object disprove it?</th></tr></thead><tbody><tr><th scope="row">∀b Alarm(b)</th><td class="visual-level-info">Coverage or proof of every case</td><td class="visual-level-bad">Yes</td></tr><tr><th scope="row">∃b Alarm(b)</th><td class="visual-level-good">One witness</td><td class="visual-level-neutral">No—other witnesses may remain</td></tr><tr><th scope="row">∀b(Low(b) → Alarm(b))</th><td class="visual-level-info">Check every low battery</td><td class="visual-level-warn">Yes, if a low battery does not alarm</td></tr></tbody></table></div><ul class="visual-notes"><li>To refute ∃b Alarm(b), show that no battery alarms.</li></ul><figcaption class="visual-caption" aria-live="polite">The conditional in ‘all low batteries alarm’ restricts the claim to low batteries.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>What is the difference in evidence needed to establish a universal claim and an existential claim?</p>
+<details><summary>Solution</summary><p>A universal claim needs coverage of every case or a proof; an existential claim needs one witness. Checking one example can support an existential claim but cannot establish a universal one.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>For batteries, compare “All low batteries alarm” with “Some battery alarms.” Write both formulas and decide what evidence establishes or refutes each one.</p>
+<details><summary>Complex solution</summary><ol>
+<li>Write the first as ∀b(LowCharge(b) → Alarm(b)); the conditional restricts the claim to low batteries.</li>
+<li>One low battery that does not alarm is a counterexample to the universal claim.</li>
+<li>Write the second as ∃b Alarm(b); one valid observed alarming battery is a witness that establishes it.</li>
+<li>A witness for the existential claim does not prove the universal claim, and a counterexample to one proposed witness does not refute every possible witness.</li>
+</ol>
+<p><strong>Takeaway:</strong> Universal and existential claims require different evidence and have different counterexample rules.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Universal and existential quantifiers check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-04-predicates-proof/02-quantifiers/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> ∃x P(x) requires…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>Every object</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>At least one witness</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>No objects</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>A truth table</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> ∀x P(x) is falsified by…</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>One counterexample</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Two witnesses</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>A false predicate symbol</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>An empty proof</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which formula says every object in the domain has P?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>∃x P(x)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>∀x P(x)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>¬P(x)</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>P(x) ∧ P(x)</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-04-predicates-proof/02-quantifiers.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-04-predicates-proof/02-quantifiers/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../01-predicates-domains/index.html">&larr; Predicates and domains</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-04-predicates-proof/02-quantifiers/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-04-predicates-proof/02-quantifiers/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

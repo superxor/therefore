@@ -1,0 +1,9 @@
+Objective To disprove ∀x P(x), one domain object for which P(x) is false is enough.
+
+Worked example The claim “every operating mode passes the test” is disproved by one mode with a failed test.
+
+Your turn Does one counterexample disprove an existential claim?
+
+Complex example
+
+A requirement says: “In every operating mode, if the sensor is connected, the alarm appears within 2 seconds.” Mode A passes, mode B is connected but takes 3 seconds, and mode C is disconnected. Which cases are counterexamples, and does mode B also disprove “some mode passes”?

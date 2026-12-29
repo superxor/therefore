@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propositions, premises, and conclusions &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../static/style.css">
+  <link rel="stylesheet" href="../../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../../static/quiz.js"></script>
+  <script defer src="../../../static/worksheets.js"></script>
+  <script defer src="../../../static/visuals.js"></script>
+  <script defer src="../../../static/tts.js"></script>
+  <script defer src="../../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/learn/module-01-arguments/01-propositions-premises-conclusions", "moduleId": "module-01-arguments", "slug": "01-propositions-premises-conclusions", "kind": "lesson", "root": "../../../", "next": {"moduleId": "module-01-arguments", "slug": "02-deductive-inductive"}};</script>
+  <script defer src="../../../static/data.js"></script>
+  <script defer src="../../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../review/index.html">Review</a>
+      <a href="../../../glossary/index.html">Glossary</a>
+      <a href="../../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    Arguments and Evidence
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Propositions, premises, and conclusions</h1>
+    <p class="lesson-meta">
+      Lesson 1 of 4 in this module
+      
+      
+      
+      
+    </p>
+    
+    <p class="lesson-summary">Separate the claim being argued from the support offered for it.</p>
+    
+    
+  </header>
+
+  <div class="prose">
+    <h2 id="objective">Objective</h2>
+<p>A <strong>proposition</strong> is a statement that can be true or false. An <strong>argument</strong> is a set of propositions in which one or more premises are offered as support for a conclusion. Understanding that distinction is the first step in recognising and analysing arguments.</p>
+<h2 id="what-counts-as-an-argument">What counts as an argument?</h2>
+<p>An argument needs a support relationship, not just several statements placed next to one another:</p>
+<ul>
+<li><strong>Premises</strong> give reasons or evidence for a claim.</li>
+<li>The <strong>conclusion</strong> is the claim those reasons are meant to support.</li>
+<li>The premises need not be true, and the argument need not be good; those are separate questions.</li>
+</ul>
+<p>A question, command, or isolated description is not automatically an argument. An explanation can also look similar: an explanation tells us <em>why something is the case</em>, while an argument tries to establish that a claim <em>should be accepted</em>.</p>
+<h2 id="worked-example">Worked example</h2>
+<blockquote>
+<p>“The battery shall shut down below 10% because otherwise the cells may be damaged.”</p>
+</blockquote>
+<p>The conclusion is the shutdown requirement. The reason about possible cell damage is the premise. We can reconstruct the argument as:</p>
+<ol>
+<li><strong>Premise:</strong> Otherwise, the cells may be damaged.</li>
+<li><strong>Conclusion:</strong> The battery shall shut down below 10%.</li>
+</ol>
+<p>The word “because” is a useful clue, but indicator words are only clues. Read the whole passage to see what is being supported.</p>
+<h2 id="analyse-before-you-judge">Analyse before you judge</h2>
+<p>When you encounter a passage, ask:</p>
+<ol>
+<li>What is the main claim?</li>
+<li>Which statements offer support for it?</li>
+<li>Is an important premise left implicit?</li>
+<li>Can I rewrite the passage as a short premise–conclusion structure?</li>
+</ol>
+<p>For example, “Every sensor in mode A transmits. Sensor S is in mode A, so S transmits” has two premises and the conclusion “S transmits.” The support comes from the claimed connection between the premises and conclusion.</p>
+<figure class="visual-figure visual-network" data-visual data-visual-kind="network"><div class="visual-heading"><span class="visual-kicker">Visualization</span><h3>From reasons to a claim</h3></div><div class="visual-canvas"><svg class="visual-svg" viewBox="0 0 470 270" role="img" aria-labelledby="visual-56-title visual-56-description"><title id="visual-56-title">From reasons to a claim</title><desc id="visual-56-description">From reasons to a claim</desc><defs><marker id="visual-56-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="visual-arrow-head"></path></marker></defs><line x1="105.0" y1="88.0" x2="105.0" y2="135.0" class="visual-arrow" marker-end="url(#visual-56-arrow)"></line><line x1="276.65" y1="82.7" x2="168.35" y2="140.3" class="visual-arrow" marker-end="url(#visual-56-arrow)"></line><rect x="20" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="41" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">The controller logged an</tspan><tspan x="105" dy="16">event</tspan></text><rect x="255" y="20" width="170" height="58" rx="12" class="visual-node"></rect><text x="340" y="49" class="visual-node-label" text-anchor="middle"><tspan x="340" dy="0">Its input changed</tspan></text><rect x="20" y="145" width="170" height="58" rx="12" class="visual-node"></rect><text x="105" y="166" class="visual-node-label" text-anchor="middle"><tspan x="105" dy="0">Investigate the input</tspan><tspan x="105" dy="16">change</tspan></text></svg></div><ul class="visual-notes"><li>Indicator words are clues, not proof of the structure.</li></ul><figcaption class="visual-caption" aria-live="polite">Arrows show support, not temporal causation.</figcaption></figure>
+
+<h2 id="your-turn">Your turn</h2>
+<p>Find the conclusion and premises in: “The controller logged an event because its input changed. Therefore, the input change should be investigated.”</p>
+<details><summary>Solution</summary><p>The conclusion is “the input change should be investigated.” The premises are “the controller logged an event” and “its input changed.” A possible reconstruction is to investigate the input change because the controller logged an event caused by that change.</p></details>
+
+<h2 id="complex-example">Complex example</h2>
+<p>Analyse this passage: “The controller shall log every event. Because auditors require a complete record, the controller shall retain each event for 12 months. The display shall not show personal identifiers.” Identify the claims, reconstruct any argument, and find an implicit premise. Distinguish normative requirements from factual support.</p>
+<details><summary>Complex solution</summary><ol>
+<li>Identify the log, retention, and display statements as normative claims; do not treat them as evidence that the requirements are satisfied.</li>
+<li>The audit reason supports the retention conclusion; reconstruct the stated reason as a premise and the 12-month retention as the conclusion.</li>
+<li>The display statement is a separate requirement unless a reason is supplied; do not force it into the first argument.</li>
+<li>Make the missing premise explicit: 12-month retention is assumed to be necessary for auditors’ complete record; that assumption needs justification.</li>
+</ol>
+<p><strong>Takeaway:</strong> Separating claims from support reveals both the argument structure and assumptions that still need evidence.</p></details>
+  </div>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <section class="quiz" id="quiz">
+    <h2>Propositions, premises, and conclusions check</h2>
+    
+    
+
+    <form method="post" action="index.html" class="quiz-form" data-static-action="/learn/module-01-arguments/01-propositions-premises-conclusions/quiz">
+      
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">1.</span> Which statement is a proposition?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="0"
+        >
+      <span>Open the window!</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="1"
+        >
+      <span>Why is it cold?</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="2"
+        >
+      <span>The battery is below 10%.</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q1" value="3"
+        >
+      <span>Perhaps tomorrow</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">2.</span> In an argument, what does the conclusion do?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="0"
+        >
+      <span>Always repeats a premise</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="1"
+        >
+      <span>Is supported by the premises</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="2"
+        >
+      <span>Must be false</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q2" value="3"
+        >
+      <span>Names the system boundary</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+
+
+<fieldset class="quiz-q">
+  <legend><span class="qnum">3.</span> Which passage is best described as an argument?</legend>
+
+  
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="0"
+        >
+      <span>A question asking for the battery level</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="1"
+        >
+      <span>A command to close the controller</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="2"
+        >
+      <span>A reason offered for a claim, with premises supporting a conclusion</span>
+    </label>
+    
+    <label class="quiz-opt">
+      <input type="radio" name="q_q3" value="3"
+        >
+      <span>A list of three unrelated facts</span>
+    </label>
+    
+
+  
+
+  
+
+  
+</fieldset>
+
+
+      <button class="btn btn-primary" type="submit">
+        Submit answers
+      </button>
+    </form>
+  </section>
+  
+
+  
+
+  
+
+  <section class="tts" id="tts-panel">
+    <h2>Listen first</h2>
+    <div class="tts-controls">
+      <button class="btn btn-primary" id="tts-play" type="button"
+        data-url="../../../narration/module-01-arguments/01-propositions-premises-conclusions.txt">
+        &#9654; Narrate this lesson
+      </button>
+      <button class="btn" id="tts-stop" type="button">Stop</button>
+      <label class="tts-label">Voice
+        <select id="tts-voice"></select>
+      </label>
+      <label class="tts-label">Speed
+        <select id="tts-rate">
+          <option value="0.9">0.9&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="1.2">1.2&times;</option>
+          <option value="1.5">1.5&times;</option>
+        </select>
+      </label>
+    </div>
+    <p class="tts-status" id="tts-status">
+      The lesson text is converted to speech form (math spoken in words,
+      solutions skipped) and narrated by your browser&rsquo;s speech voices &mdash;
+      on macOS these are the system voices, fully offline.
+    </p>
+  </section>
+
+  <section class="notes" id="notes">
+    <h2>Your notes</h2>
+    <p class="notes-hint">
+      Private to you &mdash; reflections, questions, &ldquo;where do I stand?&rdquo;
+      Never graded, never leaves this machine.
+    </p>
+    <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/01-propositions-premises-conclusions/notes">
+      <textarea name="body" rows="7"
+        placeholder="What changed for you in this lesson? What still nags?"></textarea>
+      <button class="btn" type="submit">Save notes</button>
+    </form>
+  </section>
+
+  <footer class="lesson-nav">
+    
+    <a class="btn" href="../../module-00-orientation/02-course-map-diagnostic/index.html">&larr; Course map and diagnostic</a>
+    
+
+    <div class="lesson-actions">
+      
+        <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/01-propositions-premises-conclusions/complete">
+          <input type="hidden" name="completed" value="true">
+          <button type="submit" class="btn">Mark complete</button>
+        </form>
+        
+        <form method="post" action="index.html" data-static-action="/learn/module-01-arguments/01-propositions-premises-conclusions/complete">
+          <input type="hidden" name="completed" value="true">
+          <input type="hidden" name="goto" value="next">
+          <button type="submit" class="btn btn-primary">Complete &amp; continue &rarr;</button>
+        </form>
+        
+      
+    </div>
+  </footer>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

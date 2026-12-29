@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="static/vendor/katex/katex.min.js"></script>
+  <script defer src="static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="static/quiz.js"></script>
+  <script defer src="static/worksheets.js"></script>
+  <script defer src="static/visuals.js"></script>
+  <script defer src="static/tts.js"></script>
+  <script defer src="static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/", "kind": "dashboard", "root": "./"};</script>
+  <script defer src="./static/data.js"></script>
+  <script defer src="./static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="review/index.html">Review</a>
+      <a href="glossary/index.html">Glossary</a>
+      <a href="export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<section class="hero">
+  <h1>Learn to reason. Learn to engineer systems.</h1>
+  <p class="hero-sub">
+    Recognise and analyse arguments, distinguish deduction from induction, evaluate
+    evidence, understand fallacies, and formalise claims &mdash; then apply those skills
+    from stakeholder needs through requirements, architecture, verification, and validation.
+  </p>
+  
+  <a class="btn btn-primary" href="learn/module-00-orientation/01-two-ways-of-knowing/index.html">
+    Resume &mdash; Two ways of knowing &rarr;
+  </a>
+  
+  
+  <div class="overall">
+    <div class="progress"><div class="progress-fill" style="width: 0%"></div></div>
+    <p class="overall-text">
+      0 of 53 lessons complete (0%)
+      
+    </p>
+  </div>
+</section>
+
+
+
+<section class="track" id="orientation">
+  <div class="track-head">
+    <h2>Orientation</h2>
+    <span>1 module</span>
+  </div>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 0</span>
+      <h3>Orientation</h3>
+      <span class="module-count">0/2 lessons</span>
+    </div>
+    <p class="module-blurb">See how reasoning and systems engineering connect.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-00-orientation/01-two-ways-of-knowing/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Two ways of knowing</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-00-orientation/02-course-map-diagnostic/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Course map and diagnostic</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+</section>
+
+
+
+<section class="track" id="reasoning">
+  <div class="track-head">
+    <h2>Logical Reasoning</h2>
+    <span>5 modules</span>
+  </div>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 1</span>
+      <h3>Arguments and Evidence</h3>
+      <span class="module-count">0/4 lessons</span>
+    </div>
+    <p class="module-blurb">Analyze claims, support, and logical form.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-01-arguments/01-propositions-premises-conclusions/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Propositions, premises, and conclusions</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-01-arguments/02-deductive-inductive/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Deductive and inductive arguments</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-01-arguments/03-validity-soundness-strength/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Validity, soundness, strength, and cogency</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-01-arguments/04-ambiguity-assumptions-relevance/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Ambiguity, assumptions, and relevance</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 2</span>
+      <h3>Critical and Inductive Reasoning</h3>
+      <span class="module-count">0/4 lessons</span>
+    </div>
+    <p class="module-blurb">Evaluate evidence beyond simple deduction.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-02-critical-reasoning/01-sets-venn-syllogisms/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Sets, Venn diagrams, and syllogisms</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-02-critical-reasoning/02-induction-sampling/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Induction and sampling</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-02-critical-reasoning/03-correlation-causation/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Correlation, causation, and confounding</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-02-critical-reasoning/04-fallacies-biases/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Formal and informal fallacies</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 3</span>
+      <h3>Propositional Logic</h3>
+      <span class="module-count">0/5 lessons</span>
+    </div>
+    <p class="module-blurb">Make compound claims precise with truth-functional logic.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-03-propositional-logic/01-connectives/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Negation, conjunction, and disjunction</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-03-propositional-logic/02-conditionals/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Conditionals and biconditionals</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-03-propositional-logic/03-truth-tables/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Truth tables</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-03-propositional-logic/04-equivalence-consequence/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Tautologies, contradictions, equivalence, and consequence</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-03-propositional-logic/05-translating-requirements/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Translating statements and requirements</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 4</span>
+      <h3>Predicates, Quantifiers, and Proof</h3>
+      <span class="module-count">0/5 lessons</span>
+    </div>
+    <p class="module-blurb">Reason about objects, cases, and counterexamples.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-04-predicates-proof/01-predicates-domains/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Predicates and domains</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-04-predicates-proof/02-quantifiers/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Universal and existential quantifiers</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-04-predicates-proof/03-negation-nesting/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Negating and nesting quantifiers</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-04-predicates-proof/04-counterexamples/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Counterexamples</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-04-predicates-proof/05-proof-methods/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Proof methods</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 5</span>
+      <h3>Uncertainty and Decisions</h3>
+      <span class="module-count">0/3 lessons</span>
+    </div>
+    <p class="module-blurb">Use probability, risk, and explicit criteria.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-05-uncertainty-decisions/01-probability-bayes/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Probability, conditional probability, and Bayes&#39; rule</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-05-uncertainty-decisions/02-risk-expected-value/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Risk and expected value</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-05-uncertainty-decisions/03-decision-analysis/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Decision analysis and trade studies</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+</section>
+
+
+
+<section class="track" id="systems">
+  <div class="track-head">
+    <h2>Systems Engineering</h2>
+    <span>6 modules</span>
+  </div>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 6</span>
+      <h3>Systems Foundations and Lifecycle</h3>
+      <span class="module-count">0/4 lessons</span>
+    </div>
+    <p class="module-blurb">See systems as bounded, purposeful wholes.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-06-systems-foundations/01-systems-boundaries/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Systems, boundaries, elements, and environments</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-06-systems-foundations/02-stakeholders-needs/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Stakeholders, needs, and value</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-06-systems-foundations/03-emergence-feedback/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Emergence, feedback, and systems thinking</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-06-systems-foundations/04-lifecycle-processes/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Lifecycle and engineering processes</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 7</span>
+      <h3>Requirements</h3>
+      <span class="module-count">0/4 lessons</span>
+    </div>
+    <p class="module-blurb">Turn needs into consistent, traceable, verifiable statements.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-07-requirements/01-eliciting-needs/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Eliciting stakeholder needs</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-07-requirements/02-good-requirements/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Writing good requirements</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-07-requirements/03-types-allocation/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Requirement types and allocation</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-07-requirements/04-traceability-change/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Traceability and change management</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 8</span>
+      <h3>Architecture, Design, and Interfaces</h3>
+      <span class="module-count">0/5 lessons</span>
+    </div>
+    <p class="module-blurb">Turn requirements into a coherent, reviewable design.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-08-architecture-design/01-architecture-views/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Architecture and architectural views</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-08-architecture-design/02-decomposition/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Functional and physical decomposition</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-08-architecture-design/03-interfaces/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Interface management</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-08-architecture-design/04-trade-studies/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Design alternatives and trade studies</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-08-architecture-design/05-quality-attributes/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Reliability, safety, and human factors</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 9</span>
+      <h3>Modeling and Analysis</h3>
+      <span class="module-count">0/4 lessons</span>
+    </div>
+    <p class="module-blurb">Represent structure and behavior, then challenge the model.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-09-modeling-analysis/01-block-functional-diagrams/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Block and functional-flow diagrams</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-09-modeling-analysis/02-sysml-mbse/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">SysML and model-based systems engineering</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-09-modeling-analysis/03-state-sequence/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">State machines and sequence diagrams</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-09-modeling-analysis/04-simulation-analysis/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Simulation, sensitivity, and fault analysis</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 10</span>
+      <h3>Integration, Verification, and Validation</h3>
+      <span class="module-count">0/4 lessons</span>
+    </div>
+    <p class="module-blurb">Build evidence that the system is correct and fit for use.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-10-integration-vv/01-integration/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">System integration</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-10-integration-vv/02-verification-validation/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Verification versus validation</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-10-integration-vv/03-verification-methods/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Verification methods and test planning</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-10-integration-vv/04-validation-transition/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Validation, transition, and sustainment</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 11</span>
+      <h3>Engineering Management</h3>
+      <span class="module-count">0/3 lessons</span>
+    </div>
+    <p class="module-blurb">Control technical work, risk, baselines, and decisions.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-11-engineering-management/01-technical-planning/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Technical planning and coordination</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-11-engineering-management/02-risk-management/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Risk management</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-11-engineering-management/03-configuration-quality-decisions/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Configuration, data, quality, and decision records</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+</section>
+
+
+
+<section class="track" id="ai">
+  <div class="track-head">
+    <h2>AI-Augmented Reasoning</h2>
+    <span>1 module</span>
+  </div>
+  
+  <section class="module-card">
+    <div class="module-head">
+      <span class="module-order">Module 13</span>
+      <h3>AI-Augmented Reasoning and Verification</h3>
+      <span class="module-count">0/6 lessons</span>
+    </div>
+    <p class="module-blurb">Frame problems, challenge AI output, verify reasoning, and defend decisions.</p>
+    <div class="progress slim"><div class="progress-fill" style="width: 0%"></div></div>
+    <ul class="lesson-list">
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-13-ai-augmented/01-frame-before-generating/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Frame before generating</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-13-ai-augmented/02-ai-output-microscope/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Put AI output under a microscope</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-13-ai-augmented/03-verify-logic-independently/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Verify logic independently</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-13-ai-augmented/04-plan-and-allocate-work/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Plan and allocate work</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-13-ai-augmented/05-evaluate-ai-systems/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Evaluate AI-enabled systems</span>
+          
+        </a>
+      </li>
+      
+      <li>
+        <a class="lesson-link"
+           href="learn/module-13-ai-augmented/06-decide-and-defend/index.html">
+          <span class="status" aria-hidden="true">&#9675;</span>
+          <span class="lesson-title">Decide and defend</span>
+          
+        </a>
+      </li>
+      
+    </ul>
+  </section>
+  
+</section>
+
+
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Objective A truth table lists every possible assignment of truth values to the component propositions.
+
+Worked example For P ∧ Q, the rows TT, TF, FT, FF produce T, F, F, F.
+
+Your turn How many rows are needed for three independent propositions?
+
+Complex example
+
+For independent propositions P, Q, and R, evaluate (P → Q) ∧ (R ∨ ¬P) over all eight assignments. Which assignments make the formula true?

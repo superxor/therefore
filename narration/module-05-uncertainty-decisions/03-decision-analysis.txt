@@ -1,0 +1,9 @@
+Objective A trade study defines alternatives and criteria, evaluates them consistently, and records assumptions and sensitivity.
+
+Worked example Compare battery capacity, cost, mass, and safety for two controller designs. A high score in one criterion should not hide a failed mandatory requirement.
+
+Your turn What should happen if an alternative violates a mandatory requirement?
+
+Complex example
+
+Three controller designs are compared on cost (60%) and reliability (40%), using benefit scores where higher is better. A is compliant with scores 8 and 9; B is compliant with 9 and 8; C scores 10 and 10 but violates a mandatory safety requirement. Find the preferred compliant design, then test what happens if reliability’s weight becomes 70% and cost’s becomes 30%.

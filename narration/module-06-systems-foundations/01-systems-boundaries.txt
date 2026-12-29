@@ -1,0 +1,9 @@
+Objective A system is a set of interacting elements organized to achieve a purpose. Its boundary separates it from the environment.
+
+Worked example For a home energy monitor, the boundary might include the controller, sensors, battery, and display. The electrical grid, user, and weather are environmental elements.
+
+Your turn Why can the boundary choice change the requirements?
+
+Complex example
+
+A monitor contains a controller, sensor, battery, and display; the grid, user, and weather are outside the boundary. A new requirement says the user shall replace the battery without tools. Decide what belongs inside the boundary and what interface is needed.

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall drill &middot; AI-Augmented Reasoning and Verification &middot; Therefore</title>
+  <meta name="description" content="A local-first curriculum for careful reasoning, formal logic, and systems engineering after AI.">
+  <link rel="icon" type="image/svg+xml" href="../../static/favicon.svg">
+  <link rel="stylesheet" href="../../static/style.css">
+  <link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+  <script>
+    // Set the theme before paint to avoid a light flash on dark-mode visits.
+    (function () {
+      try {
+        var saved = localStorage.getItem("logictutor.theme.v1");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    })();
+  </script>
+  <script defer src="../../static/vendor/katex/katex.min.js"></script>
+  <script defer src="../../static/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../static/quiz.js"></script>
+  <script defer src="../../static/worksheets.js"></script>
+  <script defer src="../../static/visuals.js"></script>
+  <script defer src="../../static/tts.js"></script>
+  <script defer src="../../static/theme.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <script>window.LOGICTUTOR_PAGE = {"route": "/recall/module-13-ai-augmented", "kind": "recall", "moduleId": "module-13-ai-augmented", "root": "../../"};</script>
+  <script defer src="../../static/data.js"></script>
+  <script defer src="../../static/static-app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-warning">JavaScript is required for saved progress and interactive activities in the static site.</p></noscript>
+  <header class="site-header">
+    <div class="header-brand">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">∴</span>Therefore</a>
+      <span class="tagline">reasoning &middot; evidence &middot; systems</span>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../review/index.html">Review</a>
+      <a href="../../glossary/index.html">Glossary</a>
+      <a href="../../export/index.html">Export work</a>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" action="../../search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search lessons &amp; notes"
+          aria-label="Search lessons and notes">
+      </form>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch light or dark theme">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    
+<article class="lesson">
+  <nav class="crumbs">
+    <a href="../../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    <a href="../../glossary/index.html">Glossary</a>
+    <span class="sep">/</span>
+    Recall drill
+  </nav>
+
+  <header class="lesson-head">
+    <h1>Recall drill &mdash; AI-Augmented Reasoning and Verification</h1>
+    <p class="lesson-meta">
+      6 terms &middot; recall each statement from memory
+      (paper, or out loud &mdash; then check), and mark yourself honestly.
+      Misses enter the review scheduler; recalls push their interval out.
+    </p>
+  </header>
+
+  
+  <section class="module-card recall-card">
+    <h3>Problem frame</h3>
+    <details>
+      <summary>Reveal statement</summary>
+      <p>The problem, stakeholders, constraints, success criteria, and unknowns defined before solution generation.</p>
+    </details>
+    <form method="post" action="index.html" class="recall-form" data-static-action="/recall/module-13-ai-augmented">
+      <input type="hidden" name="eid" value="Problem frame">
+      <button class="btn" name="outcome" value="recalled" type="submit">
+        Recalled &#10003;
+      </button>
+      <button class="btn btn-ghost" name="outcome" value="missed" type="submit">
+        Missed &mdash; schedule review
+      </button>
+    </form>
+  </section>
+  
+  <section class="module-card recall-card">
+    <h3>Claim-level verification</h3>
+    <details>
+      <summary>Reveal statement</summary>
+      <p>Evaluating each material claim separately for evidence and support.</p>
+    </details>
+    <form method="post" action="index.html" class="recall-form" data-static-action="/recall/module-13-ai-augmented">
+      <input type="hidden" name="eid" value="Claim-level verification">
+      <button class="btn" name="outcome" value="recalled" type="submit">
+        Recalled &#10003;
+      </button>
+      <button class="btn btn-ghost" name="outcome" value="missed" type="submit">
+        Missed &mdash; schedule review
+      </button>
+    </form>
+  </section>
+  
+  <section class="module-card recall-card">
+    <h3>Calibration</h3>
+    <details>
+      <summary>Reveal statement</summary>
+      <p>The relationship between confidence and actual correctness or reliability.</p>
+    </details>
+    <form method="post" action="index.html" class="recall-form" data-static-action="/recall/module-13-ai-augmented">
+      <input type="hidden" name="eid" value="Calibration">
+      <button class="btn" name="outcome" value="recalled" type="submit">
+        Recalled &#10003;
+      </button>
+      <button class="btn btn-ghost" name="outcome" value="missed" type="submit">
+        Missed &mdash; schedule review
+      </button>
+    </form>
+  </section>
+  
+  <section class="module-card recall-card">
+    <h3>Critical path</h3>
+    <details>
+      <summary>Reveal statement</summary>
+      <p>The longest dependency chain that determines earliest project completion.</p>
+    </details>
+    <form method="post" action="index.html" class="recall-form" data-static-action="/recall/module-13-ai-augmented">
+      <input type="hidden" name="eid" value="Critical path">
+      <button class="btn" name="outcome" value="recalled" type="submit">
+        Recalled &#10003;
+      </button>
+      <button class="btn btn-ghost" name="outcome" value="missed" type="submit">
+        Missed &mdash; schedule review
+      </button>
+    </form>
+  </section>
+  
+  <section class="module-card recall-card">
+    <h3>Human oversight</h3>
+    <details>
+      <summary>Reveal statement</summary>
+      <p>A review process with authority to inspect evidence and override AI output.</p>
+    </details>
+    <form method="post" action="index.html" class="recall-form" data-static-action="/recall/module-13-ai-augmented">
+      <input type="hidden" name="eid" value="Human oversight">
+      <button class="btn" name="outcome" value="recalled" type="submit">
+        Recalled &#10003;
+      </button>
+      <button class="btn btn-ghost" name="outcome" value="missed" type="submit">
+        Missed &mdash; schedule review
+      </button>
+    </form>
+  </section>
+  
+  <section class="module-card recall-card">
+    <h3>AI use journal</h3>
+    <details>
+      <summary>Reveal statement</summary>
+      <p>A record of AI purpose, output, verification, decisions, and reflection.</p>
+    </details>
+    <form method="post" action="index.html" class="recall-form" data-static-action="/recall/module-13-ai-augmented">
+      <input type="hidden" name="eid" value="AI use journal">
+      <button class="btn" name="outcome" value="recalled" type="submit">
+        Recalled &#10003;
+      </button>
+      <button class="btn btn-ghost" name="outcome" value="missed" type="submit">
+        Missed &mdash; schedule review
+      </button>
+    </form>
+  </section>
+  
+</article>
+
+  </main>
+  <footer class="site-footer">
+    Fully offline &mdash; your progress and work live in browser localStorage, nowhere else.
+  </footer>
+</body>
+</html>

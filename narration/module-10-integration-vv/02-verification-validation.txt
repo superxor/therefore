@@ -1,0 +1,9 @@
+Objective Verification asks whether the product meets specified requirements. Validation asks whether the realized system meets stakeholder needs in its intended context.
+
+Worked example A timed test can verify a 2-second alarm requirement. Observing whether homeowners understand and act on the alarm in a realistic outage validates the need.
+
+Your turn Can a system verify every requirement yet still fail validation?
+
+Complex example
+
+A monitor passes a timed test showing that the specified alarm appears within 2 seconds. During representative outages, users do not understand the alarm and do not act. Decide whether the system is verified, validated, both, or neither, and identify the next action.

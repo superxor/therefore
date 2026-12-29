@@ -1,0 +1,9 @@
+Objective AI can generate a proof, plan, or argument that sounds rigorous but is not. Independent verification uses logical form, counterexamples, and appropriate evidence.
+
+Worked example A detailed proof with an unjustified step is not verified. Ask what each step assumes and whether a counterexample exists.
+
+Your turn In the calibration lab, answer first and choose your confidence. Then examine whether your confidence matched the result.
+
+Complex example
+
+An AI generates: “All tested modes passed; therefore every mode will always pass.” It also generates a proof that an even integer has an even square, but one step is unjustified. Verify both outputs independently.

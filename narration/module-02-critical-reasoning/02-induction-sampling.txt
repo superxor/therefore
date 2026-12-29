@@ -1,0 +1,21 @@
+Objective
+
+Inductive generalization moves from observed cases to a broader claim. Sample size, representativeness, and independence affect how strong that support is.
+
+What makes inductive evidence strong?
+
+Evaluate the evidence before accepting the conclusion: Population: What group or conditions does the conclusion cover? Sample: Were the observed cases drawn from that population and under comparable conditions? Representativeness: Does the sample include the variety that matters? Independence: Are the cases genuinely separate observations, or repeated measurements of the same case? Alternative explanations: Could bias, chance, or a confounder explain the pattern?
+
+A large biased sample can still mislead: size may make the wrong estimate look more precise without repairing systematic bias.
+
+Worked example
+
+Five batteries from one production batch may not represent batteries from another batch or environment. Even fifty batteries from that same batch would not automatically establish reliability across all operating conditions.
+
+Your turn
+
+Why can a large biased sample still mislead, and what would you check before generalising?
+
+Complex example
+
+Forty batteries from one production batch are tested at 25°C; 38 pass. A manager concludes that all batteries across future batches and temperatures are reliable. Evaluate the observed rate, coverage, and a better evidence plan.

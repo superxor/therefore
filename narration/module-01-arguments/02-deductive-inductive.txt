@@ -1,0 +1,19 @@
+Objective
+
+Deductive arguments claim that the conclusion must follow if the premises are true. Inductive arguments claim that the premises make the conclusion probable, but do not guarantee it.
+
+Deductive and inductive reasoning
+
+,  Kind ,  What the premises are supposed to do ,  Typical question , , ---, ---, ---, ,  Deductive ,  Establish the conclusion necessarily ,  Is the argument valid? Are its premises true? , ,  Inductive ,  Provide evidence for a probable conclusion ,  Are the premises strong enough and representative? ,
+
+“Deductive” describes the relationship the argument claims, not a guarantee that the argument is actually valid. Likewise, an inductive argument can provide weak or strong support.
+
+Worked examples “All A are B; x is A; therefore x is B” is deductive: if both premises are true, the conclusion cannot be false. “Every sampled battery passed; therefore all batteries will pass” is inductive: the conclusion goes beyond the sample and depends on the sampling evidence. “This sample had 98% success; the process is probably reliable” is also inductive. Its conclusion is probabilistic rather than guaranteed.
+
+Your turn
+
+Classify each argument and say what kind of evaluation it needs: “If the sensor is connected, the controller receives a reading. The sensor is connected; therefore the controller receives a reading.” “Ninety percent of the sampled devices passed; therefore the production process is probably reliable.”
+
+Complex example
+
+Classify and evaluate: (1) “Every sensor in mode A passed; S is a mode-A sensor; therefore S passed.” (2) “Ninety percent of sampled devices passed; therefore the production process is probably reliable.” (3) “If power is connected, the light is on; the light is on; therefore power is connected.”
